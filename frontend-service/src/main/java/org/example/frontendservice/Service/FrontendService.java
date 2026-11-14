@@ -1,12 +1,11 @@
+
 package org.example.frontendservice.Service;
 
-
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Service;
-import org.springframework.web.client.RestTemplate;
 import org.springframework.http.ResponseEntity;
-
-import java.util.Map;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.HttpStatusCodeException;
+import org.springframework.web.client.RestTemplate;
 
 @Service
 public class FrontendService {
@@ -38,6 +37,13 @@ public class FrontendService {
     // PURCHASE
     public ResponseEntity<?> purchase(int id) {
         String url = orderBaseUrl + "/purchase/" + id;
-        return restTemplate.postForEntity(url, null, Object.class);
+
+        try {
+            return restTemplate.postForEntity(url, null, Object.class);
+        } catch (HttpStatusCodeException ex) {
+            return ResponseEntity
+                    .status(ex.getStatusCode())
+                    .body(ex.getResponseBodyAsString());
+        }
     }
 }

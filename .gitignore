@@ -1,0 +1,12 @@
+.idea/
+**/.idea/
+**/target/
+**/.mvn/wrapper/maven-wrapper.jar
+reference-project/
+*.db
+*.sqlite
+*.sqlite-journal
+*.db-journal
+.env
+*.log
+Lab1-v3.pdf

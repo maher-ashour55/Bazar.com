@@ -1,0 +1,36 @@
+services:
+  catalog-service:
+    build: ./catalog-service
+    ports:
+      - "8081:8081"
+    volumes:
+      - catalog-data:/app/data
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:sqlite:/app/data/catalog.db
+
+  order-service:
+    build: ./order-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - catalog-service
+    volumes:
+      - order-data:/app/data
+    environment:
+      CATALOG_BASE_URL: http://catalog-service:8081
+      SPRING_DATASOURCE_URL: jdbc:sqlite:/app/data/orders.db
+
+  frontend-service:
+    build: ./frontend-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - catalog-service
+      - order-service
+    environment:
+      CATALOG_BASE_URL: http://catalog-service:8081/api/catalog
+      ORDER_BASE_URL: http://order-service:8082/api/order
+
+volumes:
+  catalog-data:
+  order-data:

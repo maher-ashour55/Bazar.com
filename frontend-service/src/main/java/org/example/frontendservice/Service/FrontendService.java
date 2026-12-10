@@ -35,14 +35,17 @@ public class FrontendService {
     private final RoundRobinSelector catalog;
     private final RoundRobinSelector order;
     private final BookInfoCache cache;
+    private final CacheWriteCoordinator coordinator;
     private final boolean cacheEnabled;
 
     public FrontendService(RestTemplate restTemplate, BackendReplicas replicas, BookInfoCache cache,
+                           CacheWriteCoordinator coordinator,
                            @Value("${cache.enabled:false}") boolean cacheEnabled) {
         this.restTemplate = restTemplate;
         this.catalog = new RoundRobinSelector(replicas.catalog());
         this.order = new RoundRobinSelector(replicas.order());
         this.cache = cache;
+        this.coordinator = coordinator;
         this.cacheEnabled = cacheEnabled;
     }
 
@@ -54,6 +57,9 @@ public class FrontendService {
     public ResponseEntity<?> info(int id) {
         if (id <= 0) {
             return invalidIdentifier("info");
+        }
+        if (coordinator.enabled()) {
+            return error(HttpStatus.SERVICE_UNAVAILABLE, "Cache coordination is unavailable");
         }
         if (cacheEnabled) {
             ResponseEntity<byte[]> cached = cache.get(id);

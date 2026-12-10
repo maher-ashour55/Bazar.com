@@ -5,6 +5,7 @@ import com.sun.net.httpserver.HttpServer;
 import org.example.frontendservice.Controller.FrontendController;
 import org.example.frontendservice.Controller.FrontendErrorHandler;
 import org.example.frontendservice.Service.BookInfoCache;
+import org.example.frontendservice.Service.CacheWriteCoordinator;
 import org.example.frontendservice.Service.FrontendService;
 import org.example.frontendservice.config.AppConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -282,8 +283,9 @@ class FrontendCacheHttpTests {
                 .withProperty("catalog.replica-urls", c1.origin + "," + c2.origin)
                 .withProperty("order.replica-urls", o1.origin + "," + o2.origin);
         var config = new AppConfig();
+        var cache = new BookInfoCache(new JsonMapper());
         var frontend = new FrontendService(config.restTemplate(Duration.ofSeconds(1), timeout),
-                config.backendReplicas(environment), new BookInfoCache(new JsonMapper()), enabled);
+                config.backendReplicas(environment), cache, new CacheWriteCoordinator(cache, false), enabled);
         MockMvc mvc = MockMvcBuilders.standaloneSetup(new FrontendController(frontend))
                 .setControllerAdvice(new FrontendErrorHandler()).build();
         return new Fixture(mvc, c1, c2, o1, o2);

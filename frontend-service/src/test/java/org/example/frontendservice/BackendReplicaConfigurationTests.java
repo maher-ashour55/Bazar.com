@@ -5,6 +5,7 @@ import java.util.Map;
 
 import org.example.frontendservice.Service.FrontendService;
 import org.example.frontendservice.Service.BookInfoCache;
+import org.example.frontendservice.Service.CacheWriteCoordinator;
 import org.example.frontendservice.config.AppConfig;
 import org.example.frontendservice.config.BackendReplicas;
 import org.junit.jupiter.api.Test;
@@ -37,7 +38,7 @@ class BackendReplicaConfigurationTests {
                     .remove(StandardEnvironment.SYSTEM_ENVIRONMENT_PROPERTY_SOURCE_NAME))
             .withInitializer(new ConfigDataApplicationContextInitializer())
             .withBean(JsonMapper.class, JsonMapper::new)
-            .withUserConfiguration(AppConfig.class, FrontendService.class, BookInfoCache.class);
+            .withUserConfiguration(AppConfig.class, FrontendService.class, BookInfoCache.class, CacheWriteCoordinator.class);
 
     @Test
     void localhostDefaultsKeepExistingApiPrefixes() {

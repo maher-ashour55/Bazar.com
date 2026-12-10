@@ -8,6 +8,7 @@ import java.util.List;
 import org.example.frontendservice.Controller.FrontendController;
 import org.example.frontendservice.Controller.FrontendErrorHandler;
 import org.example.frontendservice.Service.BookInfoCache;
+import org.example.frontendservice.Service.CacheWriteCoordinator;
 import org.example.frontendservice.Service.FrontendService;
 import org.example.frontendservice.config.BackendReplicas;
 import org.junit.jupiter.api.AfterEach;
@@ -46,7 +47,8 @@ class FrontendControllerTests {
     void setUp() {
         RestTemplate client = new RestTemplate();
         backend = MockRestServiceServer.bindTo(client).build();
-        FrontendService service = new FrontendService(client, BACKENDS, new BookInfoCache(new JsonMapper()), false);
+        var cache = new BookInfoCache(new JsonMapper());
+        FrontendService service = new FrontendService(client, BACKENDS, cache, new CacheWriteCoordinator(cache, false), false);
         mvc = MockMvcBuilders.standaloneSetup(new FrontendController(service))
                 .setControllerAdvice(new FrontendErrorHandler()).build();
     }
@@ -179,8 +181,9 @@ class FrontendControllerTests {
 
     @Test
     void unexpectedLocalErrorUsesASafeJsonResponse() throws Exception {
-        FrontendService service = new FrontendService(new RestTemplate(), BACKENDS,
-                new BookInfoCache(new JsonMapper()), false) {
+        var cache = new BookInfoCache(new JsonMapper());
+        FrontendService service = new FrontendService(new RestTemplate(), BACKENDS, cache,
+                new CacheWriteCoordinator(cache, false), false) {
             @Override
             public org.springframework.http.ResponseEntity<?> info(int id) {
                 throw new IllegalStateException("internal diagnostics");

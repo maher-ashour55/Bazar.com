@@ -5,6 +5,7 @@ import com.sun.net.httpserver.HttpServer;
 import org.example.frontendservice.Controller.FrontendController;
 import org.example.frontendservice.Controller.FrontendErrorHandler;
 import org.example.frontendservice.Service.BookInfoCache;
+import org.example.frontendservice.Service.CacheWriteCoordinator;
 import org.example.frontendservice.Service.FrontendService;
 import org.example.frontendservice.config.AppConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -211,8 +212,9 @@ class FrontendReplicaRoutingTests {
                 .withProperty("catalog.replica-urls", catalogs)
                 .withProperty("order.replica-urls", orders);
         var config = new AppConfig();
+        var cache = new BookInfoCache(new JsonMapper());
         var service = new FrontendService(config.restTemplate(Duration.ofSeconds(1), readTimeout),
-                config.backendReplicas(environment), new BookInfoCache(new JsonMapper()), false);
+                config.backendReplicas(environment), cache, new CacheWriteCoordinator(cache, false), false);
         return MockMvcBuilders.standaloneSetup(new FrontendController(service))
                 .setControllerAdvice(new FrontendErrorHandler()).build();
     }

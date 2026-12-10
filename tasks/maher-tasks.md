@@ -254,23 +254,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Internal invalidation endpoint.
-- [ ] Internal completion endpoint.
-- [ ] Operation identifiers.
-- [ ] Invalidation acknowledgements.
-- [ ] Removal of outdated entries.
-- [ ] Compatibility with the agreed Catalog protocol.
+- [x] Internal invalidation endpoint.
+- [x] Internal completion endpoint.
+- [x] Operation identifiers.
+- [x] Invalidation acknowledgements.
+- [x] Removal of outdated entries.
+- [x] Compatibility with the agreed Catalog protocol.
 
 **Acceptance criteria:**
 
-- [ ] Assert ACK schemas and entry removal with a mock Catalog sender.
-- [ ] Record the test command and observed result for A08; verify the change stays within the listed ownership.
+- [x] Assert ACK schemas and entry removal with a mock Catalog sender.
+- [x] Record the test command and observed result for A08; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 98 tests including eight receiver cases. Mock notifications verified the proposed JSON ACKs, eviction, idempotency and validation. Coordinated reads remain closed until A09.
 
 **Owned files:** `frontend-service/src/main/java/`.
 
 **Dependencies:** A07; shared invalidation contract; mock sender.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A09 — Fence cache reads and fills while writes are unresolved
 
@@ -686,7 +688,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A05 | `feat(frontend): support multiple backend replicas` | Completed |
 | A06 | `feat(frontend): implement round-robin load balancing` | Completed |
 | A07 | `feat(cache): implement thread-safe in-memory cache` | Completed |
-| A08 | `feat(cache): implement server-push invalidation endpoints` | Not started |
+| A08 | `feat(cache): implement server-push invalidation endpoints` | Completed |
 | A09 | `feat(cache): prevent stale reads during concurrent writes` | Not started |
 | A10 | `feat(cache): add cache configuration and metrics` | Not started |
 | A11 | `feat(order): configure independent order replicas` | Not started |

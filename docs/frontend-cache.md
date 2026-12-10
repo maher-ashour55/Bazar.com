@@ -71,4 +71,10 @@ Reduction is `(100 - 1) / 100 × 100 = 99%`. This measures backend call counts. 
 
 ## Dependencies and remaining limitations
 
+### A08 receiver checkpoint
+
+A08 adds the proposed Catalog callbacks `POST /internal/cache/invalidate/{id}` and `POST /internal/cache/complete/{id}`. Both require a JSON body with UUID `operationId` and `epoch`, plus an identical UUID `Idempotency-Key` header. Invalidation takes nonnegative `baseVersion` and ACKs with `{operationId,epoch,state:"FENCED"}` after eviction and pending registration. Completion takes `outcome` and `version` and ACKs with state `RELEASED` for the matching operation. Exact replays retain their ACK. Invalid requests, conflicts and unavailable sessions are rejected.
+
+At this checkpoint the receiver was tested with a mock-installed session. `CACHE_CONSISTENCY_ENABLED` defaults to false, and coordinated info reads remain closed until A09 supplies the read fence and session bootstrap. These paths assume a trusted private network. Their names alone do not restrict access, and no shared authentication scheme has been approved.
+
 A07 has local thread safety only. It does not implement server-push invalidation or distributed cache consistency. A purchase or administrative update can leave stale stock and cost in the enabled cache. Keep the cache off for unrestricted workloads with concurrent writes until A08 adds the Frontend invalidation receiver, Mahmoud implements the Catalog sender, and A09 coordinates reads with pending writes. A10 covers the broader cache configuration and metrics. Docker and real replicated-cache consistency tests were outside this verification.

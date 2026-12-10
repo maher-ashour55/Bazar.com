@@ -31,25 +31,27 @@ public class FrontendService {
 
     private final RestTemplate restTemplate;
 
-    private final BackendReplicas replicas;
+    private final RoundRobinSelector catalog;
+    private final RoundRobinSelector order;
 
     public FrontendService(RestTemplate restTemplate, BackendReplicas replicas) {
         this.restTemplate = restTemplate;
-        this.replicas = replicas;
+        this.catalog = new RoundRobinSelector(replicas.catalog());
+        this.order = new RoundRobinSelector(replicas.order());
     }
 
     public ResponseEntity<?> search(String topic) {
-        return forward("search", "catalog", HttpMethod.GET, replicas.catalog().get(0),
+        return forward("search", "catalog", HttpMethod.GET, catalog.next(),
                 UriUtils.encodePathSegment(topic, StandardCharsets.UTF_8));
     }
 
     public ResponseEntity<?> info(int id) {
-        return id > 0 ? forward("info", "catalog", HttpMethod.GET, replicas.catalog().get(0), Integer.toString(id))
+        return id > 0 ? forward("info", "catalog", HttpMethod.GET, catalog.next(), Integer.toString(id))
                 : invalidIdentifier("info");
     }
 
     public ResponseEntity<?> purchase(int id) {
-        return id > 0 ? forward("purchase", "order", HttpMethod.POST, replicas.order().get(0), Integer.toString(id))
+        return id > 0 ? forward("purchase", "order", HttpMethod.POST, order.next(), Integer.toString(id))
                 : invalidIdentifier("purchase");
     }
 
@@ -93,13 +95,14 @@ public class FrontendService {
         }
         HttpStatusCode status = result.getStatusCode();
         long elapsedMs = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
-        String summary = "service=frontend operation={} backend={} method={} status={} outcome={} durationMs={}";
+        String replica = base.getPort() == -1 ? base.getHost() : base.getHost() + ":" + base.getPort();
+        String summary = "service=frontend operation={} backend={} method={} status={} outcome={} durationMs={} replica={}";
         if (status.is2xxSuccessful()) {
-            log.info(summary, operation, backend, method, status.value(), outcome, elapsedMs);
+            log.info(summary, operation, backend, method, status.value(), outcome, elapsedMs, replica);
         } else if (status.is5xxServerError() && status.value() != 503 && status.value() != 504) {
-            log.error(summary, operation, backend, method, status.value(), outcome, elapsedMs);
+            log.error(summary, operation, backend, method, status.value(), outcome, elapsedMs, replica);
         } else {
-            log.warn(summary, operation, backend, method, status.value(), outcome, elapsedMs);
+            log.warn(summary, operation, backend, method, status.value(), outcome, elapsedMs, replica);
         }
         return result;
     }

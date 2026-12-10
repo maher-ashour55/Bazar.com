@@ -85,7 +85,7 @@ class BackendReplicaConfigurationTests {
                     MockRestServiceServer backend = MockRestServiceServer.bindTo(current.getBean(RestTemplate.class)).build();
                     backend.expect(requestTo("http://catalog-a/api/catalog/search/systems%2Fnetwork%20%3F"))
                             .andExpect(method(GET)).andRespond(withSuccess("[]", APPLICATION_JSON));
-                    backend.expect(requestTo("http://catalog-a/api/catalog/info/2"))
+                    backend.expect(requestTo("http://catalog-b/api/catalog/info/2"))
                             .andExpect(method(GET)).andRespond(withSuccess("{}", APPLICATION_JSON));
                     backend.expect(requestTo("http://order-a/api/order/purchase/2"))
                             .andExpect(method(POST)).andRespond(withSuccess("{}", APPLICATION_JSON));

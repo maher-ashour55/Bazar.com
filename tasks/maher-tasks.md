@@ -196,22 +196,24 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Catalog round-robin distribution.
-- [ ] Order round-robin distribution.
-- [ ] Thread-safe replica selection.
-- [ ] Replica selection logging.
-- [ ] Predictable behavior under concurrent requests.
+- [x] Catalog round-robin distribution.
+- [x] Order round-robin distribution.
+- [x] Thread-safe replica selection.
+- [x] Replica selection logging.
+- [x] Predictable behavior under concurrent requests.
 
 **Acceptance criteria:**
 
-- [ ] Use two stubs per service; verify alternating selection and valid selection under parallel calls.
-- [ ] Record the test command and observed result for A06; verify the change stays within the listed ownership.
+- [x] Use two stubs per service; verify alternating selection and valid selection under parallel calls.
+- [x] Record the test command and observed result for A06; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 44 tests. The real HTTP stubs received 50/50 sequential and 12/12 concurrent calls per group. The selector returned 400 selections per replica across three replicas, and the isolated Lab 1 regression passed all 10 checks. See [routing evidence](../docs/frontend-load-balancing.md).
 
 **Owned files:** `frontend-service/src/main/java/`.
 
 **Dependencies:** A05.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ## Phase 3 — Caching and Cache Consistency
 
@@ -680,7 +682,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A03 | `feat(logging): add frontend and order request logging` | Completed |
 | A04 | `test(lab1): extend regression tests and document results` | Completed |
 | A05 | `feat(frontend): support multiple backend replicas` | Completed |
-| A06 | `feat(frontend): implement round-robin load balancing` | Not started |
+| A06 | `feat(frontend): implement round-robin load balancing` | Completed |
 | A07 | `feat(cache): implement thread-safe in-memory cache` | Not started |
 | A08 | `feat(cache): implement server-push invalidation endpoints` | Not started |
 | A09 | `feat(cache): prevent stale reads during concurrent writes` | Not started |

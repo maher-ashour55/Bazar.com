@@ -54,22 +54,24 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Correct search and information request error handling.
-- [ ] Preserve backend HTTP status codes.
-- [ ] Preserve JSON response content types.
-- [ ] Handle unavailable backend services appropriately.
-- [ ] Prevent unexpected HTTP 500 responses for known client errors.
+- [x] Correct search and information request error handling.
+- [x] Preserve backend HTTP status codes.
+- [x] Preserve JSON response content types.
+- [x] Handle unavailable backend services appropriately.
+- [x] Prevent unexpected HTTP 500 responses for known client errors.
 
 **Acceptance criteria:**
 
-- [ ] Stub 404, 409 and unavailable peers; verify status and JSON media type.
-- [ ] Record the test command and observed result for A01; verify the change stays within the listed ownership.
+- [x] Stub 404, 409 and unavailable peers; verify status and JSON media type.
+- [x] Record the test command and observed result for A01; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml test` passed all 12 tests, including 11 MVC and backend-stub tests.
 
 **Owned files:** `frontend-service/src/main/java/org/example/frontendservice/{Controller,Service,config}/`.
 
 **Dependencies:** independent.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A02 — Follow the Lab 1 availability-query sequence while keeping decrement authoritative
 
@@ -665,7 +667,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 
 | Commit | Planned message | Status |
 |---|---|---|
-| A01 | `fix(frontend): improve HTTP error handling and JSON responses` | Not started |
+| A01 | `fix(frontend): improve HTTP error handling and JSON responses` | Completed |
 | A02 | `fix(order): improve purchase workflow and stock verification` | Not started |
 | A03 | `feat(logging): add frontend and order request logging` | Not started |
 | A04 | `test(lab1): extend regression tests and document results` | Not started |

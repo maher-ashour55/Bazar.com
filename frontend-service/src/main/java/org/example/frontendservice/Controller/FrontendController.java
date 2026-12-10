@@ -18,13 +18,13 @@ public class FrontendController {
     // SEARCH
     @GetMapping("/search/{topic}")
     public ResponseEntity<?> search(@PathVariable String topic) {
-        return ResponseEntity.ok(frontendService.search(topic));
+        return frontendService.search(topic);
     }
 
     // INFO
     @GetMapping("/info/{id}")
     public ResponseEntity<?> info(@PathVariable int id) {
-        return ResponseEntity.ok(frontendService.info(id));
+        return frontendService.info(id);
     }
 
     // PURCHASE

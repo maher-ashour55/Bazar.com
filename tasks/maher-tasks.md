@@ -170,21 +170,23 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Configurable Catalog replica addresses.
-- [ ] Configurable Order replica addresses.
-- [ ] Independent backend client configuration.
-- [ ] Compatibility with existing public endpoints.
+- [x] Configurable Catalog replica addresses.
+- [x] Configurable Order replica addresses.
+- [x] Independent backend client configuration.
+- [x] Compatibility with existing public endpoints.
 
 **Acceptance criteria:**
 
-- [ ] Test replica list parsing and compatibility with a single backend address.
-- [ ] Record the test command and observed result for A05; verify the change stays within the listed ownership.
+- [x] Test replica list parsing and compatibility with a single backend address.
+- [x] Record the test command and observed result for A05; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 31 tests. Startup tests cover the documented replica environment lists, legacy properties, validation and endpoint paths. A05 uses the first configured address pending A06.
 
 **Owned files:** `frontend-service/src/main/resources/application.properties`, `frontend-service/src/main/java/`.
 
 **Dependencies:** shared configuration contract.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A06 — Distribute requests across healthy configured targets using round-robin selection
 
@@ -677,7 +679,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A02 | `fix(order): improve purchase workflow and stock verification` | Completed |
 | A03 | `feat(logging): add frontend and order request logging` | Completed |
 | A04 | `test(lab1): extend regression tests and document results` | Completed |
-| A05 | `feat(frontend): support multiple backend replicas` | Not started |
+| A05 | `feat(frontend): support multiple backend replicas` | Completed |
 | A06 | `feat(frontend): implement round-robin load balancing` | Not started |
 | A07 | `feat(cache): implement thread-safe in-memory cache` | Not started |
 | A08 | `feat(cache): implement server-push invalidation endpoints` | Not started |

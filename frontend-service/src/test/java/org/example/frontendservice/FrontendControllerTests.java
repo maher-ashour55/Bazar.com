@@ -1,11 +1,14 @@
 package org.example.frontendservice;
 
 import java.net.ConnectException;
+import java.net.URI;
 import java.net.http.HttpTimeoutException;
+import java.util.List;
 
 import org.example.frontendservice.Controller.FrontendController;
 import org.example.frontendservice.Controller.FrontendErrorHandler;
 import org.example.frontendservice.Service.FrontendService;
+import org.example.frontendservice.config.BackendReplicas;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -31,6 +34,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 @ExtendWith(OutputCaptureExtension.class)
 class FrontendControllerTests {
+    private static final BackendReplicas BACKENDS = new BackendReplicas(
+            List.of(URI.create("http://backend.test/catalog")), List.of(URI.create("http://backend.test/order")));
+
     private MockRestServiceServer backend;
     private MockMvc mvc;
 
@@ -38,8 +44,7 @@ class FrontendControllerTests {
     void setUp() {
         RestTemplate client = new RestTemplate();
         backend = MockRestServiceServer.bindTo(client).build();
-        FrontendService service = new FrontendService(client, "http://backend.test/catalog",
-                "http://backend.test/order");
+        FrontendService service = new FrontendService(client, BACKENDS);
         mvc = MockMvcBuilders.standaloneSetup(new FrontendController(service))
                 .setControllerAdvice(new FrontendErrorHandler()).build();
     }
@@ -172,7 +177,7 @@ class FrontendControllerTests {
 
     @Test
     void unexpectedLocalErrorUsesASafeJsonResponse() throws Exception {
-        FrontendService service = new FrontendService(new RestTemplate(), "unused", "unused") {
+        FrontendService service = new FrontendService(new RestTemplate(), BACKENDS) {
             @Override
             public org.springframework.http.ResponseEntity<?> info(int id) {
                 throw new IllegalStateException("internal diagnostics");

@@ -1,7 +1,7 @@
 
 package org.example.frontendservice.Service;
 
-import org.springframework.beans.factory.annotation.Value;
+import org.example.frontendservice.config.BackendReplicas;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.NestedExceptionUtils;
@@ -15,9 +15,12 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.util.UriUtils;
 
 import java.net.SocketTimeoutException;
+import java.net.URI;
 import java.net.http.HttpTimeoutException;
+import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -28,38 +31,35 @@ public class FrontendService {
 
     private final RestTemplate restTemplate;
 
-    private final String catalogBaseUrl;
-    private final String orderBaseUrl;
+    private final BackendReplicas replicas;
 
-    public FrontendService(
-            RestTemplate restTemplate,
-            @Value("${catalog.base-url}") String catalogBaseUrl,
-            @Value("${order.base-url}") String orderBaseUrl) {
+    public FrontendService(RestTemplate restTemplate, BackendReplicas replicas) {
         this.restTemplate = restTemplate;
-        this.catalogBaseUrl = catalogBaseUrl;
-        this.orderBaseUrl = orderBaseUrl;
+        this.replicas = replicas;
     }
 
     public ResponseEntity<?> search(String topic) {
-        return forward("search", "catalog", HttpMethod.GET, catalogBaseUrl + "/search/{topic}", topic);
+        return forward("search", "catalog", HttpMethod.GET, replicas.catalog().get(0),
+                UriUtils.encodePathSegment(topic, StandardCharsets.UTF_8));
     }
 
     public ResponseEntity<?> info(int id) {
-        return id > 0 ? forward("info", "catalog", HttpMethod.GET, catalogBaseUrl + "/info/{id}", id)
+        return id > 0 ? forward("info", "catalog", HttpMethod.GET, replicas.catalog().get(0), Integer.toString(id))
                 : invalidIdentifier("info");
     }
 
     public ResponseEntity<?> purchase(int id) {
-        return id > 0 ? forward("purchase", "order", HttpMethod.POST, orderBaseUrl + "/purchase/{id}", id)
+        return id > 0 ? forward("purchase", "order", HttpMethod.POST, replicas.order().get(0), Integer.toString(id))
                 : invalidIdentifier("purchase");
     }
 
-    private ResponseEntity<?> forward(String operation, String backend, HttpMethod method, String url, Object argument) {
+    private ResponseEntity<?> forward(String operation, String backend, HttpMethod method, URI base, String argument) {
         long start = System.nanoTime();
         ResponseEntity<?> result;
         String outcome;
         try {
-            var response = restTemplate.exchange(url, method, null, byte[].class, argument);
+            URI endpoint = URI.create(base.toASCIIString() + "/" + operation + "/" + argument);
+            var response = restTemplate.exchange(endpoint, method, null, byte[].class);
             MediaType type = response.getHeaders().getContentType();
             result = ResponseEntity.status(response.getStatusCode())
                     .contentType(type == null ? MediaType.APPLICATION_JSON : type)

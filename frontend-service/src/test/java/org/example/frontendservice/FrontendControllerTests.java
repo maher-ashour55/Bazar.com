@@ -9,6 +9,9 @@ import org.example.frontendservice.Service.FrontendService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.http.HttpStatus;
 import org.springframework.test.web.client.MockRestServiceServer;
 import org.springframework.test.web.servlet.MockMvc;
@@ -16,6 +19,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.client.RestTemplate;
 
 import static org.springframework.http.HttpMethod.GET;
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.http.HttpMethod.POST;
 import static org.springframework.http.MediaType.APPLICATION_JSON;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
@@ -25,6 +29,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@ExtendWith(OutputCaptureExtension.class)
 class FrontendControllerTests {
     private MockRestServiceServer backend;
     private MockMvc mvc;
@@ -45,7 +50,7 @@ class FrontendControllerTests {
     }
 
     @Test
-    void searchPreservesTheResultArray() throws Exception {
+    void searchPreservesTheResultArray(CapturedOutput output) throws Exception {
         backend.expect(requestTo("http://backend.test/catalog/search/distributed%20systems"))
                 .andExpect(method(GET))
                 .andRespond(withSuccess("[{\"id\":2,\"title\":\"RPCs for Noobs.\"}]", APPLICATION_JSON));
@@ -54,6 +59,7 @@ class FrontendControllerTests {
                 .andExpect(status().is(200))
                 .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
                 .andExpect(jsonPath("$[0].id").value(2));
+        assertThat(output).contains("service=frontend operation=search backend=catalog method=GET status=200");
     }
 
     @Test
@@ -117,7 +123,7 @@ class FrontendControllerTests {
     }
 
     @Test
-    void backendConnectionFailureReturns503() throws Exception {
+    void backendConnectionFailureReturns503(CapturedOutput output) throws Exception {
         backend.expect(requestTo("http://backend.test/catalog/info/2"))
                 .andExpect(method(GET))
                 .andRespond(withException(new ConnectException("connection refused")));
@@ -126,10 +132,11 @@ class FrontendControllerTests {
                 .andExpect(status().is(503))
                 .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
                 .andExpect(jsonPath("$.error").value("Backend service unavailable"));
+        assertThat(output).contains("status=503 outcome=unavailable").doesNotContain("connection refused");
     }
 
     @Test
-    void backendTimeoutReturns504() throws Exception {
+    void backendTimeoutReturns504(CapturedOutput output) throws Exception {
         backend.expect(requestTo("http://backend.test/order/purchase/2"))
                 .andExpect(method(POST))
                 .andRespond(withException(new HttpTimeoutException("read timed out")));
@@ -138,6 +145,7 @@ class FrontendControllerTests {
                 .andExpect(status().is(504))
                 .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
                 .andExpect(jsonPath("$.error").value("Backend request timed out"));
+        assertThat(output).contains("status=504 outcome=timeout").doesNotContain("read timed out");
     }
 
     @Test

@@ -9,6 +9,9 @@ import dos.project.Service.OrderService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.boot.test.system.CapturedOutput;
+import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -27,6 +30,7 @@ import static org.mockito.Mockito.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
+@ExtendWith(OutputCaptureExtension.class)
 class OrderPurchaseTests {
     private static final String LOOKUP = "GET /api/catalog/info/2";
     private static final String DECREMENT = "POST /api/catalog/decrement/2";
@@ -55,7 +59,7 @@ class OrderPurchaseTests {
     }
 
     @Test
-    void queriesThenAtomicallyDecrementsBeforeSaving() throws Exception {
+    void queriesThenAtomicallyDecrementsBeforeSaving(CapturedOutput output) throws Exception {
         inStock();
         serve("/api/catalog/decrement/2", 200, NO_STOCK);
         when(repository.save(2, "RPCs for Noobs.")).thenAnswer(invocation -> {
@@ -68,6 +72,8 @@ class OrderPurchaseTests {
                 .andExpect(jsonPath("$.message").value("bought book RPCs for Noobs."));
         assertThat(sequence).containsExactly(LOOKUP, DECREMENT, "SAVE");
         verify(repository).save(2, "RPCs for Noobs.");
+        assertThat(output).contains("service=order operation=purchase bookId=2 status=200 availability=verified",
+                "decrement=applied persistence=saved durationMs=");
     }
 
     @Test
@@ -91,10 +97,11 @@ class OrderPurchaseTests {
     }
 
     @Test
-    void rejectsPurchaseWhenAnotherRequestConsumesTheLastCopy() throws Exception {
+    void rejectsPurchaseWhenAnotherRequestConsumesTheLastCopy(CapturedOutput output) throws Exception {
         inStock();
         serve("/api/catalog/decrement/2", 409, "{\"error\":\"out of stock\"}");
         assertRejected(409, LOOKUP, DECREMENT);
+        assertThat(output).contains("bookId=2 stage=decrement status=409");
     }
 
     @Test
@@ -143,7 +150,7 @@ class OrderPurchaseTests {
     }
 
     @Test
-    void persistenceFailureIsNotReportedAsSuccess() throws Exception {
+    void persistenceFailureIsNotReportedAsSuccess(CapturedOutput output) throws Exception {
         inStock();
         serve("/api/catalog/decrement/2", 200, NO_STOCK);
         when(repository.save(2, "RPCs for Noobs."))
@@ -153,6 +160,8 @@ class OrderPurchaseTests {
                 .andExpect(content().json("{\"error\":\"Could not save order\"}"));
         assertThat(sequence).containsExactly(LOOKUP, DECREMENT);
         verify(repository).save(2, "RPCs for Noobs.");
+        assertThat(output).contains("bookId=2 stage=persistence status=500")
+                .doesNotContain("internal diagnostics");
     }
 
     private MockMvc createMvc(Duration readTimeout) {

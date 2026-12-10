@@ -110,23 +110,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Frontend request and response logging.
-- [ ] Order request logging.
-- [ ] Successful purchase logging.
-- [ ] Failed purchase logging.
-- [ ] Meaningful service identifiers.
-- [ ] Avoid logging sensitive information.
+- [x] Frontend request and response logging.
+- [x] Order request logging.
+- [x] Successful purchase logging.
+- [x] Failed purchase logging.
+- [x] Meaningful service identifiers.
+- [x] Avoid logging sensitive information.
 
 **Acceptance criteria:**
 
-- [ ] Capture success and failure logs; verify service identity and absence of sensitive data.
-- [ ] Record the test command and observed result for A03; verify the change stays within the listed ownership.
+- [x] Capture success and failure logs; verify service identity and absence of sensitive data.
+- [x] Record the test command and observed result for A03; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 12 tests; the same command with `order-service/pom.xml` and a temporary datasource passed 11. Captured logs verified Frontend success, connection failure and timeout, and Order persistence, stock rejection and persistence failure.
 
 **Owned files:** `frontend-service/src/main/java/`, `order-service/src/main/java/`.
 
 **Dependencies:** independent.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A04 — Capture Lab 1 regression evidence in new artifacts
 
@@ -671,7 +673,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 |---|---|---|
 | A01 | `fix(frontend): improve HTTP error handling and JSON responses` | Completed |
 | A02 | `fix(order): improve purchase workflow and stock verification` | Completed |
-| A03 | `feat(logging): add frontend and order request logging` | Not started |
+| A03 | `feat(logging): add frontend and order request logging` | Completed |
 | A04 | `test(lab1): extend regression tests and document results` | Not started |
 | A05 | `feat(frontend): support multiple backend replicas` | Not started |
 | A06 | `feat(frontend): implement round-robin load balancing` | Not started |

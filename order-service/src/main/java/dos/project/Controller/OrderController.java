@@ -1,6 +1,8 @@
 package dos.project.Controller;
 
 import dos.project.Service.OrderService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,6 +17,8 @@ import java.util.Map;
 @RequestMapping("/api/order")
 public class OrderController {
 
+    private static final Logger log = LoggerFactory.getLogger(OrderController.class);
+
     private final OrderService orderService;
 
     public OrderController(OrderService orderService) {
@@ -28,6 +32,7 @@ public class OrderController {
 
     @ExceptionHandler(MethodArgumentTypeMismatchException.class)
     public ResponseEntity<Map<String, String>> invalidIdentifier() {
+        log.warn("service=order operation=purchase stage=validation status=400 outcome=invalid_identifier");
         return ResponseEntity.badRequest().body(Map.of("error", "Book identifier must be a positive integer"));
     }
 }

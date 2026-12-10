@@ -58,11 +58,15 @@ public class FrontendService {
         if (id <= 0) {
             return invalidIdentifier("info");
         }
+        CacheWriteCoordinator.ReadAttempt attempt = null;
         if (coordinator.enabled()) {
-            return error(HttpStatus.SERVICE_UNAVAILABLE, "Cache coordination is unavailable");
+            attempt = coordinator.beginRead(id, cacheEnabled);
+            if (attempt == null) {
+                return error(HttpStatus.SERVICE_UNAVAILABLE, "Book information is temporarily unavailable");
+            }
         }
         if (cacheEnabled) {
-            ResponseEntity<byte[]> cached = cache.get(id);
+            ResponseEntity<?> cached = attempt == null ? cache.get(id) : attempt.hit();
             if (cached != null) {
                 log.debug("service=frontend cache=hit bookId={}", id);
                 return cached;
@@ -71,7 +75,10 @@ public class FrontendService {
         }
 
         ResponseEntity<?> response = forward("info", "catalog", HttpMethod.GET, catalog.next(), Integer.toString(id));
-        if (cacheEnabled) {
+        if (attempt != null && !coordinator.finishRead(attempt, response, cacheEnabled)) {
+            return error(HttpStatus.SERVICE_UNAVAILABLE, "Book information changed during lookup");
+        }
+        if (cacheEnabled && attempt == null) {
             log.debug("service=frontend cache={} bookId={} status={}",
                     cache.store(id, response) ? "stored" : "not_stored", id, response.getStatusCode().value());
         }

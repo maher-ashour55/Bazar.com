@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,7 +24,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import tools.jackson.databind.JsonNode;
 
 @RestController
-@RequestMapping("/internal/cache")
+@RequestMapping("/internal")
 public class CacheNotificationController {
     private final CacheWriteCoordinator coordinator;
 
@@ -31,7 +32,14 @@ public class CacheNotificationController {
         this.coordinator = coordinator;
     }
 
-    @PostMapping(path = "/invalidate/{id}", consumes = "application/json", produces = "application/json")
+    @GetMapping(path = "/health/ready", produces = "application/json")
+    public ResponseEntity<?> readiness() {
+        boolean ready = coordinator.ready();
+        return ResponseEntity.status(ready ? HttpStatus.OK : HttpStatus.SERVICE_UNAVAILABLE)
+                .body(Map.of("status", ready ? "UP" : "DOWN", "service", "frontend-service"));
+    }
+
+    @PostMapping(path = "/cache/invalidate/{id}", consumes = "application/json", produces = "application/json")
     public ResponseEntity<?> invalidate(@PathVariable int id, @RequestHeader("Idempotency-Key") String key,
                                         @RequestBody JsonNode body) {
         Notice notice = notice(id, key, body);
@@ -40,7 +48,7 @@ public class CacheNotificationController {
                 notice, "FENCED");
     }
 
-    @PostMapping(path = "/complete/{id}", consumes = "application/json", produces = "application/json")
+    @PostMapping(path = "/cache/complete/{id}", consumes = "application/json", produces = "application/json")
     public ResponseEntity<?> complete(@PathVariable int id, @RequestHeader("Idempotency-Key") String key,
                                       @RequestBody JsonNode body) {
         Notice notice = notice(id, key, body);

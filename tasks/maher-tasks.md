@@ -282,23 +282,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Coordinate reads and invalidations.
-- [ ] Prevent stale in-flight responses from repopulating the cache.
-- [ ] Handle concurrent updates to the same book.
-- [ ] Handle duplicate invalidation requests.
-- [ ] Handle failed or interrupted writes.
-- [ ] Prevent premature cache reactivation.
+- [x] Coordinate reads and invalidations.
+- [x] Prevent stale in-flight responses from repopulating the cache.
+- [x] Handle concurrent updates to the same book.
+- [x] Handle duplicate invalidation requests.
+- [x] Handle failed or interrupted writes.
+- [x] Prevent premature cache reactivation.
 
 **Acceptance criteria:**
 
-- [ ] Pause an old lookup across invalidation; verify that it cannot publish stale data or clear a newer fence.
-- [ ] Record the test command and observed result for A09; verify the change stays within the listed ownership.
+- [x] Pause an old lookup across invalidation; verify that it cannot publish stale data or clear a newer fence.
+- [x] Record the test command and observed result for A09; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 106 tests. Eight deterministic coordination cases exercised stale-response fencing and recovery with Catalog stubs, including 12 forced in-flight invalidation rounds. See [Frontend consistency](../docs/frontend-cache-consistency.md).
 
 **Owned files:** `frontend-service/src/main/java/`.
 
 **Dependencies:** A07–A08; shared fencing and recovery agreement.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A10 — Expose a reproducible cache toggle and useful metrics
 
@@ -689,7 +691,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A06 | `feat(frontend): implement round-robin load balancing` | Completed |
 | A07 | `feat(cache): implement thread-safe in-memory cache` | Completed |
 | A08 | `feat(cache): implement server-push invalidation endpoints` | Completed |
-| A09 | `feat(cache): prevent stale reads during concurrent writes` | Not started |
+| A09 | `feat(cache): prevent stale reads during concurrent writes` | Completed |
 | A10 | `feat(cache): add cache configuration and metrics` | Not started |
 | A11 | `feat(order): configure independent order replicas` | Not started |
 | A12 | `feat(order): implement synchronous order replication` | Not started |

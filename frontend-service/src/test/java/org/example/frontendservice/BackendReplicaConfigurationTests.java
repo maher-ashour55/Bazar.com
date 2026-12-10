@@ -4,6 +4,7 @@ import java.net.URI;
 import java.util.Map;
 
 import org.example.frontendservice.Service.FrontendService;
+import org.example.frontendservice.Service.BookInfoCache;
 import org.example.frontendservice.config.AppConfig;
 import org.example.frontendservice.config.BackendReplicas;
 import org.junit.jupiter.api.Test;
@@ -16,7 +17,9 @@ import org.springframework.core.NestedExceptionUtils;
 import org.springframework.core.env.StandardEnvironment;
 import org.springframework.core.env.SystemEnvironmentPropertySource;
 import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.test.web.client.ExpectedCount;
 import org.springframework.web.client.RestTemplate;
+import tools.jackson.databind.json.JsonMapper;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.http.HttpMethod.GET;
@@ -33,7 +36,8 @@ class BackendReplicaConfigurationTests {
             .withInitializer(current -> current.getEnvironment().getPropertySources()
                     .remove(StandardEnvironment.SYSTEM_ENVIRONMENT_PROPERTY_SOURCE_NAME))
             .withInitializer(new ConfigDataApplicationContextInitializer())
-            .withUserConfiguration(AppConfig.class, FrontendService.class);
+            .withBean(JsonMapper.class, JsonMapper::new)
+            .withUserConfiguration(AppConfig.class, FrontendService.class, BookInfoCache.class);
 
     @Test
     void localhostDefaultsKeepExistingApiPrefixes() {
@@ -116,6 +120,21 @@ class BackendReplicaConfigurationTests {
         context.withPropertyValues("catalog.replica-urls=http://CATALOG:80/,http://catalog")
                 .run(current -> assertThat(current.getStartupFailure())
                         .hasRootCauseMessage("catalog.replica-urls entry 2: duplicate replica URL"));
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void cacheIsOffByDefaultAndCanBeEnabledThroughTheDocumentedEnvironmentVariable(boolean enabled) {
+        ApplicationContextRunner fixture = enabled ? withEnvironment(Map.of("CACHE_ENABLED", "true")) : context;
+        fixture.run(current -> {
+            MockRestServiceServer backend = MockRestServiceServer.bindTo(current.getBean(RestTemplate.class)).build();
+            backend.expect(ExpectedCount.times(enabled ? 1 : 2), requestTo("http://localhost:8081/api/catalog/info/2"))
+                    .andRespond(withSuccess("{\"title\":\"Book\",\"quantity\":1,\"price\":50}", APPLICATION_JSON));
+            FrontendService frontend = current.getBean(FrontendService.class);
+            assertThat(frontend.info(2).getStatusCode().value()).isEqualTo(200);
+            assertThat(frontend.info(2).getStatusCode().value()).isEqualTo(200);
+            backend.verify();
+        });
     }
 
     private ApplicationContextRunner withEnvironment(Map<String, Object> variables) {

@@ -4,6 +4,7 @@ import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
 import org.example.frontendservice.Controller.FrontendController;
 import org.example.frontendservice.Controller.FrontendErrorHandler;
+import org.example.frontendservice.Service.BookInfoCache;
 import org.example.frontendservice.Service.FrontendService;
 import org.example.frontendservice.config.AppConfig;
 import org.junit.jupiter.api.AfterEach;
@@ -14,6 +15,7 @@ import org.springframework.boot.test.system.CapturedOutput;
 import org.springframework.boot.test.system.OutputCaptureExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import tools.jackson.databind.json.JsonMapper;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -210,7 +212,7 @@ class FrontendReplicaRoutingTests {
                 .withProperty("order.replica-urls", orders);
         var config = new AppConfig();
         var service = new FrontendService(config.restTemplate(Duration.ofSeconds(1), readTimeout),
-                config.backendReplicas(environment));
+                config.backendReplicas(environment), new BookInfoCache(new JsonMapper()), false);
         return MockMvcBuilders.standaloneSetup(new FrontendController(service))
                 .setControllerAdvice(new FrontendErrorHandler()).build();
     }

@@ -225,24 +225,26 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] In-memory book information cache.
-- [ ] Cache keys based on book identifiers.
-- [ ] Cache hit handling.
-- [ ] Cache miss handling.
-- [ ] Thread-safe cache access.
-- [ ] Read-only caching.
-- [ ] No caching of purchase or update operations.
+- [x] In-memory book information cache.
+- [x] Cache keys based on book identifiers.
+- [x] Cache hit handling.
+- [x] Cache miss handling.
+- [x] Thread-safe cache access.
+- [x] Read-only caching.
+- [x] No caching of purchase or update operations.
 
 **Acceptance criteria:**
 
-- [ ] Count backend calls for repeated lookup and demonstrate that each purchase still reaches Order.
-- [ ] Record the test command and observed result for A07; verify the change stays within the listed ownership.
+- [x] Count backend calls for repeated lookup and demonstrate that each purchase still reaches Order.
+- [x] Record the test command and observed result for A07; verify the change stays within the listed ownership.
+
+**Evidence:** `BookInfoCache.java`, the Frontend wiring and tests passed `mvn -B -ntp -f frontend-service/pom.xml package` with 90 tests. Isolated HTTP stubs received 1 Catalog call for 100 lookups with caching enabled and 100 with caching disabled. Purchases remained uncached. The real Lab 1 regression passed 10 checks with caching disabled. See [commands, results and consistency limits](../docs/frontend-cache.md).
 
 **Owned files:** `frontend-service/src/main/java/`.
 
 **Dependencies:** A05; mock Catalog.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A08 — Accept Catalog invalidation and completion requests
 
@@ -683,7 +685,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A04 | `test(lab1): extend regression tests and document results` | Completed |
 | A05 | `feat(frontend): support multiple backend replicas` | Completed |
 | A06 | `feat(frontend): implement round-robin load balancing` | Completed |
-| A07 | `feat(cache): implement thread-safe in-memory cache` | Not started |
+| A07 | `feat(cache): implement thread-safe in-memory cache` | Completed |
 | A08 | `feat(cache): implement server-push invalidation endpoints` | Not started |
 | A09 | `feat(cache): prevent stale reads during concurrent writes` | Not started |
 | A10 | `feat(cache): add cache configuration and metrics` | Not started |

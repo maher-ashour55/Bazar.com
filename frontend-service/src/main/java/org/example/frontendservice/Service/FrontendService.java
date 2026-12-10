@@ -4,6 +4,7 @@ package org.example.frontendservice.Service;
 import org.example.frontendservice.config.BackendReplicas;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
@@ -33,11 +34,16 @@ public class FrontendService {
 
     private final RoundRobinSelector catalog;
     private final RoundRobinSelector order;
+    private final BookInfoCache cache;
+    private final boolean cacheEnabled;
 
-    public FrontendService(RestTemplate restTemplate, BackendReplicas replicas) {
+    public FrontendService(RestTemplate restTemplate, BackendReplicas replicas, BookInfoCache cache,
+                           @Value("${cache.enabled:false}") boolean cacheEnabled) {
         this.restTemplate = restTemplate;
         this.catalog = new RoundRobinSelector(replicas.catalog());
         this.order = new RoundRobinSelector(replicas.order());
+        this.cache = cache;
+        this.cacheEnabled = cacheEnabled;
     }
 
     public ResponseEntity<?> search(String topic) {
@@ -46,8 +52,24 @@ public class FrontendService {
     }
 
     public ResponseEntity<?> info(int id) {
-        return id > 0 ? forward("info", "catalog", HttpMethod.GET, catalog.next(), Integer.toString(id))
-                : invalidIdentifier("info");
+        if (id <= 0) {
+            return invalidIdentifier("info");
+        }
+        if (cacheEnabled) {
+            ResponseEntity<byte[]> cached = cache.get(id);
+            if (cached != null) {
+                log.debug("service=frontend cache=hit bookId={}", id);
+                return cached;
+            }
+            log.debug("service=frontend cache=miss bookId={}", id);
+        }
+
+        ResponseEntity<?> response = forward("info", "catalog", HttpMethod.GET, catalog.next(), Integer.toString(id));
+        if (cacheEnabled) {
+            log.debug("service=frontend cache={} bookId={} status={}",
+                    cache.store(id, response) ? "stored" : "not_stored", id, response.getStatusCode().value());
+        }
+        return response;
     }
 
     public ResponseEntity<?> purchase(int id) {

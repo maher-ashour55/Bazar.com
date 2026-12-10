@@ -138,25 +138,27 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Existing search functionality.
-- [ ] Existing book information functionality.
-- [ ] Successful purchases.
-- [ ] Missing book errors.
-- [ ] Out-of-stock errors.
-- [ ] Concurrent purchases.
-- [ ] Backend unavailability.
-- [ ] Preserve the original Lab 1 submission artifacts.
+- [x] Existing search functionality.
+- [x] Existing book information functionality.
+- [x] Successful purchases.
+- [x] Missing book errors.
+- [x] Out-of-stock errors.
+- [x] Concurrent purchases.
+- [x] Backend unavailability.
+- [x] Preserve the original Lab 1 submission artifacts.
 
 **Acceptance criteria:**
 
-- [ ] Run the cases against disposable data and verify that the original submission files are unchanged.
-- [ ] Record the test command and observed result for A04; verify the change stays within the listed ownership.
+- [x] Run the cases against disposable data and verify that the original submission files are unchanged.
+- [x] Record the test command and observed result for A04; verify the change stays within the listed ownership.
+
+**Evidence:** `tests/lab1-regression.ps1` passed 10 assertions against three real services with temporary SQLite files, including the original five checks. See the [commands, output and limitations](../docs/lab1-regression-results.md).
 
 **Owned files:** `tests/lab1-regression.ps1`, `docs/lab1-regression-results.md`.
 
 **Dependencies:** A01–A03; use isolated fixtures.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ## Phase 2 — Frontend Replication and Load Balancing
 
@@ -674,7 +676,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A01 | `fix(frontend): improve HTTP error handling and JSON responses` | Completed |
 | A02 | `fix(order): improve purchase workflow and stock verification` | Completed |
 | A03 | `feat(logging): add frontend and order request logging` | Completed |
-| A04 | `test(lab1): extend regression tests and document results` | Not started |
+| A04 | `test(lab1): extend regression tests and document results` | Completed |
 | A05 | `feat(frontend): support multiple backend replicas` | Not started |
 | A06 | `feat(frontend): implement round-robin load balancing` | Not started |
 | A07 | `feat(cache): implement thread-safe in-memory cache` | Not started |

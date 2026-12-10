@@ -4,9 +4,9 @@ A07 implements the in-process, read-through lookup cache described in Lab 2 pp. 
 
 ## Activation and limits
 
-`cache.enabled` uses the existing proposed `CACHE_ENABLED` environment variable. It defaults to `false` for this intermediate phase. Disabled lookups always use the existing Catalog selector. Use `CACHE_ENABLED=true` for controlled, isolated reads. The proposed final architecture default is deferred until the invalidation and write coordination work is ready.
+`cache.enabled` uses `CACHE_ENABLED` and defaults to `false`. `CACHE_CONSISTENCY_ENABLED=true` enables the proposed Catalog session and read-fencing protocol independently of storage. With storage disabled, eligible lookups still use the existing Catalog selector. Pending or stale reads can return 503 in coordinated mode. Until the Catalog sender and coordinator are integrated, use enabled caching only for controlled workloads.
 
-`BookInfoCache` uses a `ConcurrentHashMap` with internal `get`, `store`, `remove` and `clear` operations. It copies the body before validation and storage, and gives each cache reader a fresh byte array. Individual reads, inserts and removals can run concurrently. The cache has no size limit, TTL or eviction policy. Entries remain until removed, replaced, cleared or the process restarts.
+`BookInfoCache` provides internal `get`, `store`, `remove` and `clear` operations. It copies the body before validation and storage, and gives each reader a fresh byte array. It uses a synchronized access-order map bounded by `CACHE_MAX_ENTRIES`, with a default of 256. It evicts the least recently used value on capacity pressure. Eviction leaves write coordination intact. There is no TTL.
 
 A hit returns HTTP 200 with the cached JSON and leaves the Catalog round-robin index untouched. A miss takes one turn in the Catalog selector and sends one request. The cache takes no lock across the network call. Overlapping misses for the same book can both reach Catalog and store their own valid snapshots. A07 does not coalesce these requests or guarantee which concurrent snapshot remains.
 
@@ -33,7 +33,7 @@ flowchart TD
 | Preserve existing response behavior | Backend statuses and timeouts use the existing forwarding logic. A malformed upstream 200 is forwarded as before and excluded from storage. Cache diagnostics record hit, miss and insertion decisions at DEBUG without logging response bodies. |
 | Keep other operations uncached | Search continues to use Catalog round-robin. Each purchase continues to use one Order replica with no automatic retry. Administrative write responses are outside the cache. |
 
-## Verification
+## Historical A07 verification
 
 Verified on December 10, 2026 with Java 21.0.2 and installed Maven 3.9.11. The Windows Maven Wrapper failed before starting Maven. The Order build used `SPRING_DATASOURCE_URL` set to a fresh temporary SQLite file.
 
@@ -69,12 +69,6 @@ Each run used 100 sequential lookups for a single ID against HTTP stubs and star
 
 Reduction is `(100 - 1) / 100 × 100 = 99%`. This measures backend call counts. Lab 2 latency benchmarking remains in A19–A21.
 
-## Dependencies and remaining limitations
+## Current coordination and metrics
 
-### A08 receiver checkpoint
-
-A08 adds the proposed Catalog callbacks `POST /internal/cache/invalidate/{id}` and `POST /internal/cache/complete/{id}`. Both require a JSON body with UUID `operationId` and `epoch`, plus an identical UUID `Idempotency-Key` header. Invalidation takes nonnegative `baseVersion` and ACKs with `{operationId,epoch,state:"FENCED"}` after eviction and pending registration. Completion takes `outcome` and `version` and ACKs with state `RELEASED` for the matching operation. Exact replays retain their ACK. Invalid requests, conflicts and unavailable sessions are rejected.
-
-At this checkpoint the receiver was tested with a mock-installed session. `CACHE_CONSISTENCY_ENABLED` defaults to false, and coordinated info reads remain closed until A09 supplies the read fence and session bootstrap. These paths assume a trusted private network. Their names alone do not restrict access, and no shared authentication scheme has been approved.
-
-A07 has local thread safety only. It does not implement server-push invalidation or distributed cache consistency. A purchase or administrative update can leave stale stock and cost in the enabled cache. Keep the cache off for unrestricted workloads with concurrent writes until A08 adds the Frontend invalidation receiver, Mahmoud implements the Catalog sender, and A09 coordinates reads with pending writes. A10 covers the broader cache configuration and metrics. Docker and real replicated-cache consistency tests were outside this verification.
+A07's historical results above cover local cache behavior before the notification receiver, read fencing and capacity limit were implemented. A08 added the Frontend receiver. A09 added read fencing, pending-operation coordination and session bootstrap. A10 added bounded storage and process-local metrics. The Catalog sender, replicated writes and an authoritative coordinator snapshot still need real integration before the cache can be enabled for unrestricted concurrent writes. See [Frontend cache coordination](frontend-cache-consistency.md) and [Frontend cache metrics](frontend-cache-metrics.md).

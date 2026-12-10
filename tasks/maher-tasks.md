@@ -310,23 +310,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Enable or disable caching through configuration.
-- [ ] Cache hit counters.
-- [ ] Cache miss counters.
-- [ ] Invalidation counters.
-- [ ] Cache-related timing measurements.
-- [ ] Meaningful cache logs.
+- [x] Enable or disable caching through configuration.
+- [x] Cache hit counters.
+- [x] Cache miss counters.
+- [x] Invalidation counters.
+- [x] Cache-related timing measurements.
+- [x] Meaningful cache logs.
 
 **Acceptance criteria:**
 
-- [ ] Check hit, miss and invalidation counter deltas with cache enabled and disabled.
-- [ ] Record the test command and observed result for A10; verify the change stays within the listed ownership.
+- [x] Check hit, miss and invalidation counter deltas with cache enabled and disabled.
+- [x] Record the test command and observed result for A10; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 116 tests. Three focused runs each passed 38 tests. Enabled stub metrics were 99 hits / 1 miss at 100 requests and 100 hits / 2 misses after invalidation at 102 requests. The real Lab 1 regression passed 10 checks with coordination and storage off. See [cache metrics](../docs/frontend-cache-metrics.md).
 
 **Owned files:** `frontend-service/src/main/java/`, `frontend-service/src/main/resources/application.properties`.
 
 **Dependencies:** A07–A09.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ## Phase 4 — Order Replication
 
@@ -692,7 +694,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A07 | `feat(cache): implement thread-safe in-memory cache` | Completed |
 | A08 | `feat(cache): implement server-push invalidation endpoints` | Completed |
 | A09 | `feat(cache): prevent stale reads during concurrent writes` | Completed |
-| A10 | `feat(cache): add cache configuration and metrics` | Not started |
+| A10 | `feat(cache): add cache configuration and metrics` | Completed |
 | A11 | `feat(order): configure independent order replicas` | Not started |
 | A12 | `feat(order): implement synchronous order replication` | Not started |
 | A13 | `feat(order): coordinate concurrent order writes` | Not started |

@@ -20,7 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 
 class BookInfoCacheTests {
-    private final BookInfoCache cache = new BookInfoCache(new JsonMapper());
+    private final BookInfoCache cache = new BookInfoCache(new JsonMapper(), 512);
 
     @Test
     void missesAndRemovingMissingEntriesIsHarmless() {
@@ -143,6 +143,37 @@ class BookInfoCacheTests {
         });
         assertThat(cache.store(1, a)).isTrue();
         assertThat(cache.get(1).getBody()).isEqualTo(a.getBody());
+    }
+
+    @Test
+    void accessOrderEvictsTheLeastRecentlyUsedValue() {
+        var bounded = new BookInfoCache(new JsonMapper(), 2);
+        bounded.store(1, book("First"));
+        bounded.store(2, book("Second"));
+        assertThat(bounded.get(1)).isNotNull();
+        bounded.store(3, book("Third"));
+        assertThat(bounded.get(2)).isNull();
+        assertThat(bounded.get(1)).isNotNull();
+        assertThat(bounded.get(3)).isNotNull();
+        assertThat(bounded.metricsSnapshot().evictions()).isEqualTo(1);
+        assertThat(bounded.metricsSnapshot().entries()).isEqualTo(2);
+    }
+
+    @Test
+    void concurrentInsertionMaintainsCapacityAndExactQuiescentCounts() throws Exception {
+        var bounded = new BookInfoCache(new JsonMapper(), 8);
+        var payload = book("Concurrent");
+        simultaneously(8, worker -> {
+            for (int i = 0; i < 50; i++) {
+                assertThat(bounded.store(worker * 50 + i + 1, payload)).isTrue();
+                assertThat(bounded.metricsSnapshot().entries()).isLessThanOrEqualTo(8);
+            }
+        });
+        var metrics = bounded.metricsSnapshot();
+        assertThat(metrics.insertions()).isEqualTo(400);
+        assertThat(metrics.evictions()).isEqualTo(392);
+        assertThat(metrics.entries()).isEqualTo(8);
+        assertThat(metrics.hitRatio()).isZero();
     }
 
     private static ResponseEntity<byte[]> book(String title) {

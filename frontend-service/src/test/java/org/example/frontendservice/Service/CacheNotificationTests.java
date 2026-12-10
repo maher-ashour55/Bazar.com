@@ -22,7 +22,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class CacheNotificationTests {
     private static final UUID EPOCH = UUID.randomUUID();
     private static final UUID OP = UUID.randomUUID();
-    private final BookInfoCache cache = new BookInfoCache(new JsonMapper());
+    private final BookInfoCache cache = new BookInfoCache(new JsonMapper(), 256);
     private final CacheWriteCoordinator coordinator = new CacheWriteCoordinator(cache, true);
     private final MockMvc mvc = MockMvcBuilders.standaloneSetup(new CacheNotificationController(coordinator)).build();
 

@@ -47,7 +47,7 @@ class FrontendControllerTests {
     void setUp() {
         RestTemplate client = new RestTemplate();
         backend = MockRestServiceServer.bindTo(client).build();
-        var cache = new BookInfoCache(new JsonMapper());
+        var cache = new BookInfoCache(new JsonMapper(), 256);
         FrontendService service = new FrontendService(client, BACKENDS, cache, new CacheWriteCoordinator(cache, false), false);
         mvc = MockMvcBuilders.standaloneSetup(new FrontendController(service))
                 .setControllerAdvice(new FrontendErrorHandler()).build();
@@ -181,7 +181,7 @@ class FrontendControllerTests {
 
     @Test
     void unexpectedLocalErrorUsesASafeJsonResponse() throws Exception {
-        var cache = new BookInfoCache(new JsonMapper());
+        var cache = new BookInfoCache(new JsonMapper(), 256);
         FrontendService service = new FrontendService(new RestTemplate(), BACKENDS, cache,
                 new CacheWriteCoordinator(cache, false), false) {
             @Override

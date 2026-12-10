@@ -62,27 +62,42 @@ public class FrontendService {
         if (coordinator.enabled()) {
             attempt = coordinator.beginRead(id, cacheEnabled);
             if (attempt == null) {
+                cache.metrics().coordinationRejections.increment();
                 return error(HttpStatus.SERVICE_UNAVAILABLE, "Book information is temporarily unavailable");
             }
         }
         if (cacheEnabled) {
             ResponseEntity<?> cached = attempt == null ? cache.get(id) : attempt.hit();
             if (cached != null) {
+                cache.metrics().hits.increment();
                 log.debug("service=frontend cache=hit bookId={}", id);
                 return cached;
             }
             log.debug("service=frontend cache=miss bookId={}", id);
+            cache.metrics().misses.increment();
+        } else {
+            cache.metrics().disabledBypasses.increment();
         }
 
-        ResponseEntity<?> response = forward("info", "catalog", HttpMethod.GET, catalog.next(), Integer.toString(id));
+        ResponseEntity<?> response = lookupBook(id);
         if (attempt != null && !coordinator.finishRead(attempt, response, cacheEnabled)) {
+            cache.metrics().staleResponses.increment();
             return error(HttpStatus.SERVICE_UNAVAILABLE, "Book information changed during lookup");
         }
         if (cacheEnabled && attempt == null) {
-            log.debug("service=frontend cache={} bookId={} status={}",
-                    cache.store(id, response) ? "stored" : "not_stored", id, response.getStatusCode().value());
+            cache.store(id, response);
         }
         return response;
+    }
+
+    private ResponseEntity<?> lookupBook(int id) {
+        cache.metrics().backendRequests.increment();
+        long started = System.nanoTime();
+        try {
+            return forward("info", "catalog", HttpMethod.GET, catalog.next(), Integer.toString(id));
+        } finally {
+            cache.metrics().backendNanos.add(System.nanoTime() - started);
+        }
     }
 
     public ResponseEntity<?> purchase(int id) {

@@ -30,6 +30,7 @@ import tools.jackson.databind.json.JsonMapper;
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.concurrent.TimeUnit.SECONDS;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatIllegalArgumentException;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -38,7 +39,7 @@ class CacheConsistencyTests {
     private final UUID epoch = UUID.randomUUID();
     private final AtomicInteger stock = new AtomicInteger(10);
     private final AtomicInteger reads = new AtomicInteger();
-    private final BookInfoCache cache = new BookInfoCache(new JsonMapper());
+    private final BookInfoCache cache = new BookInfoCache(new JsonMapper(), 2);
     private final CacheWriteCoordinator coordinator = new CacheWriteCoordinator(cache, true);
     private HttpServer catalog;
     private java.util.concurrent.ExecutorService catalogWorkers;
@@ -115,6 +116,8 @@ class CacheConsistencyTests {
             info(1, 9);
             info(1, 9);
             assertThat(reads.get()).isEqualTo(cacheEnabled ? 2 : 3);
+            assertThat(cache.metricsSnapshot().staleResponses()).isEqualTo(1);
+            assertThat(cache.metricsSnapshot().coordinationRejections()).isEqualTo(1);
         } finally {
             release.countDown();
             worker.shutdownNow();
@@ -141,6 +144,8 @@ class CacheConsistencyTests {
         stock.set(9);
         info(1, 9);
         invalidate(1, UUID.randomUUID(), epoch, 7, 409);
+        assertThat(cache.metricsSnapshot().invalidations()).isEqualTo(2);
+        assertThat(cache.metricsSnapshot().duplicateInvalidations()).isEqualTo(2);
     }
 
     @Test
@@ -250,6 +255,88 @@ class CacheConsistencyTests {
         } finally {
             worker.shutdownNow();
         }
+    }
+
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void metricsFollowOneHundredReadsAndAnInvalidationCycle(boolean enabled) throws Exception {
+        mvc = frontend(enabled);
+        assertThat(cache.metricsSnapshot().hitRatio()).isZero();
+        for (int i = 0; i < 100; i++) {
+            info(1, 10);
+        }
+        assertMetrics(enabled, 100, enabled ? 1 : 100, enabled ? 99 : 0, enabled ? 1 : 0, 0);
+        UUID op = UUID.randomUUID();
+        invalidate(1, op, epoch, 7, 200);
+        stock.set(9);
+        complete(1, op, epoch, "COMMITTED", 8, 200);
+        info(1, 9);
+        info(1, 9);
+        assertMetrics(enabled, 102, enabled ? 2 : 102, enabled ? 100 : 0, enabled ? 2 : 0, 1);
+    }
+
+    @Test
+    void unrelatedLruEvictionsDoNotEraseAFenceOrValidateAnOldResponse() throws Exception {
+        info(2, 10);
+        info(3, 10);
+        var arrived = new CountDownLatch(1);
+        var release = new CountDownLatch(1);
+        var worker = Executors.newSingleThreadExecutor();
+        hold = () -> {
+            arrived.countDown();
+            await(release);
+        };
+        try {
+            var response = worker.submit(() -> mvc.perform(get("/info/1")).andReturn().getResponse());
+            await(arrived);
+            info(4, 10);
+            UUID operation = UUID.randomUUID();
+            invalidate(1, operation, epoch, 7, 200);
+            info(5, 10);
+            unavailable(1);
+            assertThat(cache.metricsSnapshot().evictions()).isEqualTo(2);
+            assertThat(cache.metricsSnapshot().entries()).isEqualTo(2);
+            release.countDown();
+            assertThat(response.get(5, SECONDS).getStatus()).isEqualTo(503);
+            unavailable(1);
+            assertThat(cache.get(1)).isNull();
+            stock.set(9);
+            complete(1, operation, epoch, "COMMITTED", 8, 200);
+            info(1, 9);
+        } finally {
+            release.countDown();
+            worker.shutdownNow();
+        }
+    }
+
+    @Test
+    void sessionTimeoutsMustBePositive() {
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> new CacheSessionBootstrap(coordinator, origin.toString(), 0, 1500));
+        assertThatIllegalArgumentException()
+                .isThrownBy(() -> new CacheSessionBootstrap(coordinator, origin.toString(), 500, -1));
+        assertThat(new CacheSessionBootstrap(coordinator, origin.toString(), 500, 1500)).isNotNull();
+    }
+
+    private void assertMetrics(boolean enabled, int clients, int backend, int hits, int misses, int invalidations) {
+        var metrics = cache.metricsSnapshot();
+        assertThat(reads.get()).isEqualTo(backend);
+        assertThat(metrics.backendRequests()).isEqualTo(backend);
+        assertThat(metrics.hits()).isEqualTo(hits);
+        assertThat(metrics.misses()).isEqualTo(misses);
+        assertThat(metrics.insertions()).isEqualTo(misses);
+        assertThat(metrics.invalidations()).isEqualTo(invalidations);
+        assertThat(metrics.disabledBypasses()).isEqualTo(enabled ? 0 : clients);
+        assertThat(metrics.evictions()).isZero();
+        assertThat(metrics.entries()).isEqualTo(enabled ? 1 : 0);
+        assertThat(metrics.backendNanos()).isPositive();
+        if (invalidations > 0) {
+            assertThat(metrics.invalidationNanos()).isPositive();
+        }
+        assertThat(metrics.hitRatio()).isEqualTo(enabled ? (double) hits / (hits + misses) : 0);
+        System.out.printf("A10 cache=%s clients=%d Catalog=%d hits=%d misses=%d invalidations=%d evictions=%d failures=0 ratio=%.6f%n",
+                enabled, clients, reads.get(), metrics.hits(), metrics.misses(), metrics.invalidations(),
+                metrics.evictions(), metrics.hitRatio());
     }
 
     private MockMvc frontend(boolean enabled) {

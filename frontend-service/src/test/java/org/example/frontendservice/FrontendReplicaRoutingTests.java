@@ -212,7 +212,7 @@ class FrontendReplicaRoutingTests {
                 .withProperty("catalog.replica-urls", catalogs)
                 .withProperty("order.replica-urls", orders);
         var config = new AppConfig();
-        var cache = new BookInfoCache(new JsonMapper());
+        var cache = new BookInfoCache(new JsonMapper(), 256);
         var service = new FrontendService(config.restTemplate(Duration.ofSeconds(1), readTimeout),
                 config.backendReplicas(environment), cache, new CacheWriteCoordinator(cache, false), false);
         return MockMvcBuilders.standaloneSetup(new FrontendController(service))

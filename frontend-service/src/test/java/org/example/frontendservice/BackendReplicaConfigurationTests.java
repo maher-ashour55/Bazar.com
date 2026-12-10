@@ -138,6 +138,31 @@ class BackendReplicaConfigurationTests {
         });
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"0", "-1", "invalid"})
+    void invalidCacheCapacityFailsStartup(String capacity) {
+        withEnvironment(Map.of("CACHE_MAX_ENTRIES", capacity)).run(current ->
+                assertThat(current.getStartupFailure()).hasStackTraceContaining("cache.max-entries"));
+    }
+
+    @Test
+    void cacheCapacityUsesTheConfiguredEnvironmentValue() {
+        withEnvironment(Map.of("CACHE_MAX_ENTRIES", "1", "CACHE_ENABLED", "true")).run(current -> {
+            MockRestServiceServer backend = MockRestServiceServer.bindTo(current.getBean(RestTemplate.class)).build();
+            backend.expect(requestTo("http://localhost:8081/api/catalog/info/1"))
+                    .andRespond(withSuccess("{\"title\":\"One\",\"quantity\":1,\"price\":1}", APPLICATION_JSON));
+            backend.expect(requestTo("http://localhost:8081/api/catalog/info/2"))
+                    .andRespond(withSuccess("{\"title\":\"Two\",\"quantity\":1,\"price\":1}", APPLICATION_JSON));
+            FrontendService frontend = current.getBean(FrontendService.class);
+            frontend.info(1);
+            frontend.info(2);
+            var metrics = current.getBean(BookInfoCache.class).metricsSnapshot();
+            assertThat(metrics.entries()).isEqualTo(1);
+            assertThat(metrics.evictions()).isEqualTo(1);
+            backend.verify();
+        });
+    }
+
     private ApplicationContextRunner withEnvironment(Map<String, Object> variables) {
         return context.withInitializer(current -> current.getEnvironment().getPropertySources().addFirst(
                 new SystemEnvironmentPropertySource("testEnvironment", variables)));

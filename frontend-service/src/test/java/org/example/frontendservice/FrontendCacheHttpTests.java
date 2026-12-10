@@ -283,7 +283,7 @@ class FrontendCacheHttpTests {
                 .withProperty("catalog.replica-urls", c1.origin + "," + c2.origin)
                 .withProperty("order.replica-urls", o1.origin + "," + o2.origin);
         var config = new AppConfig();
-        var cache = new BookInfoCache(new JsonMapper());
+        var cache = new BookInfoCache(new JsonMapper(), 256);
         var frontend = new FrontendService(config.restTemplate(Duration.ofSeconds(1), timeout),
                 config.backendReplicas(environment), cache, new CacheWriteCoordinator(cache, false), enabled);
         MockMvc mvc = MockMvcBuilders.standaloneSetup(new FrontendController(frontend))

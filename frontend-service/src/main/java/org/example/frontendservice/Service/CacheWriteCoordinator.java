@@ -123,6 +123,7 @@ public final class CacheWriteCoordinator {
     }
 
     public Result invalidate(UUID epoch, Fence fence) {
+        long started = System.nanoTime();
         var lock = lifecycle.readLock();
         lock.lock();
         try {
@@ -136,7 +137,11 @@ public final class CacheWriteCoordinator {
             return active.withBook(fence.id(), true, book -> {
                 Operation current = active.operations.get(fence.operationId());
                 if (current != null) {
-                    return current.fence().equals(fence) ? Result.ACCEPTED : Result.CONFLICT;
+                    if (current.fence().equals(fence)) {
+                        cache.metrics().duplicateInvalidations.increment();
+                        return Result.ACCEPTED;
+                    }
+                    return Result.CONFLICT;
                 }
                 if (fence.baseVersion() < book.minimumVersion) {
                     return Result.CONFLICT;
@@ -148,6 +153,8 @@ public final class CacheWriteCoordinator {
                 book.generation = new Object();
                 active.startedAt.put(fence.operationId(), System.nanoTime());
                 cache.remove(fence.id());
+                cache.metrics().invalidations.increment();
+                cache.metrics().invalidationNanos.add(System.nanoTime() - started);
                 return Result.ACCEPTED;
             });
         } finally {

@@ -1,11 +1,16 @@
 package dos.project.Client;
 
+import org.springframework.http.HttpStatus;
+
 public class CatalogServiceException extends RuntimeException {
-    public CatalogServiceException(String message) {
+    private final HttpStatus status;
+
+    public CatalogServiceException(HttpStatus status, String message) {
         super(message);
+        this.status = status;
     }
 
-    public CatalogServiceException(String message, Throwable cause) {
-        super(message, cause);
+    public HttpStatus getStatus() {
+        return status;
     }
 }

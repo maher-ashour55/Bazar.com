@@ -81,24 +81,26 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Review the purchase workflow against the Lab 1 specification.
-- [ ] Verify book availability before purchasing.
-- [ ] Preserve the Catalog atomic decrement operation as the authoritative stock check.
-- [ ] Handle missing books and insufficient stock.
-- [ ] Improve purchase failure handling.
-- [ ] Document existing distributed failure limitations.
-- [ ] Treat GET as a precheck only; let the conditional decrement settle races.
+- [x] Review the purchase workflow against the Lab 1 specification.
+- [x] Verify book availability before purchasing.
+- [x] Preserve the Catalog atomic decrement operation as the authoritative stock check.
+- [x] Handle missing books and insufficient stock.
+- [x] Improve purchase failure handling.
+- [x] Document existing distributed failure limitations.
+- [x] Treat GET as a precheck only; let the conditional decrement settle races.
 
 **Acceptance criteria:**
 
-- [ ] Test call order, a missing item, and a race where the final copy disappears after lookup.
-- [ ] Record the test command and observed result for A02; verify the change stays within the listed ownership.
+- [x] Test call order, a missing item, and a race where the final copy disappears after lookup.
+- [x] Record the test command and observed result for A02; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f order-service/pom.xml test` passed all 11 tests with a temporary SQLite datasource. The loopback Catalog tests cover request order, a last-copy rejection, ambiguous timeout, and persistence failure. See [purchase failure window](../docs/order-lab1-failure-window.md).
 
 **Owned files:** `order-service/src/main/java/dos/project/{Client,Service}/`.
 
 **Dependencies:** A01 error contract; Catalog mock.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A03 — Make requests traceable across both services
 
@@ -668,7 +670,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | Commit | Planned message | Status |
 |---|---|---|
 | A01 | `fix(frontend): improve HTTP error handling and JSON responses` | Completed |
-| A02 | `fix(order): improve purchase workflow and stock verification` | Not started |
+| A02 | `fix(order): improve purchase workflow and stock verification` | Completed |
 | A03 | `feat(logging): add frontend and order request logging` | Not started |
 | A04 | `test(lab1): extend regression tests and document results` | Not started |
 | A05 | `feat(frontend): support multiple backend replicas` | Not started |

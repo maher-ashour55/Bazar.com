@@ -7,6 +7,6 @@ import lombok.Setter;
 @Setter
 public class CatalogBookInfo {
     private String title;
-    private int quantity;
+    private Integer quantity;
     private double price;
 }

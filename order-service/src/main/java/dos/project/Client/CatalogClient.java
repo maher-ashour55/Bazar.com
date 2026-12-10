@@ -1,72 +1,78 @@
-
 package dos.project.Client;
+
+import java.net.SocketTimeoutException;
+import java.net.http.HttpClient;
+import java.net.http.HttpTimeoutException;
+import java.time.Duration;
 
 import dos.project.Model.CatalogBookInfo;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatusCode;
+import org.springframework.core.NestedExceptionUtils;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
+import org.springframework.web.client.RestClientResponseException;
 
 @Component
 public class CatalogClient {
-
     private final RestClient restClient;
 
     public CatalogClient(
-            @Value("${catalog.base-url}") String catalogBaseUrl) {
-
-        this.restClient = RestClient.builder()
-                .baseUrl(catalogBaseUrl)
-                .build();
+            @Value("${catalog.base-url}") String catalogBaseUrl,
+            @Value("${catalog.connect-timeout:1s}") Duration connectTimeout,
+            @Value("${catalog.read-timeout:2s}") Duration readTimeout) {
+        HttpClient client = HttpClient.newBuilder().connectTimeout(connectTimeout).build();
+        JdkClientHttpRequestFactory requests = new JdkClientHttpRequestFactory(client);
+        requests.setReadTimeout(readTimeout);
+        restClient = RestClient.builder().baseUrl(catalogBaseUrl).requestFactory(requests).build();
     }
 
     public CatalogBookInfo getInfo(int id) {
-        try {
-            return restClient.get()
-                    .uri("/api/catalog/info/{id}", id)
-                    .retrieve()
-                    .onStatus(status -> status.value() == 404,
-                            (req, res) -> {
-                                throw new BookNotFoundException(id);
-                            })
-                    .body(CatalogBookInfo.class);
-
-        } catch (BookNotFoundException ex) {
-            throw ex;
-        } catch (RestClientException ex) {
-            throw new CatalogServiceException(
-                    "Catalog service unavailable", ex);
-        }
+        return request(HttpMethod.GET, "/api/catalog/info/{id}", id);
     }
 
-    // Atomically decrement stock by one.
     public CatalogBookInfo decrementStock(int id) {
-        try {
-            return restClient.post()
-                    .uri("/api/catalog/decrement/{id}", id)
-                    .retrieve()
-                    .onStatus(status -> status.value() == 404,
-                            (req, res) -> {
-                                throw new BookNotFoundException(id);
-                            })
-                    .onStatus(status -> status.value() == 409,
-                            (req, res) -> {
-                                throw new OutOfStockException(id);
-                            })
-                    .onStatus(HttpStatusCode::is5xxServerError,
-                            (req, res) -> {
-                                throw new CatalogServiceException(
-                                        "Catalog service error");
-                            })
-                    .body(CatalogBookInfo.class);
+        return request(HttpMethod.POST, "/api/catalog/decrement/{id}", id);
+    }
 
-        } catch (BookNotFoundException | OutOfStockException
-                 | CatalogServiceException ex) {
-            throw ex;
+    private CatalogBookInfo request(HttpMethod method, String path, int id) {
+        try {
+            var response = restClient.method(method).uri(path, id)
+                    .retrieve().toEntity(CatalogBookInfo.class);
+            CatalogBookInfo book = response.getBody();
+            if (response.getStatusCode() != HttpStatus.OK || book == null
+                    || book.getTitle() == null || book.getTitle().isBlank()
+                    || book.getQuantity() == null || book.getQuantity() < 0) {
+                throw new CatalogServiceException(HttpStatus.BAD_GATEWAY, "Invalid Catalog response");
+            }
+            return book;
+        } catch (RestClientResponseException ex) {
+            int status = ex.getStatusCode().value();
+            if (status == 404) {
+                throw new BookNotFoundException(id);
+            }
+            if (status == 409 && method == HttpMethod.POST) {
+                throw new OutOfStockException(id);
+            }
+            if (status == 503) {
+                throw new CatalogServiceException(HttpStatus.SERVICE_UNAVAILABLE, "Catalog service unavailable");
+            }
+            if (status == 504) {
+                throw new CatalogServiceException(HttpStatus.GATEWAY_TIMEOUT, "Catalog request timed out");
+            }
+            throw new CatalogServiceException(HttpStatus.BAD_GATEWAY, "Catalog could not process the request");
+        } catch (ResourceAccessException ex) {
+            Throwable cause = NestedExceptionUtils.getMostSpecificCause(ex);
+            if (cause instanceof HttpTimeoutException || cause instanceof SocketTimeoutException) {
+                throw new CatalogServiceException(HttpStatus.GATEWAY_TIMEOUT, "Catalog request timed out");
+            }
+            throw new CatalogServiceException(HttpStatus.SERVICE_UNAVAILABLE, "Catalog service unavailable");
         } catch (RestClientException ex) {
-            throw new CatalogServiceException(
-                    "Catalog service unavailable", ex);
+            throw new CatalogServiceException(HttpStatus.BAD_GATEWAY, "Invalid Catalog response");
         }
     }
 }

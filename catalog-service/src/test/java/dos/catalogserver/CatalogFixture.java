@@ -1,5 +1,6 @@
 package dos.catalogserver;
 
+import dos.catalogserver.Model.CatalogProtocol.Registration;
 import java.io.IOException;
 import java.net.InetAddress;
 import java.net.ServerSocket;
@@ -55,6 +56,11 @@ final class CatalogFixture implements AutoCloseable {
 
     Reply get(String path) {
         return http.get().uri(path).exchange(CatalogFixture::reply);
+    }
+
+    Reply register(UUID expected, UUID epoch) {
+        return http.post().uri("/internal/catalog/cache-session").header("Content-Type", "application/json")
+                .body(new Registration(expected, epoch)).exchange(CatalogFixture::reply);
     }
 
     int stock(int id) {

@@ -36,3 +36,8 @@ CREATE TABLE IF NOT EXISTS catalog_applies (
   price REAL NOT NULL,
   quantity INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS catalog_cache_session (
+  singleton INTEGER PRIMARY KEY CHECK (singleton = 1),
+  epoch TEXT NOT NULL
+);

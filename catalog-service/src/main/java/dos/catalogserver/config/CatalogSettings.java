@@ -11,6 +11,7 @@ public class CatalogSettings {
     private final String id;
     private final URI peer;
     private final URI coordinator;
+    private final URI frontend;
     private final Duration connectTimeout;
     private final Duration internalTimeout;
     private final Duration forwardTimeout;
@@ -18,6 +19,7 @@ public class CatalogSettings {
     public CatalogSettings(@Value("${catalog.replica-id}") String id,
                            @Value("${COORDINATOR_BASE_URL:}") String coordinator,
                            @Value("${PEER_BASE_URL:}") String peer,
+                           @Value("${FRONTEND_BASE_URL:}") String frontend,
                            @Value("${HTTP_CONNECT_TIMEOUT_MS:500}") long connectMillis,
                            @Value("${HTTP_INTERNAL_TIMEOUT_MS:1500}") long internalMillis,
                            @Value("${HTTP_CATALOG_WRITE_TIMEOUT_MS:15000}") long forwardMillis) {
@@ -27,6 +29,7 @@ public class CatalogSettings {
         this.id = id;
         this.peer = origin(peer);
         this.coordinator = origin(coordinator);
+        this.frontend = origin(frontend);
         if ((this.peer == null) != (this.coordinator == null)
                 || (secondary() && this.peer == null)
                 || (this.peer != null && secondary() != this.peer.equals(this.coordinator))) {
@@ -43,6 +46,7 @@ public class CatalogSettings {
     public String id() { return id; }
     public URI peer() { return peer; }
     public URI coordinator() { return coordinator; }
+    public URI frontend() { return frontend; }
     public boolean secondary() { return "catalog-2".equals(id); }
     public Duration connectTimeout() { return connectTimeout; }
     public Duration internalTimeout() { return internalTimeout; }

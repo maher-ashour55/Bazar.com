@@ -1,6 +1,7 @@
 package dos.catalogserver.Model;
 
 import java.util.UUID;
+import java.util.List;
 
 import tools.jackson.databind.JsonNode;
 
@@ -54,6 +55,26 @@ public final class CatalogProtocol {
     public record Ack(UUID operationId, String state) { }
 
     public record ReadState(long version) { }
+
+    public record Epoch(UUID epoch) { }
+
+    public record Registration(UUID expectedEpoch, UUID epoch) {
+        public static Registration from(JsonNode body) {
+            var expected = body.path("expectedEpoch");
+            if (!body.isObject() || body.size() != 2 || (!expected.isNull() && !expected.isTextual())
+                    || !body.path("epoch").isTextual()) {
+                throw new IllegalArgumentException("Invalid Catalog cache session registration");
+            }
+            return new Registration(expected.isNull() ? null : uuid(expected.stringValue()),
+                    uuid(body.path("epoch").stringValue()));
+        }
+    }
+
+    public record Fence(int id, UUID operationId, long baseVersion) { }
+    public record CacheSession(UUID epoch, List<Fence> pending) { }
+    public record Invalidation(UUID operationId, UUID epoch, long baseVersion) { }
+    public record Completion(UUID operationId, UUID epoch, String outcome, long version) { }
+    public record CacheAck(UUID operationId, UUID epoch, String state) { }
 
     public static void requireBookId(int id) {
         if (id <= 0) {

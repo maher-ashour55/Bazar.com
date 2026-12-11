@@ -10,6 +10,10 @@ import java.util.UUID;
 import dos.catalogserver.Exception.CatalogFailure;
 import dos.catalogserver.Model.CatalogProtocol.Ack;
 import dos.catalogserver.Model.CatalogProtocol.Apply;
+import dos.catalogserver.Model.CatalogProtocol.CacheAck;
+import dos.catalogserver.Model.CatalogProtocol.Completion;
+import dos.catalogserver.Model.CatalogProtocol.Fence;
+import dos.catalogserver.Model.CatalogProtocol.Invalidation;
 import dos.catalogserver.Model.CatalogProtocol.Mutation;
 import dos.catalogserver.config.CatalogSettings;
 import org.springframework.core.NestedExceptionUtils;
@@ -44,6 +48,25 @@ class CatalogPeer {
         if (result.getStatusCode().value() != 200 || result.getBody() == null
                 || !new Ack(key, "APPLIED").equals(result.getBody())) {
             throw new RestClientException("Invalid Catalog replica acknowledgement");
+        }
+    }
+
+    void invalidate(Fence fence, UUID epoch) {
+        var notice = new Invalidation(fence.operationId(), epoch, fence.baseVersion());
+        notifyFrontend("invalidate", fence.id(), notice, new CacheAck(fence.operationId(), epoch, "FENCED"));
+    }
+
+    void complete(int id, UUID key, UUID epoch, boolean aborted, long version) {
+        var notice = new Completion(key, epoch, aborted ? "ABORTED" : "COMMITTED", version);
+        notifyFrontend("complete", id, notice, new CacheAck(key, epoch, "RELEASED"));
+    }
+
+    private void notifyFrontend(String action, int id, Object notice, CacheAck expected) {
+        URI url = settings.frontend().resolve("/internal/cache/" + action + "/" + id);
+        var response = internal.post().uri(url).header(KEY, expected.operationId().toString())
+                .contentType(MediaType.APPLICATION_JSON).body(notice).retrieve().toEntity(CacheAck.class);
+        if (response.getStatusCode().value() != 200 || !expected.equals(response.getBody())) {
+            throw new RestClientException("Invalid Frontend acknowledgement for " + action);
         }
     }
 

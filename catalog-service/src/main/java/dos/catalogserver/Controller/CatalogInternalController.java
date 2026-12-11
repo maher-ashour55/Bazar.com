@@ -4,7 +4,10 @@ import java.util.Map;
 
 import dos.catalogserver.Model.CatalogProtocol.Ack;
 import dos.catalogserver.Model.CatalogProtocol.Apply;
+import dos.catalogserver.Model.CatalogProtocol.CacheSession;
+import dos.catalogserver.Model.CatalogProtocol.Epoch;
 import dos.catalogserver.Model.CatalogProtocol.ReadState;
+import dos.catalogserver.Model.CatalogProtocol.Registration;
 import dos.catalogserver.Service.CatalogWrites;
 import dos.catalogserver.config.CatalogSettings;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -35,6 +38,16 @@ public class CatalogInternalController {
     @GetMapping("/catalog/books/{id}/read-state")
     public ReadState readState(@PathVariable int id) {
         return writes.readState(id);
+    }
+
+    @GetMapping("/catalog/cache-session")
+    public Epoch epoch() {
+        return writes.epoch();
+    }
+
+    @PostMapping("/catalog/cache-session")
+    public CacheSession register(@RequestBody JsonNode body) {
+        return writes.register(Registration.from(body));
     }
 
     @PutMapping("/catalog/operations/{operationId}")

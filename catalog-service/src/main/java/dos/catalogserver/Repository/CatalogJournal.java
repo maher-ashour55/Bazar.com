@@ -7,6 +7,7 @@ import dos.catalogserver.Exception.BookNotFoundException;
 import dos.catalogserver.Exception.CatalogFailure;
 import dos.catalogserver.Model.BookInfoResult;
 import dos.catalogserver.Model.CatalogProtocol.Apply;
+import dos.catalogserver.Model.CatalogProtocol.Fence;
 import dos.catalogserver.Model.CatalogProtocol.Mutation;
 import dos.catalogserver.Model.UpdateRequest;
 import org.springframework.http.HttpStatus;
@@ -16,7 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class CatalogJournal {
-    public enum Phase { APPLIED, DONE, ABORTED }
+    public enum Phase { APPLIED, REPLICATED, ABORTING, DONE, ABORTED }
 
     public record Entry(Mutation mutation, long baseVersion, long version, BookInfoResult book, Phase phase) {
         public Apply snapshot() {
@@ -37,7 +38,8 @@ public class CatalogJournal {
     public BookState book(int id) {
         return db.query("""
                 SELECT title, quantity, price, COALESCE(v.version, 0) AS version,
-                       EXISTS(SELECT 1 FROM catalog_writes w WHERE w.book_id=b.id AND w.phase='APPLIED') AS pending
+                       EXISTS(SELECT 1 FROM catalog_writes w WHERE w.book_id=b.id
+                              AND w.phase NOT IN ('DONE', 'ABORTED')) AS pending
                 FROM books b LEFT JOIN catalog_versions v ON v.book_id=b.id WHERE b.id=?
                 """, (rs, row) -> new BookState(new BookInfoResult(rs.getString("title"), rs.getInt("quantity"),
                 rs.getDouble("price")), rs.getLong("version"), rs.getBoolean("pending")), id)
@@ -69,7 +71,7 @@ public class CatalogJournal {
             setVersion(id, version);
         }
         var result = book(id).book();
-        Phase phase = changed == 1 ? Phase.APPLIED : Phase.ABORTED;
+        Phase phase = changed == 1 ? Phase.APPLIED : Phase.ABORTING;
         db.update("""
                 INSERT INTO catalog_writes
                   (operation_id, book_id, request_quantity, request_price, base_version, version, title, quantity, price, phase)
@@ -82,6 +84,25 @@ public class CatalogJournal {
 
     public void mark(UUID key, Phase phase) {
         db.update("UPDATE catalog_writes SET phase=? WHERE operation_id=?", phase.name(), key.toString());
+    }
+
+    public List<Fence> pending() {
+        return db.query("""
+                SELECT book_id, operation_id, base_version FROM catalog_writes
+                WHERE phase NOT IN ('DONE', 'ABORTED') ORDER BY rowid
+                """, (rs, row) -> new Fence(rs.getInt(1), UUID.fromString(rs.getString(2)), rs.getLong(3)));
+    }
+
+    public UUID epoch() {
+        return db.query("SELECT epoch FROM catalog_cache_session WHERE singleton=1",
+                (rs, row) -> UUID.fromString(rs.getString(1))).stream().findFirst().orElse(null);
+    }
+
+    public void register(UUID epoch) {
+        db.update("""
+                INSERT INTO catalog_cache_session (singleton, epoch) VALUES (1, ?)
+                ON CONFLICT(singleton) DO UPDATE SET epoch=excluded.epoch
+                """, epoch.toString());
     }
 
     @Transactional

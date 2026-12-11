@@ -19,6 +19,7 @@ import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 import org.springframework.web.client.RestClientResponseException;
+import tools.jackson.databind.JsonNode;
 
 @Component
 public class CatalogClient {
@@ -88,6 +89,9 @@ public class CatalogClient {
                 throw new BookNotFoundException(id);
             }
             if (status == 409 && method == HttpMethod.POST) {
+                if (operationId != null && !isStockRejection(ex)) {
+                    throw new CatalogServiceException(HttpStatus.SERVICE_UNAVAILABLE, "Catalog operation requires reconciliation");
+                }
                 throw new OutOfStockException(id);
             }
             if (status == 503) {
@@ -105,6 +109,20 @@ public class CatalogClient {
             throw new CatalogServiceException(HttpStatus.SERVICE_UNAVAILABLE, "Catalog service unavailable");
         } catch (RestClientException ex) {
             throw new CatalogServiceException(HttpStatus.BAD_GATEWAY, "Invalid Catalog response");
+        }
+    }
+
+    private static boolean isStockRejection(RestClientResponseException response) {
+        try {
+            JsonNode body = response.getResponseBodyAs(JsonNode.class);
+            if (body == null) {
+                return false;
+            }
+            String code = body.path("code").stringValue("");
+            return "OUT_OF_STOCK".equals(code) || (code.isEmpty()
+                    && body.path("error").stringValue("").toLowerCase(java.util.Locale.ROOT).contains("out of stock"));
+        } catch (RestClientException | IllegalStateException ex) {
+            return false;
         }
     }
 }

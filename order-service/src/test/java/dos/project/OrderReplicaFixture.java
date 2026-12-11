@@ -46,6 +46,8 @@ final class OrderReplicaFixture implements AutoCloseable {
     volatile boolean dropNextPeerAck;
     volatile boolean dropNextCatalogReply;
     volatile boolean catalogReplayEnabled;
+    volatile boolean catalogUnavailable;
+    int peerTimeoutMillis = 2500;
 
     OrderReplicaFixture(Path directory) throws IOException {
         this.directory = directory;
@@ -81,7 +83,7 @@ final class OrderReplicaFixture implements AutoCloseable {
                         "--order.coordinator-base-url=" + origin(coordinatorPort),
                         "--order.peer-base-url=" + origin(remotePort),
                         "--catalog.coordinator-base-url=" + origin(catalog.getAddress().getPort()),
-                        "--catalog.read-timeout=3s", "--HTTP_INTERNAL_TIMEOUT_MS=1000",
+                        "--catalog.read-timeout=3s", "--HTTP_INTERNAL_TIMEOUT_MS=" + peerTimeoutMillis,
                         "--HTTP_CATALOG_WRITE_TIMEOUT_MS=1500", "--HTTP_ORDER_WRITE_TIMEOUT_MS=8000",
                         "--order.catalog-idempotent-retry-enabled=" + catalogReplayEnabled, "--spring.main.banner-mode=off");
     }
@@ -123,6 +125,10 @@ final class OrderReplicaFixture implements AutoCloseable {
 
     private void catalogRequest(HttpExchange exchange) throws IOException {
         try (exchange) {
+            if (catalogUnavailable) {
+                send(exchange, 503, "{\"error\":\"Unavailable\"}");
+                return;
+            }
             String path = exchange.getRequestURI().getPath();
             int book = Integer.parseInt(path.substring(path.lastIndexOf('/') + 1));
             var stock = books.get(book);

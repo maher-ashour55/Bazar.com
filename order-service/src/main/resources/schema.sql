@@ -15,3 +15,5 @@ CREATE TABLE IF NOT EXISTS order_operations (
   error_status INTEGER,
   error TEXT
 );
+
+CREATE INDEX IF NOT EXISTS order_operations_state ON order_operations(state);

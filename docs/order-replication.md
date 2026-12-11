@@ -36,3 +36,48 @@ One coordinator owns every mutation. An in-process per-key admission map rejects
 SQLite uses a one-second busy timeout per connection. Foreign HTTP calls run outside SQLite transactions. Immutable replicated records can arrive out of order because each applies to its own unique operation and order UUID. The peer never updates a stored record on replay. The coordinator records success only after the ACK for that exact operation. SQLite can serialize short writes, and replica availability still determines whether a purchase can be confirmed.
 
 A13 packaged with 19 tests. Across both ingress services, 24 concurrent distinct purchases for two books produced 24 matching records per database with no duplicates. In a separate last-copy race both lookups saw one copy before decrement, and two Catalog decrement attempts produced one confirmed decrement, one HTTP 200, one HTTP 409 and stock zero. A simultaneous same-key request produced a pending response and no extra Catalog decrement.
+
+## Final verification for A11–A14
+
+The following commands ran with Java 21.0.2 and Maven 3.9.11. The Windows Maven Wrapper failed before launching Maven. The Order package used a fresh temporary `SPRING_DATASOURCE_URL`.
+
+```powershell
+mvn -B -ntp -f order-service/pom.xml package
+mvn -B -ntp -f frontend-service/pom.xml package
+mvn -B -ntp -f order-service/pom.xml '-Dtest=OrderConcurrencyTests,OrderRecoveryTests' test
+python -B order-service/src/test/scripts/two-replica-check.py order-service/target/project-0.0.1-SNAPSHOT.jar
+
+$env:ORDER_REPLICATION_ENABLED = 'false'
+$env:CACHE_ENABLED = 'false'
+$env:CACHE_CONSISTENCY_ENABLED = 'false'
+powershell -NoProfile -ExecutionPolicy Bypass -File tests/lab1-regression.ps1 `
+    -CatalogJar "$env:TEMP/bazar-catalog-lab1-6068c4df-95d8-46e5-a42c-f8a4a06bd245/target/Catalog-Server-0.0.1-SNAPSHOT.jar" `
+    -OrderJar order-service/target/project-0.0.1-SNAPSHOT.jar `
+    -FrontendJar frontend-service/target/frontend-service-0.0.1-SNAPSHOT.jar
+```
+
+| Run | Passed | Failed | Skipped |
+|---|---:|---:|---:|
+| Final Order Maven package | 26 | 0 | 0 |
+| Final Frontend Maven package | 117 | 0 | 0 |
+| Focused concurrency and recovery, three additional runs | 10 per run | 0 | 0 |
+| Real three-service Lab 1 regression | 10 | 0 | 0 |
+
+Separate JVMs ran the packaged Order JAR on loopback ports, each with an independent SQLite file. A Python HTTP stub simulated atomic Catalog stock updates. The workload included direct and forwarded purchases, eight concurrent distinct purchases, a last-copy race, a completed replay, conflicting key reuse, stock rejection and recovery after the peer JVM was stopped and restarted. The tested purchase endpoint and peer apply endpoint were the actual service routes.
+
+| Two-JVM measurement | Observed |
+|---|---:|
+| Client purchase requests | 17 |
+| Distinct client operation IDs | 14 |
+| HTTP 200 responses, including completed replay | 13 |
+| HTTP 409 responses | 3 |
+| Pending responses | 1 |
+| Catalog decrement requests | 13 |
+| Confirmed Catalog decrements | 12 |
+| Coordinator / peer logical records | 12 / 12 |
+| Duplicate logical order UUIDs | 0 |
+| Full logical record comparison | Matched |
+
+The two-JVM comparison includes operation UUID, order UUID, book ID, title and timestamp. A stub verifies the Catalog contract shape and Order behavior. It cannot establish real Catalog idempotency or consistency. The Lab 1 regression used the unchanged Catalog jar, temporary databases and both Frontend cache settings and Order replication disabled. Its last-copy check returned one 200, one 409, final stock zero and one stored order.
+
+See [Order replication recovery](order-replication-recovery.md) for the durable states and failure boundaries. The existing Frontend backend timeout is configurable and unchanged by purchase identity forwarding. When it expires, the caller must keep its key because the Order coordinator may finish later. The shared deployment settings, internal network isolation and real Catalog cooperation still require integration.

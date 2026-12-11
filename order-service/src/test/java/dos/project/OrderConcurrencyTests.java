@@ -89,7 +89,8 @@ class OrderConcurrencyTests {
             }
             starts.countDown();
             for (var task : tasks) {
-                assertThat(task.get(10, TimeUnit.SECONDS).statusCode()).isEqualTo(200);
+                var response = task.get(10, TimeUnit.SECONDS);
+                assertThat(response.statusCode()).as("Concurrent purchase response: %s", response.body()).isEqualTo(200);
             }
             assertThat(fixture.decrementRequests.get()).isEqualTo(24);
             assertThat(fixture.decrements.get()).isEqualTo(24);

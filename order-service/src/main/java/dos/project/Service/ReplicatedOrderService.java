@@ -15,6 +15,9 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,20 +34,55 @@ public class ReplicatedOrderService {
     private final OrderReplicaClient replicas;
     private final OrderOperationRepository operations;
     private final Map<UUID, Integer> active = new ConcurrentHashMap<>();
+    private final boolean catalogReplayEnabled;
+    private volatile boolean initialized;
 
     public ReplicatedOrderService(OrderReplicaSettings settings, CatalogClient catalog, OrderReplicaClient replicas,
-                                  OrderOperationRepository operations) {
+                                  OrderOperationRepository operations,
+                                  @Value("${order.catalog-idempotent-retry-enabled:false}") boolean catalogReplayEnabled) {
         this.settings = settings;
         this.catalog = catalog;
         this.replicas = replicas;
         this.operations = operations;
+        this.catalogReplayEnabled = catalogReplayEnabled;
     }
 
     public boolean enabled() {
         return settings.enabled();
     }
 
+    @EventListener(ApplicationReadyEvent.class)
+    public void recoverAfterStartup() {
+        try {
+            operations.checkLocalStorage();
+            if (enabled() && settings.coordinator()) {
+                // A bounded pass replays only local persistence and peer apply, never a Catalog mutation.
+                for (var operation : operations.replayableOnStartup(4)) {
+                    coordinate(operation.bookId(), operation.operationId());
+                }
+            }
+            initialized = true;
+        } catch (DataAccessException | TransactionException ex) {
+            log.warn("service=order replica={} stage=startup outcome=journal_unavailable", settings.id());
+        }
+    }
+
+    public boolean ready(boolean forwardedProbe) {
+        if (!initialized) {
+            return false;
+        }
+        try {
+            operations.checkLocalStorage();
+            return !enabled() || settings.coordinator() || (!forwardedProbe && replicas.coordinatorReady());
+        } catch (DataAccessException | TransactionException ex) {
+            return false;
+        }
+    }
+
     public ResponseEntity<?> purchase(int id, UUID key, boolean forwarded) {
+        if (!initialized) {
+            return error(HttpStatus.SERVICE_UNAVAILABLE, "Order journal is not ready");
+        }
         if (!settings.coordinator()) {
             if (forwarded) {
                 return error(HttpStatus.SERVICE_UNAVAILABLE, "Order coordinator unavailable");
@@ -74,17 +112,21 @@ public class ReplicatedOrderService {
 
     private ResponseEntity<?> execute(int id, UUID key) {
         try {
-            boolean fresh = operations.reserve(key, id);
+            operations.reserve(key, id);
             Operation operation = operations.find(key);
             if (operation.order().bookId() != id) {
                 return conflict();
             }
-            if (!fresh) {
-                return existing(operation);
-            }
-            ReplicatedOrder order = executeCatalog(operation);
-            operations.saveLocal(key, order);
-            return replicate(key, order);
+            return switch (operation.state()) {
+                case RECEIVED -> precheckAndPurchase(operation);
+                case DECREMENT_SENT -> catalogReplayEnabled ? confirmAndPersist(operation)
+                        : pending(key, HttpStatus.SERVICE_UNAVAILABLE, "Catalog decrement requires reconciliation");
+                case CATALOG_CONFIRMED -> persistAndReplicate(key, operation.order());
+                case LOCAL_SAVED -> replicate(key, operation.order());
+                case SUCCEEDED -> success(operation.order());
+                case REJECTED -> error(HttpStatus.valueOf(operation.errorStatus()), operation.error());
+                case APPLIED -> conflict();
+            };
         } catch (BookNotFoundException ex) {
             return reject(key, HttpStatus.NOT_FOUND, ex.getMessage());
         } catch (OutOfStockException ex) {
@@ -93,19 +135,41 @@ public class ReplicatedOrderService {
             return pending(key, ex.getStatus() == HttpStatus.GATEWAY_TIMEOUT ? HttpStatus.GATEWAY_TIMEOUT
                     : HttpStatus.SERVICE_UNAVAILABLE, "Catalog outcome not confirmed");
         } catch (DataAccessException | TransactionException ex) {
+            log.warn("service=order replica={} operationId={} stage=local_database exceptionType={}",
+                    settings.id(), key, ex.getClass().getSimpleName());
             return pending(key, HttpStatus.SERVICE_UNAVAILABLE, "Order persistence not confirmed");
         }
     }
 
-    private ReplicatedOrder executeCatalog(Operation operation) {
+    private ResponseEntity<?> precheckAndPurchase(Operation operation) {
         int bookId = operation.order().bookId();
         UUID key = operation.operationId();
-        if (catalog.getInfoForPurchase(bookId).getQuantity() == 0) {
-            throw new OutOfStockException(bookId);
+        try {
+            if (catalog.getInfoForPurchase(bookId).getQuantity() == 0) {
+                throw new OutOfStockException(bookId);
+            }
+        } catch (CatalogServiceException ex) {
+            // No stock mutation was attempted. The same key can start from this read checkpoint.
+            log.warn("service=order replica={} operationId={} stage=precheck status={}",
+                    settings.id(), key, ex.getStatus().value());
+            return error(ex.getStatus(), ex.getMessage());
         }
         operations.markSent(key);
+        return confirmAndPersist(operation);
+    }
+
+    private ResponseEntity<?> confirmAndPersist(Operation operation) {
+        int bookId = operation.order().bookId();
+        UUID key = operation.operationId();
         var updated = catalog.decrementStock(bookId, key);
-        return new ReplicatedOrder(operation.order().orderId(), bookId, updated.getTitle(), Instant.now());
+        var order = new ReplicatedOrder(operation.order().orderId(), bookId, updated.getTitle(), Instant.now());
+        operations.confirmCatalog(key, order);
+        return persistAndReplicate(key, order);
+    }
+
+    private ResponseEntity<?> persistAndReplicate(UUID key, ReplicatedOrder order) {
+        operations.saveLocal(key, order);
+        return replicate(key, order);
     }
 
     private ResponseEntity<?> replicate(UUID key, ReplicatedOrder order) {
@@ -120,17 +184,10 @@ public class ReplicatedOrderService {
         }
     }
 
-    private ResponseEntity<?> existing(Operation operation) {
-        return switch (operation.state()) {
-            case SUCCEEDED -> success(operation.order());
-            case REJECTED -> error(HttpStatus.valueOf(operation.errorStatus()), operation.error());
-            default -> pending(operation.operationId(), HttpStatus.SERVICE_UNAVAILABLE, "Purchase outcome is pending");
-        };
-    }
-
     private ResponseEntity<?> reject(UUID key, HttpStatus status, String message) {
         try {
             operations.reject(key, status.value(), message);
+            log.info("service=order replica={} operationId={} status={} outcome=rejected", settings.id(), key, status.value());
             return error(status, message);
         } catch (DataAccessException | TransactionException ex) {
             return pending(key, HttpStatus.SERVICE_UNAVAILABLE, "Purchase outcome is pending");

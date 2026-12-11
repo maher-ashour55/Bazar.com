@@ -3,6 +3,7 @@ package dos.project.Controller;
 import dos.project.Client.OrderReplicaClient;
 import dos.project.Model.ReplicatedOrder;
 import dos.project.Repository.OrderOperationRepository;
+import dos.project.Service.ReplicatedOrderService;
 import dos.project.config.OrderReplicaSettings;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
@@ -15,6 +16,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.transaction.TransactionException;
 import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -26,10 +28,26 @@ import tools.jackson.databind.JsonNode;
 public class OrderReplicationController {
     private final OrderReplicaSettings settings;
     private final OrderOperationRepository operations;
+    private final ReplicatedOrderService service;
 
-    public OrderReplicationController(OrderReplicaSettings settings, OrderOperationRepository operations) {
+    public OrderReplicationController(OrderReplicaSettings settings, OrderOperationRepository operations,
+                                      ReplicatedOrderService service) {
         this.settings = settings;
         this.operations = operations;
+        this.service = service;
+    }
+
+    @GetMapping("/internal/health/live")
+    public Map<String, String> live() {
+        return Map.of("status", "UP", "service", settings.id());
+    }
+
+    @GetMapping("/internal/health/ready")
+    public ResponseEntity<Map<String, String>> ready(
+            @RequestHeader(value = OrderReplicaClient.FORWARDED, required = false) String forwarded) {
+        boolean ready = service.ready(forwarded != null);
+        return ResponseEntity.status(ready ? HttpStatus.OK : HttpStatus.SERVICE_UNAVAILABLE)
+                .body(Map.of("status", ready ? "UP" : "DOWN", "service", settings.id()));
     }
 
     @PutMapping(path = "/internal/order/operations/{operationId}", consumes = "application/json",

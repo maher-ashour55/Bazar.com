@@ -11,8 +11,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository
 public class OrderOperationRepository {
-    public enum State { RECEIVED, DECREMENT_SENT, LOCAL_SAVED, SUCCEEDED, REJECTED, APPLIED }
+    public enum State { RECEIVED, DECREMENT_SENT, CATALOG_CONFIRMED, LOCAL_SAVED, SUCCEEDED, REJECTED, APPLIED }
     public record Operation(UUID operationId, ReplicatedOrder order, State state, int errorStatus, String error) { }
+    public record Recoverable(UUID operationId, int bookId) { }
 
     private final JdbcTemplate jdbc;
 
@@ -50,18 +51,37 @@ public class OrderOperationRepository {
                 """, status, error, operationId.toString()));
     }
 
+    public void confirmCatalog(UUID operationId, ReplicatedOrder order) {
+        requireTransition(jdbc.update("""
+                UPDATE order_operations SET state='CATALOG_CONFIRMED', title=?, purchased_at=?
+                WHERE operation_id=? AND state='DECREMENT_SENT'
+                """, order.title(), order.purchasedAt().toString(), operationId.toString()));
+    }
+
     @Transactional
     public void saveLocal(UUID operationId, ReplicatedOrder order) {
         requireTransition(jdbc.update("""
-                UPDATE order_operations SET state='LOCAL_SAVED', title=?, purchased_at=?
-                WHERE operation_id=? AND state='DECREMENT_SENT'
-                """, order.title(), order.purchasedAt().toString(), operationId.toString()));
+                UPDATE order_operations SET state='LOCAL_SAVED'
+                WHERE operation_id=? AND state='CATALOG_CONFIRMED'
+                """, operationId.toString()));
         insertOrder(order);
     }
 
     public void acknowledge(UUID operationId) {
         requireTransition(jdbc.update("UPDATE order_operations SET state='SUCCEEDED' WHERE operation_id=? AND state='LOCAL_SAVED'",
                 operationId.toString()));
+    }
+
+    public List<Recoverable> replayableOnStartup(int limit) {
+        return jdbc.query("""
+                SELECT operation_id, book_id FROM order_operations
+                WHERE state IN ('CATALOG_CONFIRMED','LOCAL_SAVED') ORDER BY rowid LIMIT ?
+                """, (rs, row) -> new Recoverable(UUID.fromString(rs.getString(1)), rs.getInt(2)), limit);
+    }
+
+    public void checkLocalStorage() {
+        jdbc.queryForObject("SELECT COUNT(*) FROM (SELECT 1 FROM orders LIMIT 1)", Integer.class);
+        jdbc.queryForObject("SELECT COUNT(*) FROM (SELECT 1 FROM order_operations LIMIT 1)", Integer.class);
     }
 
     @Transactional

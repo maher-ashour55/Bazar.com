@@ -56,6 +56,15 @@ public final class OrderReplicaClient {
         }
     }
 
+    public boolean coordinatorReady() {
+        try {
+            return replicationClient.get().uri(settings.coordinatorUrl().resolve("/internal/health/ready"))
+                    .header(FORWARDED, "true").retrieve().toBodilessEntity().getStatusCode() == HttpStatus.OK;
+        } catch (RestClientException ex) {
+            return false;
+        }
+    }
+
     public static HttpStatus unavailable(RestClientException failure) {
         Throwable cause = NestedExceptionUtils.getMostSpecificCause(failure);
         return failure instanceof ResourceAccessException

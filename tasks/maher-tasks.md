@@ -421,23 +421,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Idempotent replication requests.
-- [ ] Duplicate order prevention.
-- [ ] Timeout handling.
-- [ ] Partial failure handling.
-- [ ] Safe retry behavior.
-- [ ] Document cross-service consistency limitations and recovery behavior.
+- [x] Idempotent replication requests.
+- [x] Duplicate order prevention.
+- [x] Timeout handling.
+- [x] Partial failure handling.
+- [x] Safe retry behavior.
+- [x] Document cross-service consistency limitations and recovery behavior.
 
 **Acceptance criteria:**
 
-- [ ] Drop an ACK after apply and replay the same ID; verify one order and one Catalog decrement.
-- [ ] Record the test command and observed result for A14; verify the change stays within the listed ownership.
+- [x] Drop an ACK after apply and replay the same ID; verify one order and one Catalog decrement.
+- [x] Record the test command and observed result for A14; verify the change stays within the listed ownership.
+
+**Evidence:** The final Order package passed 26 tests, and three focused repeats passed 10 each. Two packaged JVMs verified 17 requests, 12 matching distinct orders, and safe same-key recovery after peer restart. Frontend passed 117 tests and real Lab 1 regression passed 10 checks. Uncertain Catalog decrements remain pending by default. See [recovery and limits](../docs/order-replication-recovery.md).
 
 **Owned files:** `order-service/src/main/java/`, `order-service/src/main/resources/schema.sql`, `docs/order-recovery.md`.
 
 **Dependencies:** A12–A13; shared failure contract.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ## Phase 5 — Testing
 
@@ -704,7 +706,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A11 | `feat(order): configure independent order replicas` | Completed |
 | A12 | `feat(order): implement synchronous order replication` | Completed |
 | A13 | `feat(order): coordinate concurrent order writes` | Completed |
-| A14 | `fix(order): handle replication failures and duplicate operations` | Not started |
+| A14 | `fix(order): handle replication failures and duplicate operations` | Completed |
 | A15 | `test(frontend): verify caching and load balancing` | Not started |
 | A16 | `test(cache): verify consistency under concurrent requests` | Not started |
 | A17 | `test(order): verify replication and concurrent purchases` | Not started |

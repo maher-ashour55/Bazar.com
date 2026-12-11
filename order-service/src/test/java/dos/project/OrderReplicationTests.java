@@ -1,6 +1,9 @@
 package dos.project;
 
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.UUID;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -14,7 +17,7 @@ class OrderReplicationTests {
     @TempDir Path directory;
 
     @Test
-    void bothIngresesUseOneCoordinatorAndWaitForDurablePeerApply() throws Exception {
+    void bothIngressesUseOneCoordinatorAndWaitForDurablePeerApply() throws Exception {
         try (var fixture = new OrderReplicaFixture(directory)) {
             fixture.books.put(2, new AtomicInteger(4));
             fixture.startPeer();
@@ -47,6 +50,34 @@ class OrderReplicationTests {
             assertThat(fixture.catalogKeys.keySet()).containsExactlyInAnyOrder(direct, forwarded);
             assertThat(fixture.applyRequests.get()).isEqualTo(2);
             assertThat(fixture.apply(fixture.peerPort, UUID.randomUUID(), "{}").statusCode()).isEqualTo(400);
+        }
+    }
+
+    @Test
+    void peerRejectsMalformedRecordsAndPathHeaderMismatchBeforePersistence() throws Exception {
+        try (var fixture = new OrderReplicaFixture(directory)) {
+            fixture.startPeer();
+            UUID operation = UUID.randomUUID();
+            String payload = """
+                    {"orderId":"%s","bookId":2,"title":"Book 2","purchasedAt":"2026-12-11T00:00:00Z"}
+                    """.formatted(UUID.randomUUID());
+            var mismatch = HttpRequest.newBuilder(OrderReplicaFixture.origin(fixture.peerPort)
+                            .resolve("/internal/order/operations/" + operation))
+                    .timeout(Duration.ofSeconds(4))
+                    .header("Idempotency-Key", UUID.randomUUID().toString())
+                    .header("Content-Type", "application/json")
+                    .PUT(HttpRequest.BodyPublishers.ofString(payload)).build();
+            var response = fixture.client.send(mismatch, HttpResponse.BodyHandlers.ofString());
+            assertThat(response.statusCode()).isEqualTo(400);
+            assertThat(response.headers().firstValue("Content-Type").orElseThrow()).startsWith("application/json");
+            assertThat(fixture.apply(fixture.peerPort, operation,
+                    payload.replace("\"bookId\":2", "\"bookId\":0")).statusCode()).isEqualTo(400);
+            assertThat(fixture.apply(fixture.peerPort, operation,
+                    payload.replace("2026-12-11T00:00:00Z", "invalid")).statusCode()).isEqualTo(400);
+            assertThat(fixture.logicalRows(false)).isEmpty();
+            assertThat(fixture.database(false).queryForObject("SELECT COUNT(*) FROM order_operations",
+                    Integer.class)).isZero();
+            assertThat(fixture.database(false).queryForObject("SELECT COUNT(*) FROM orders", Integer.class)).isZero();
         }
     }
 

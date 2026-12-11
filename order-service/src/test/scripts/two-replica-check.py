@@ -35,7 +35,7 @@ def request(port, method, path, key=None):
 
 class CatalogFixture:
     def __init__(self):
-        self.stock = {2: 30, 3: 30, 4: 1, 5: 0, 6: 3}
+        self.stock = {2: 60, 3: 60, 4: 1, 5: 0, 6: 3}
         self.requests = 0
         self.confirmed = 0
         self.keys = {}
@@ -145,12 +145,19 @@ def stop(process):
             process.wait(timeout=8)
 
 
-def rows(database):
+def rows(database, successful_state):
     with closing(sqlite3.connect(database.as_uri() + "?mode=ro", uri=True)) as connection:
-        return connection.execute("""
+        assert connection.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
+        logical = connection.execute("""
             SELECT operation_id, order_id, book_id, title, purchased_at
-            FROM order_operations WHERE state IN ('SUCCEEDED', 'APPLIED') ORDER BY operation_id
-            """).fetchall()
+            FROM order_operations WHERE state = ? ORDER BY operation_id
+            """, (successful_state,)).fetchall()
+        physical = connection.execute("SELECT book_id, title, purchased_at FROM orders").fetchall()
+        assert Counter(physical) == Counter(row[2:] for row in logical)
+        assert len({row[0] for row in logical}) == len(logical)
+        assert len({row[1] for row in logical}) == len(logical)
+        assert all(row[3] and row[4] for row in logical)
+        return logical
 
 
 def run(jar):
@@ -171,38 +178,13 @@ def run(jar):
             keys.add(key)
         return status, body
 
-    try:
-        peer = start(jar, directory, "order-2", secondary, primary, primary, catalog.port)
-        wait_for(peer, secondary, "/internal/health/live")
-        coordinator = start(jar, directory, "order-1", primary, secondary, primary, catalog.port)
-        wait_for(coordinator, primary, "/internal/health/ready")
-        wait_for(peer, secondary, "/internal/health/ready")
-        first_key = uuid4()
-        assert purchase(primary, 2, first_key)[0] == 200
-        assert purchase(secondary, 3)[0] == 200
-        with ThreadPoolExecutor(max_workers=8) as pool:
-            stress = [pool.submit(purchase, primary if i % 2 == 0 else secondary, 2 + i % 2)
-                      for i in range(8)]
-            assert all(future.result()[0] == 200 for future in stress)
-            last_copy = [pool.submit(purchase, port, 4) for port in (primary, secondary)]
-            assert sorted(future.result()[0] for future in last_copy) == [200, 409]
-        assert catalog.stock[4] == 0
-        assert purchase(secondary, 2, first_key)[0] == 200
-        assert purchase(primary, 3, first_key)[0] == 409
-        assert purchase(primary, 5)[0] == 409
-
-        # A stopped peer cannot ACK. Restart only this fixture's process and replay the same purchase key.
-        stop(peer)
-        pending_key = uuid4()
-        pending_status, pending_body = purchase(primary, 6, pending_key)
-        assert pending_status in (503, 504) and pending_body["code"] == "WRITE_PENDING"
-        peer = start(jar, directory, "order-2", secondary, primary, primary, catalog.port)
-        wait_for(peer, secondary, "/internal/health/ready")
-        assert purchase(secondary, 6, pending_key)[0] == 200
-        one = rows(directory / "order-1.db")
-        two = rows(directory / "order-2.db")
-        duplicates = len(one) - len({row[1] for row in one}) + len(two) - len({row[1] for row in two})
-        report = {
+    def compare(phase):
+        one = rows(directory / "order-1.db", "SUCCEEDED")
+        two = rows(directory / "order-2.db", "APPLIED")
+        assert one == two
+        assert coordinator.poll() is None and peer.poll() is None
+        print(json.dumps({
+            "phase": phase,
             "client_requests": len(outcomes),
             "distinct_operation_ids": len(keys),
             "successful_responses": outcomes.count(200),
@@ -212,14 +194,69 @@ def run(jar):
             "confirmed_catalog_decrements": catalog.confirmed,
             "coordinator_records": len(one),
             "peer_records": len(two),
-            "duplicate_order_uuids": duplicates,
-            "logical_records_match": one == two,
-        }
-        print(json.dumps(report, indent=2), flush=True)
-        assert Counter(outcomes)[200] == 13 and Counter(outcomes)[409] == 3
-        assert len(keys) == 14 and len(outcomes) == 17
-        assert len(one) == len(two) == catalog.confirmed == 12
-        assert one == two and duplicates == 0 and catalog.requests == 13
+            "duplicate_order_uuids": 0,
+            "logical_records_match": True,
+            "sqlite_integrity": "ok/ok",
+            "catalog_stock": catalog.stock,
+        }, indent=2), flush=True)
+        return len(one)
+
+    try:
+        peer = start(jar, directory, "order-2", secondary, primary, primary, catalog.port)
+        wait_for(peer, secondary, "/internal/health/live")
+        assert request(secondary, "GET", "/internal/health/ready")[0] == 503
+        coordinator = start(jar, directory, "order-1", primary, secondary, primary, catalog.port)
+        wait_for(coordinator, primary, "/internal/health/ready")
+        wait_for(peer, secondary, "/internal/health/ready")
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            stress = [pool.submit(purchase, primary if i % 2 == 0 else secondary, 2 + i % 2)
+                      for i in range(50)]
+            assert all(status == 200 for status, _ in [future.result() for future in stress])
+        assert len(keys) == len(outcomes) == catalog.requests == catalog.confirmed == 50
+        assert catalog.stock == {2: 35, 3: 35, 4: 1, 5: 0, 6: 3}
+        assert compare("healthy_concurrent") == 50
+
+        first_key = uuid4()
+        first = purchase(primary, 2, first_key)
+        assert first[0] == 200
+        assert purchase(secondary, 3)[0] == 200
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            last_copy = [pool.submit(purchase, port, 4) for port in (primary, secondary)]
+            assert sorted(future.result()[0] for future in last_copy) == [200, 409]
+            duplicates = [pool.submit(purchase, port, 2, first_key)
+                          for port in (primary, secondary) * 2]
+            replay_responses = [future.result() for future in duplicates]
+        replay_pending = 0
+        for response in replay_responses:
+            if response != first:
+                status, body = response
+                assert status == 503 and body["code"] == "WRITE_PENDING" and body["operationId"] == str(first_key)
+                replay_pending += 1
+        assert purchase(secondary, 2, first_key) == first
+        assert catalog.stock[4] == 0
+        assert purchase(primary, 3, first_key)[0] == 409
+        assert purchase(primary, 5)[0] == 409
+
+        # Restart both fixture processes on their original databases while peer apply is pending.
+        stop(peer)
+        pending_key = uuid4()
+        pending_status, pending_body = purchase(primary, 6, pending_key)
+        assert pending_status in (503, 504) and pending_body["code"] == "WRITE_PENDING"
+        assert request(primary, "GET", "/internal/health/live")[0] == 200
+        assert request(primary, "GET", "/internal/health/ready")[0] == 200
+        stop(coordinator)
+        peer = start(jar, directory, "order-2", secondary, primary, primary, catalog.port)
+        wait_for(peer, secondary, "/internal/health/live")
+        assert request(secondary, "GET", "/internal/health/ready")[0] == 503
+        coordinator = start(jar, directory, "order-1", primary, secondary, primary, catalog.port)
+        wait_for(coordinator, primary, "/internal/health/ready")
+        wait_for(peer, secondary, "/internal/health/ready")
+        assert purchase(secondary, 6, pending_key)[0] == 200
+        assert compare("including_replay_race_and_restarts") == catalog.confirmed == 54
+        assert Counter(outcomes)[200] == 59 - replay_pending and Counter(outcomes)[409] == 3
+        assert sum(status in (503, 504) for status in outcomes) == 1 + replay_pending
+        assert len(keys) == 56 and len(outcomes) == 63 and catalog.requests == 55
+        assert catalog.stock == {2: 34, 3: 34, 4: 0, 5: 0, 6: 2}
     finally:
         stop(coordinator)
         stop(peer)

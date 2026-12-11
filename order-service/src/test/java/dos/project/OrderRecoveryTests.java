@@ -165,6 +165,29 @@ class OrderRecoveryTests {
     }
 
     @Test
+    void localStorageFailureMakesReplicaUnreadyWithoutStoppingLiveness() throws Exception {
+        try (var fixture = running()) {
+            UUID key = UUID.randomUUID();
+            assertThat(fixture.purchase(fixture.coordinatorPort, 2, key).statusCode()).isEqualTo(200);
+            var database = fixture.database(true);
+            database.execute("ALTER TABLE orders RENAME TO unavailable_orders");
+            try {
+                assertThat(health(fixture, fixture.coordinatorPort, "live").statusCode()).isEqualTo(200);
+                assertThat(health(fixture, fixture.peerPort, "live").statusCode()).isEqualTo(200);
+                assertThat(health(fixture, fixture.coordinatorPort, "ready").statusCode()).isEqualTo(503);
+                assertThat(health(fixture, fixture.peerPort, "ready").statusCode()).isEqualTo(503);
+            } finally {
+                database.execute("ALTER TABLE unavailable_orders RENAME TO orders");
+            }
+            assertThat(health(fixture, fixture.coordinatorPort, "ready").statusCode()).isEqualTo(200);
+            assertThat(health(fixture, fixture.peerPort, "ready").statusCode()).isEqualTo(200);
+            assertThat(database.queryForObject("SELECT COUNT(*) FROM orders", Integer.class)).isEqualTo(1);
+            assertThat(fixture.logicalRows(true)).hasSize(1).isEqualTo(fixture.logicalRows(false));
+            assertThat(fixture.decrementRequests.get()).isEqualTo(1);
+        }
+    }
+
+    @Test
     void precheckOutageIsSafeToRetryAndConfirmedStockRejectionIsTerminal() throws Exception {
         try (var fixture = running()) {
             UUID key = UUID.randomUUID();

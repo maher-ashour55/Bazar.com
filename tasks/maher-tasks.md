@@ -508,23 +508,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Order replica synchronization.
-- [ ] Concurrent purchase requests.
-- [ ] Duplicate operation handling.
-- [ ] Replication failure handling.
-- [ ] Order persistence.
-- [ ] Mock Catalog integration.
+- [x] Order replica synchronization.
+- [x] Concurrent purchase requests.
+- [x] Duplicate operation handling.
+- [x] Replication failure handling.
+- [x] Order persistence.
+- [x] Mock Catalog integration.
 
 **Acceptance criteria:**
 
-- [ ] Use two disposable SQLite files and mock Catalog; compare stored records after reopen and replay.
-- [ ] Record the test command and observed result for A17; verify the change stays within the listed ownership.
+- [x] Use two disposable SQLite files and mock Catalog; compare stored records after reopen and replay.
+- [x] Record the test command and observed result for A17; verify the change stays within the listed ownership.
+
+**Evidence:** [Order replication verification](../docs/order-replication-verification.md) and [independent quality gate](../docs/lab2-independent-verification.md). Order package passed 28 cases, five focused rounds passed 14 cases each, both SQLite databases matched in three real two-JVM runs, and the real Lab 1 regression passed 10 assertions.
 
 **Owned files:** `order-service/src/test/java/`.
 
 **Dependencies:** A11–A14; mock Catalog.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A18 — Validate the integrated system against the mandatory functional requirements
 
@@ -713,7 +715,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A14 | `fix(order): handle replication failures and duplicate operations` | Completed |
 | A15 | `test(frontend): verify caching and load balancing` | Completed |
 | A16 | `test(cache): verify consistency under concurrent requests` | Completed |
-| A17 | `test(order): verify replication and concurrent purchases` | Not started |
+| A17 | `test(order): verify replication and concurrent purchases` | Completed |
 | A18 | `test(integration): verify end-to-end system consistency` | Not started |
 | A19 | `test(performance): implement response time measurement scripts` | Not started |
 | A20 | `test(performance): measure cache invalidation overhead` | Not started |

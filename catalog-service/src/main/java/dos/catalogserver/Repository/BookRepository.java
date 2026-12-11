@@ -3,13 +3,11 @@ package dos.catalogserver.Repository;
 
 import dos.catalogserver.Model.Book;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 public class BookRepository {
@@ -24,23 +22,6 @@ public class BookRepository {
                 new BeanPropertyRowMapper<>(Book.class),
                 topic
         );
-    }
-
-    public Optional<Book> findById(int id) {
-        String sql = "SELECT * FROM books WHERE id = ?";
-
-        try {
-            Book book = jdbcTemplate.queryForObject(
-                    sql,
-                    new BeanPropertyRowMapper<>(Book.class),
-                    id
-            );
-
-            return Optional.ofNullable(book);
-
-        } catch (EmptyResultDataAccessException ex) {
-            return Optional.empty();
-        }
     }
 
     public int update(int id, Integer quantity, Double price) {

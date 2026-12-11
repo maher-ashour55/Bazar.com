@@ -1,0 +1,103 @@
+package dos.catalogserver.Service;
+
+import java.net.URI;
+import java.net.SocketTimeoutException;
+import java.net.http.HttpClient;
+import java.net.http.HttpTimeoutException;
+import java.time.Duration;
+import java.util.UUID;
+
+import dos.catalogserver.Exception.CatalogFailure;
+import dos.catalogserver.Model.CatalogProtocol.Ack;
+import dos.catalogserver.Model.CatalogProtocol.Apply;
+import dos.catalogserver.Model.CatalogProtocol.Mutation;
+import dos.catalogserver.config.CatalogSettings;
+import org.springframework.core.NestedExceptionUtils;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+import tools.jackson.databind.JsonNode;
+
+import static dos.catalogserver.Model.CatalogProtocol.*;
+
+@Component
+class CatalogPeer {
+    private final CatalogSettings settings;
+    private final RestClient internal;
+    private final RestClient forward;
+
+    CatalogPeer(CatalogSettings settings) {
+        this.settings = settings;
+        var http = HttpClient.newBuilder().connectTimeout(settings.connectTimeout()).build();
+        internal = client(http, settings.internalTimeout());
+        forward = client(http, settings.forwardTimeout());
+    }
+
+    void replicate(UUID key, Apply snapshot) {
+        URI url = settings.peer().resolve("/internal/catalog/operations/" + key);
+        var result = internal.put().uri(url).header(KEY, key.toString()).contentType(MediaType.APPLICATION_JSON)
+                .body(snapshot).retrieve().toEntity(Ack.class);
+        if (result.getStatusCode().value() != 200 || result.getBody() == null
+                || !new Ack(key, "APPLIED").equals(result.getBody())) {
+            throw new RestClientException("Invalid Catalog replica acknowledgement");
+        }
+    }
+
+    long settledVersion(int id) {
+        URI url = settings.coordinator().resolve("/internal/catalog/books/" + id + "/read-state");
+        try {
+            var response = internal.get().uri(url).retrieve().toEntity(JsonNode.class);
+            var body = response.getBody();
+            if (response.getStatusCode().value() == 200 && body != null) {
+                var version = body.path("version");
+                if (version.isIntegralNumber() && version.canConvertToLong() && version.longValue() >= 0) {
+                    return version.longValue();
+                }
+            }
+        } catch (RestClientException ex) {
+            throw CatalogFailure.unavailable("Coordinator could not confirm the book version");
+        }
+        throw CatalogFailure.unavailable("Invalid coordinator read state");
+    }
+
+    ResponseEntity<byte[]> forward(Mutation mutation) {
+        boolean decrement = mutation.update() == null;
+        URI url = settings.coordinator().resolve("/api/catalog/" + (decrement ? "decrement/" : "update/")
+                + mutation.bookId());
+        try {
+            var request = forward.method(decrement ? HttpMethod.POST : HttpMethod.PUT).uri(url)
+                    .header(KEY, mutation.key().toString()).header(FORWARDED, "true");
+            if (!decrement) {
+                request.contentType(MediaType.APPLICATION_JSON).body(mutation.update());
+            }
+            return request.exchange((sent, response) -> {
+                var result = ResponseEntity.status(response.getStatusCode()).header(KEY, mutation.key().toString());
+                var headers = response.getHeaders();
+                if (headers.getContentType() != null) {
+                    result.contentType(headers.getContentType());
+                }
+                if (headers.getFirst(VERSION) != null) {
+                    result.header(VERSION, headers.getFirst(VERSION));
+                }
+                return result.body(response.getBody().readAllBytes());
+            });
+        } catch (RestClientException ex) {
+            throw CatalogFailure.pending(mutation.key(), timedOut(ex));
+        }
+    }
+
+    static boolean timedOut(RestClientException ex) {
+        Throwable cause = NestedExceptionUtils.getMostSpecificCause(ex);
+        return cause instanceof HttpTimeoutException || cause instanceof SocketTimeoutException;
+    }
+
+    private static RestClient client(HttpClient http, Duration timeout) {
+        var requests = new JdkClientHttpRequestFactory(http);
+        requests.setReadTimeout(timeout);
+        return RestClient.builder().requestFactory(requests).build();
+    }
+}

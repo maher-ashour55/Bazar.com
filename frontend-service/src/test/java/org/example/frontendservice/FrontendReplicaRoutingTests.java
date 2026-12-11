@@ -24,6 +24,7 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
@@ -84,15 +85,15 @@ class FrontendReplicaRoutingTests {
     }
 
     @Test
-    void distributesOneHundredSequentialRequestsPerGroupExactlyEvenly() throws Exception {
-        for (int i = 0; i < 100; i++) {
+    void distributesTwoHundredSequentialRequestsPerGroupExactlyEvenly() throws Exception {
+        for (int i = 0; i < 200; i++) {
             boolean first = i % 2 == 0;
             info(first ? "catalog-1" : "catalog-2");
             purchase(first ? "order-1" : "order-2");
         }
 
-        assertGroup("Sequential Catalog", catalogOne, catalogTwo, INFO, 50);
-        assertGroup("Sequential Order", orderOne, orderTwo, PURCHASE, 50);
+        assertGroup("Sequential Catalog", catalogOne, catalogTwo, INFO, 100);
+        assertGroup("Sequential Order", orderOne, orderTwo, PURCHASE, 100);
     }
 
     @Test
@@ -139,13 +140,19 @@ class FrontendReplicaRoutingTests {
                 orderOne.origin() + "," + orderTwo.origin(), Duration.ofMillis(800));
         var finish = new CountDownLatch(1);
         orderOne.pauseResponse = finish;
+        String key = UUID.randomUUID().toString();
         try {
-            mvc.perform(post("/purchase/2")).andExpect(status().isGatewayTimeout())
-                    .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON));
+            mvc.perform(post("/purchase/2").header("Idempotency-Key", key)).andExpect(status().isGatewayTimeout())
+                    .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
+                    .andExpect(header().string("Idempotency-Key", key));
             assertThat(orderOne.requests).containsExactly(PURCHASE);
             assertThat(orderTwo.requests).isEmpty();
-            purchase("order-2");
+            mvc.perform(post("/purchase/2").header("Idempotency-Key", key)).andExpect(status().isOk())
+                    .andExpect(header().string("Idempotency-Key", key))
+                    .andExpect(jsonPath("$.message").value("bought book order-2"));
             assertThat(orderTwo.requests).containsExactly(PURCHASE);
+            assertThat(orderOne.purchaseKeys).containsExactly(key);
+            assertThat(orderTwo.purchaseKeys).containsExactly(key);
         } finally {
             finish.countDown();
         }
@@ -167,8 +174,10 @@ class FrontendReplicaRoutingTests {
         mvc = createFrontend(catalogOne.origin(), orderOne.origin(), Duration.ofSeconds(3));
         search("catalog-1");
         info("catalog-1");
-        purchase("order-1");
-        purchase("order-1");
+        String firstKey = purchase("order-1");
+        String secondKey = purchase("order-1");
+        assertThat(UUID.fromString(firstKey)).isNotEqualTo(UUID.fromString(secondKey));
+        assertThat(orderOne.purchaseKeys).containsExactly(firstKey, secondKey);
         assertThat(catalogOne.requests).containsExactly(SEARCH, INFO);
         assertThat(orderOne.requests).containsExactly(PURCHASE, PURCHASE);
         assertThat(catalogTwo.requests).isEmpty();
@@ -187,10 +196,11 @@ class FrontendReplicaRoutingTests {
                 .andExpect(jsonPath("$.title").value(replica));
     }
 
-    private void purchase(String replica) throws Exception {
-        mvc.perform(post("/purchase/2")).andExpect(status().isOk())
+    private String purchase(String replica) throws Exception {
+        return mvc.perform(post("/purchase/2")).andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(APPLICATION_JSON))
-                .andExpect(jsonPath("$.message").value("bought book " + replica));
+                .andExpect(jsonPath("$.message").value("bought book " + replica))
+                .andReturn().getResponse().getHeader("Idempotency-Key");
     }
 
     private BackendStub stub(String name) throws IOException {
@@ -223,6 +233,7 @@ class FrontendReplicaRoutingTests {
         private final String name;
         private final HttpServer server;
         private final List<String> requests = new CopyOnWriteArrayList<>();
+        private final List<String> purchaseKeys = new CopyOnWriteArrayList<>();
         private volatile CountDownLatch pauseResponse;
         private volatile boolean conflict;
         private boolean closed;
@@ -253,6 +264,9 @@ class FrontendReplicaRoutingTests {
             try (exchange) {
                 String request = exchange.getRequestMethod() + " " + exchange.getRequestURI();
                 requests.add(request);
+                if (PURCHASE.equals(request)) {
+                    purchaseKeys.add(exchange.getRequestHeaders().getFirst("Idempotency-Key"));
+                }
                 CountDownLatch pause = pauseResponse;
                 if (pause != null) {
                     try {

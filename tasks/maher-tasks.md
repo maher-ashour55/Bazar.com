@@ -451,24 +451,26 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Cache hit tests.
-- [ ] Cache miss tests.
-- [ ] Cache disabled tests.
-- [ ] Catalog load balancing tests.
-- [ ] Order load balancing tests.
-- [ ] Backend error forwarding tests.
-- [ ] Mock Catalog testing.
+- [x] Cache hit tests.
+- [x] Cache miss tests.
+- [x] Cache disabled tests.
+- [x] Catalog load balancing tests.
+- [x] Order load balancing tests.
+- [x] Backend error forwarding tests.
+- [x] Mock Catalog testing.
 
 **Acceptance criteria:**
 
-- [ ] Assert cache counters, replica routes and backend call counts using mock peers.
-- [ ] Record the test command and observed result for A15; verify the change stays within the listed ownership.
+- [x] Assert cache counters, replica routes and backend call counts using mock peers.
+- [x] Record the test command and observed result for A15; verify the change stays within the listed ownership.
+
+**Evidence:** [Frontend routing and cache verification](../docs/frontend-verification.md). Full Frontend package passed 117 test cases. Both replica groups split 200 sequential requests 100/100.
 
 **Owned files:** `frontend-service/src/test/java/`.
 
 **Dependencies:** A05–A10; mock peers.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A16 — Exercise cache fencing under concurrent and interrupted writes
 
@@ -707,7 +709,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A12 | `feat(order): implement synchronous order replication` | Completed |
 | A13 | `feat(order): coordinate concurrent order writes` | Completed |
 | A14 | `fix(order): handle replication failures and duplicate operations` | Completed |
-| A15 | `test(frontend): verify caching and load balancing` | Not started |
+| A15 | `test(frontend): verify caching and load balancing` | Completed |
 | A16 | `test(cache): verify consistency under concurrent requests` | Not started |
 | A17 | `test(order): verify replication and concurrent purchases` | Not started |
 | A18 | `test(integration): verify end-to-end system consistency` | Not started |

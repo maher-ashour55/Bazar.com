@@ -56,14 +56,27 @@ class FrontendCacheHttpTests {
         assertThat(info(f.mvc(), "02", "catalog-1 book 2")).isEqualTo(first);
         purchase(f.mvc(), "order-1");
         info(f.mvc(), "3", "catalog-2 book 3");
+        f.mvc().perform(get("/search/{topic}", "distributed systems")).andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].title").value("catalog-1"));
         info(f.mvc(), "2", "catalog-1 book 2");
         info(f.mvc(), "3", "catalog-2 book 3");
         purchase(f.mvc(), "order-2");
+        f.c2.reply = request -> new Reply(404, JSON, "{\"error\":\"Missing book\"}");
+        f.mvc().perform(get("/info/8")).andExpect(status().isNotFound())
+                .andExpect(content().contentType(JSON));
+        info(f.mvc(), "2", "catalog-1 book 2");
 
-        assertThat(f.c1.requests).containsExactly(INFO + "2");
-        assertThat(f.c2.requests).containsExactly(INFO + "3");
+        assertThat(f.c1.requests).containsExactly(INFO + "2", SEARCH);
+        assertThat(f.c2.requests).containsExactly(INFO + "3", INFO + "8");
         assertThat(f.o1.requests).containsExactly(PURCHASE);
         assertThat(f.o2.requests).containsExactly(PURCHASE);
+        var metrics = f.cache().metricsSnapshot();
+        assertThat(metrics.hits()).isEqualTo(4);
+        assertThat(metrics.misses()).isEqualTo(3);
+        assertThat(metrics.backendRequests()).isEqualTo(3);
+        assertThat(metrics.evictions()).isZero();
+        assertThat(metrics.hitRatio()).isEqualTo(4.0 / 7);
+        System.out.println("Mixed frontend: clients=10 Catalog=2/2 Order=1/1 hits=4 misses=3 evictions=0 failures=1");
     }
 
     @Test
@@ -174,6 +187,12 @@ class FrontendCacheHttpTests {
             assertThat(f.c2.requests).hasSize(50).containsOnly(INFO + "2");
         }
         int backendCalls = f.c1.requests.size() + f.c2.requests.size();
+        var metrics = f.cache().metricsSnapshot();
+        assertThat(metrics.backendRequests()).isEqualTo(backendCalls);
+        assertThat(metrics.hits()).isEqualTo(enabled ? 99 : 0);
+        assertThat(metrics.misses()).isEqualTo(enabled ? 1 : 0);
+        assertThat(metrics.disabledBypasses()).isEqualTo(enabled ? 0 : 100);
+        assertThat(metrics.evictions()).isZero();
         System.out.printf("Cache enabled=%s clients=100 Catalog=%d avoided=%d failures=0%n",
                 enabled, backendCalls, 100 - backendCalls);
     }
@@ -288,7 +307,7 @@ class FrontendCacheHttpTests {
                 config.backendReplicas(environment), cache, new CacheWriteCoordinator(cache, false), enabled);
         MockMvc mvc = MockMvcBuilders.standaloneSetup(new FrontendController(frontend))
                 .setControllerAdvice(new FrontendErrorHandler()).build();
-        return new Fixture(mvc, c1, c2, o1, o2);
+        return new Fixture(mvc, c1, c2, o1, o2, cache);
     }
 
     private Stub start(String name) throws IOException {
@@ -308,7 +327,7 @@ class FrontendCacheHttpTests {
         }
     }
 
-    private record Fixture(MockMvc mvc, Stub c1, Stub c2, Stub o1, Stub o2) {
+    private record Fixture(MockMvc mvc, Stub c1, Stub c2, Stub o1, Stub o2, BookInfoCache cache) {
     }
 
     private record Reply(int status, String contentType, String body) {

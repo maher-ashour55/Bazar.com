@@ -1,24 +1,22 @@
-
 package dos.catalogserver.Controller;
 
 import dos.catalogserver.Model.BookInfoResult;
 import dos.catalogserver.Model.BookSearchResult;
 import dos.catalogserver.Model.UpdateRequest;
 import dos.catalogserver.Service.CatalogService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tools.jackson.databind.JsonNode;
 
 import java.util.List;
-import java.util.Map;
 
 @RestController
 @RequestMapping("/api/catalog")
 public class CatalogController {
+    private final CatalogService service;
 
-    @Autowired
-    private CatalogService service;
+    public CatalogController(CatalogService service) {
+        this.service = service;
+    }
 
     @GetMapping("/search/{topic}")
     public List<BookSearchResult> search(@PathVariable String topic) {
@@ -31,24 +29,12 @@ public class CatalogController {
     }
 
     @PutMapping("/update/{id}")
-    public BookInfoResult update(
-            @PathVariable int id,
-            @RequestBody UpdateRequest request) {
-        return service.update(id, request);
+    public BookInfoResult update(@PathVariable int id, @RequestBody JsonNode request) {
+        return service.update(id, UpdateRequest.from(request));
     }
 
-    // Atomically decrement stock by one.
     @PostMapping("/decrement/{id}")
-    public ResponseEntity<?> decrement(@PathVariable int id) {
-
-        BookInfoResult result = service.decrementStock(id);
-
-        if (result == null) {
-            return ResponseEntity
-                    .status(HttpStatus.CONFLICT)
-                    .body(Map.of("error", "Item out of stock"));
-        }
-
-        return ResponseEntity.ok(result);
+    public BookInfoResult decrement(@PathVariable int id) {
+        return service.decrementStock(id);
     }
 }

@@ -1,0 +1,68 @@
+Bazar.com Lab 2 verification excerpts
+Maven tests and builds used Java 21.0.8 and Maven Wrapper 3.9.15.
+Docker container timestamps are UTC.
+
+Catalog clean-checkout package stdout
+2026-12-12T00:21:38.059+02:00  INFO 34768 --- [   scheduling-1] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-1 operationId=06a3f9fa-e79b-4ffb-be00-292e803b256b stage=recovery outcome=settled
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Repeated Catalog replication, cache, and recovery test stdout
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+
+Isolated Lab 1 regression stdout
+[PASS] Search returns books
+[PASS] Book information is valid
+[PASS] Missing book returns 404
+[PASS] Purchase succeeds
+[PASS] Stock decreases by one
+[PASS] Last-copy fixture starts with quantity 1
+Concurrent purchase statuses: 200, 409
+[PASS] One purchase succeeds and one receives JSON 409
+Catalog quantity: 1 -> 0
+[PASS] Real Catalog stock reaches zero and stays nonnegative
+Persisted book 2 orders: 1
+[PASS] Only the accepted purchase was persisted
+[PASS] Frontend returns JSON 503 when its Catalog is unavailable
+Isolated regression totals: 10 passed, 0 failed, 0 skipped.
+
+Docker Compose cache-enabled run stdout
+Compose project bazar-lab2-check-fcbafd3e9080
+Frontend cache storage true
+[PASS] catalog-1 returns seven seeded IDs over the Compose network
+[PASS] catalog-2 returns seven seeded IDs over the Compose network
+[PASS] Purchase and same-key replay return the same purchase result
+Purchase operation 5b7741f3-ea61-4e01-9f35-b9ae9fc70876
+[PASS] SQLite records survive restarting the five containers
+[PASS] SQLite records survive container recreation with the original volumes
+Deployment totals: 62 passed, 0 failed, 0 skipped.
+
+Docker Compose cache-disabled run stdout
+Compose project bazar-lab2-check-7aa9943cf823
+Frontend cache storage false
+[PASS] catalog-1 returns seven seeded IDs over the Compose network
+[PASS] catalog-2 returns seven seeded IDs over the Compose network
+[PASS] Purchase and same-key replay return the same purchase result
+Purchase operation c2c1848d-3db1-4c7b-b74f-559d7eeef8f0
+[PASS] SQLite records survive restarting the five containers
+[PASS] SQLite records survive container recreation with the original volumes
+Deployment totals: 62 passed, 0 failed, 0 skipped.
+
+Selected cache-enabled Compose service logs ordered by timestamp
+catalog-2-1         | 2026-12-11T22:20:27.000658964Z 2026-12-11T22:20:27.000Z  INFO 1 --- [nio-8081-exec-2] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-2 operationId=69d25a98-b0a1-4af4-ba1f-58c54f86334a stage=forward bookId=2
+catalog-1-1         | 2026-12-11T22:20:27.129723612Z 2026-12-11T22:20:27.129Z  INFO 1 --- [nio-8081-exec-5] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-1 operationId=69d25a98-b0a1-4af4-ba1f-58c54f86334a stage=fenced bookId=2 baseVersion=0
+catalog-1-1         | 2026-12-11T22:20:27.140948576Z 2026-12-11T22:20:27.140Z  INFO 1 --- [nio-8081-exec-5] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-1 operationId=69d25a98-b0a1-4af4-ba1f-58c54f86334a stage=local_journal bookId=2 phase=APPLIED version=1
+catalog-2-1         | 2026-12-11T22:20:27.159290936Z 2026-12-11T22:20:27.158Z  INFO 1 --- [nio-8081-exec-3] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-2 operationId=69d25a98-b0a1-4af4-ba1f-58c54f86334a stage=apply bookId=2 version=1
+catalog-1-1         | 2026-12-11T22:20:27.164644724Z 2026-12-11T22:20:27.164Z  INFO 1 --- [nio-8081-exec-5] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-1 operationId=69d25a98-b0a1-4af4-ba1f-58c54f86334a stage=peer_ack bookId=2 version=1
+catalog-1-1         | 2026-12-11T22:20:27.175862006Z 2026-12-11T22:20:27.175Z  INFO 1 --- [nio-8081-exec-5] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-1 operationId=69d25a98-b0a1-4af4-ba1f-58c54f86334a stage=cache_released bookId=2 outcome=COMMITTED
+catalog-1-1         | 2026-12-11T22:20:27.372001145Z 2026-12-11T22:20:27.371Z  INFO 1 --- [io-8081-exec-10] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-1 operationId=5b7741f3-ea61-4e01-9f35-b9ae9fc70876 stage=fenced bookId=2 baseVersion=1
+catalog-1-1         | 2026-12-11T22:20:27.380258887Z 2026-12-11T22:20:27.379Z  INFO 1 --- [io-8081-exec-10] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-1 operationId=5b7741f3-ea61-4e01-9f35-b9ae9fc70876 stage=local_journal bookId=2 phase=APPLIED version=2
+catalog-2-1         | 2026-12-11T22:20:27.388805101Z 2026-12-11T22:20:27.388Z  INFO 1 --- [nio-8081-exec-7] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-2 operationId=5b7741f3-ea61-4e01-9f35-b9ae9fc70876 stage=apply bookId=2 version=2
+catalog-1-1         | 2026-12-11T22:20:27.390995566Z 2026-12-11T22:20:27.390Z  INFO 1 --- [io-8081-exec-10] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-1 operationId=5b7741f3-ea61-4e01-9f35-b9ae9fc70876 stage=peer_ack bookId=2 version=2
+catalog-1-1         | 2026-12-11T22:20:27.400002828Z 2026-12-11T22:20:27.399Z  INFO 1 --- [io-8081-exec-10] d.catalogserver.Service.CatalogWrites    : service=catalog replica=catalog-1 operationId=5b7741f3-ea61-4e01-9f35-b9ae9fc70876 stage=cache_released bookId=2 outcome=COMMITTED
+order-1-1           | 2026-12-11T22:20:27.420193393Z 2026-12-11T22:20:27.419Z  INFO 1 --- [nio-8082-exec-3] d.p.Service.ReplicatedOrderService       : service=order replica=order-1 operationId=5b7741f3-ea61-4e01-9f35-b9ae9fc70876 stage=replication
+order-1-1           | 2026-12-11T22:20:27.491257957Z 2026-12-11T22:20:27.490Z  INFO 1 --- [nio-8082-exec-3] d.p.Service.ReplicatedOrderService       : service=order replica=order-1 operationId=5b7741f3-ea61-4e01-9f35-b9ae9fc70876 stage=acknowledged bookId=2
+frontend-service-1  | 2026-12-11T22:20:27.495876126Z 2026-12-11T22:20:27.495Z  INFO 1 --- [frontend-service] [nio-8083-exec-1] o.e.f.Service.FrontendService            : service=frontend operation=purchase backend=order method=POST status=200 outcome=response durationMs=250 replica=order-1:8082
+order-2-1           | 2026-12-11T22:20:27.504290895Z 2026-12-11T22:20:27.503Z  INFO 1 --- [nio-8082-exec-6] d.p.Service.ReplicatedOrderService       : service=order replica=order-2 operationId=5b7741f3-ea61-4e01-9f35-b9ae9fc70876 stage=forward
+frontend-service-1  | 2026-12-11T22:20:27.516261029Z 2026-12-11T22:20:27.515Z  INFO 1 --- [frontend-service] [nio-8083-exec-4] o.e.f.Service.FrontendService            : service=frontend operation=purchase backend=order method=POST status=200 outcome=response durationMs=17 replica=order-2:8082

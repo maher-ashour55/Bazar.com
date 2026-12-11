@@ -29,7 +29,8 @@ public class FrontendController {
 
     // PURCHASE
     @PostMapping("/purchase/{id}")
-    public ResponseEntity<?> purchase(@PathVariable int id) {
-        return frontendService.purchase(id);
+    public ResponseEntity<?> purchase(@PathVariable int id,
+                                      @RequestHeader(value = "Idempotency-Key", required = false) String key) {
+        return frontendService.purchase(id, key);
     }
 }

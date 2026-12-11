@@ -367,22 +367,24 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Internal REST replication endpoint.
-- [ ] Replicate successful order records.
-- [ ] Preserve consistent order identifiers.
-- [ ] Prevent replication loops.
-- [ ] Require replication acknowledgement before successful completion.
+- [x] Internal REST replication endpoint.
+- [x] Replicate successful order records.
+- [x] Preserve consistent order identifiers.
+- [x] Prevent replication loops.
+- [x] Require replication acknowledgement before successful completion.
 
 **Acceptance criteria:**
 
-- [ ] Mock the peer ACK; assert identical records and no success before ACK or on timeout.
-- [ ] Record the test command and observed result for A12; verify the change stays within the listed ownership.
+- [x] Mock the peer ACK; assert identical records and no success before ACK or on timeout.
+- [x] Record the test command and observed result for A12; verify the change stays within the listed ownership.
+
+**Evidence:** Order packaged with 16 passing tests. Two actual Spring Order instances with independent SQLite databases and a Catalog stub verified direct and forwarded purchases, the same key, matching records, durability before ACK and withheld success. Frontend packaged with 117 tests, including pending-key forwarding.
 
 **Owned files:** `order-service/src/main/java/`, `order-service/src/main/resources/schema.sql`.
 
 **Dependencies:** A11; shared replication contract; mock peer.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A13 — Sequence concurrent purchases and assign stable operation IDs
 
@@ -698,7 +700,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A09 | `feat(cache): prevent stale reads during concurrent writes` | Completed |
 | A10 | `feat(cache): add cache configuration and metrics` | Completed |
 | A11 | `feat(order): configure independent order replicas` | Completed |
-| A12 | `feat(order): implement synchronous order replication` | Not started |
+| A12 | `feat(order): implement synchronous order replication` | Completed |
 | A13 | `feat(order): coordinate concurrent order writes` | Not started |
 | A14 | `fix(order): handle replication failures and duplicate operations` | Not started |
 | A15 | `test(frontend): verify caching and load balancing` | Not started |

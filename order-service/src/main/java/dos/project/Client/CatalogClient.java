@@ -4,8 +4,11 @@ import java.net.SocketTimeoutException;
 import java.net.http.HttpClient;
 import java.net.http.HttpTimeoutException;
 import java.time.Duration;
+import java.util.UUID;
 
 import dos.project.Model.CatalogBookInfo;
+import dos.project.config.OrderReplicaSettings;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.http.HttpMethod;
@@ -20,29 +23,58 @@ import org.springframework.web.client.RestClientResponseException;
 @Component
 public class CatalogClient {
     private final RestClient restClient;
+    private final RestClient coordinator;
+    private final RestClient coordinatorQuery;
 
+    @Autowired
     public CatalogClient(
             @Value("${catalog.base-url}") String catalogBaseUrl,
             @Value("${catalog.connect-timeout:1s}") Duration connectTimeout,
-            @Value("${catalog.read-timeout:2s}") Duration readTimeout) {
+            @Value("${catalog.read-timeout:2s}") Duration readTimeout,
+            @Value("${catalog.coordinator-base-url:}") String coordinatorOrigin,
+            @Value("${HTTP_CATALOG_WRITE_TIMEOUT_MS:15000}") long catalogWriteMillis) {
         HttpClient client = HttpClient.newBuilder().connectTimeout(connectTimeout).build();
         JdkClientHttpRequestFactory requests = new JdkClientHttpRequestFactory(client);
         requests.setReadTimeout(readTimeout);
         restClient = RestClient.builder().baseUrl(catalogBaseUrl).requestFactory(requests).build();
+        if (catalogWriteMillis <= 0) {
+            throw new IllegalArgumentException("HTTP_CATALOG_WRITE_TIMEOUT_MS must be positive");
+        }
+        String origin = coordinatorOrigin.isBlank() ? catalogBaseUrl
+                : OrderReplicaSettings.origin(coordinatorOrigin, "catalog.coordinator-base-url").toString();
+        coordinatorQuery = RestClient.builder().baseUrl(origin).requestFactory(requests).build();
+        var replicatedRequests = new JdkClientHttpRequestFactory(client);
+        replicatedRequests.setReadTimeout(Duration.ofMillis(catalogWriteMillis));
+        coordinator = RestClient.builder().baseUrl(origin).requestFactory(replicatedRequests).build();
+    }
+
+    public CatalogClient(String catalogBaseUrl, Duration connectTimeout, Duration readTimeout) {
+        this(catalogBaseUrl, connectTimeout, readTimeout, "", readTimeout.toMillis());
     }
 
     public CatalogBookInfo getInfo(int id) {
-        return request(HttpMethod.GET, "/api/catalog/info/{id}", id);
+        return request(restClient, HttpMethod.GET, "/api/catalog/info/{id}", id, null);
     }
 
     public CatalogBookInfo decrementStock(int id) {
-        return request(HttpMethod.POST, "/api/catalog/decrement/{id}", id);
+        return request(restClient, HttpMethod.POST, "/api/catalog/decrement/{id}", id, null);
     }
 
-    private CatalogBookInfo request(HttpMethod method, String path, int id) {
+    public CatalogBookInfo getInfoForPurchase(int id) {
+        return request(coordinatorQuery, HttpMethod.GET, "/api/catalog/info/{id}", id, null);
+    }
+
+    public CatalogBookInfo decrementStock(int id, UUID operationId) {
+        return request(coordinator, HttpMethod.POST, "/api/catalog/decrement/{id}", id, operationId);
+    }
+
+    private CatalogBookInfo request(RestClient target, HttpMethod method, String path, int id, UUID operationId) {
         try {
-            var response = restClient.method(method).uri(path, id)
-                    .retrieve().toEntity(CatalogBookInfo.class);
+            var request = target.method(method).uri(path, id);
+            if (operationId != null) {
+                request.header(OrderReplicaClient.KEY, operationId.toString());
+            }
+            var response = request.retrieve().toEntity(CatalogBookInfo.class);
             CatalogBookInfo book = response.getBody();
             if (response.getStatusCode() != HttpStatus.OK || book == null
                     || book.getTitle() == null || book.getTitle().isBlank()

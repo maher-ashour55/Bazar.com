@@ -6,6 +6,7 @@ import dos.project.Client.CatalogClient;
 import dos.project.Controller.OrderController;
 import dos.project.Repository.OrderRepository;
 import dos.project.Service.OrderService;
+import dos.project.Service.ReplicatedOrderService;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -166,7 +167,8 @@ class OrderPurchaseTests {
 
     private MockMvc createMvc(Duration readTimeout) {
         CatalogClient client = new CatalogClient(catalogUrl, Duration.ofSeconds(1), readTimeout);
-        return MockMvcBuilders.standaloneSetup(new OrderController(new OrderService(client, repository))).build();
+        return MockMvcBuilders.standaloneSetup(new OrderController(new OrderService(client, repository),
+                mock(ReplicatedOrderService.class))).build();
     }
 
     private void inStock() {

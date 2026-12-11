@@ -7,6 +7,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.MediaType;
@@ -23,7 +25,9 @@ import java.net.URI;
 import java.net.http.HttpTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.TimeUnit;
+import tools.jackson.databind.JsonNode;
 
 @Service
 public class FrontendService {
@@ -101,17 +105,44 @@ public class FrontendService {
     }
 
     public ResponseEntity<?> purchase(int id) {
-        return id > 0 ? forward("purchase", "order", HttpMethod.POST, order.next(), Integer.toString(id))
-                : invalidIdentifier("purchase");
+        return purchase(id, null);
+    }
+
+    public ResponseEntity<?> purchase(int id, String key) {
+        if (id <= 0) {
+            return invalidIdentifier("purchase");
+        }
+        UUID operation;
+        try {
+            operation = key == null ? UUID.randomUUID() : UUID.fromString(key);
+            if (key != null && !operation.toString().equalsIgnoreCase(key)) {
+                return error(HttpStatus.BAD_REQUEST, "Idempotency-Key must be a UUID");
+            }
+        } catch (IllegalArgumentException ex) {
+            return error(HttpStatus.BAD_REQUEST, "Idempotency-Key must be a UUID");
+        }
+        ResponseEntity<?> response = forward("purchase", "order", HttpMethod.POST, order.next(),
+                Integer.toString(id), operation);
+        return ResponseEntity.status(response.getStatusCode()).headers(response.getHeaders())
+                .header("Idempotency-Key", operation.toString()).body(response.getBody());
     }
 
     private ResponseEntity<?> forward(String operation, String backend, HttpMethod method, URI base, String argument) {
+        return forward(operation, backend, method, base, argument, null);
+    }
+
+    private ResponseEntity<?> forward(String operation, String backend, HttpMethod method, URI base,
+                                      String argument, UUID purchaseKey) {
         long start = System.nanoTime();
         ResponseEntity<?> result;
         String outcome;
         try {
             URI endpoint = URI.create(base.toASCIIString() + "/" + operation + "/" + argument);
-            var response = restTemplate.exchange(endpoint, method, null, byte[].class);
+            HttpHeaders headers = new HttpHeaders();
+            if (purchaseKey != null) {
+                headers.set("Idempotency-Key", purchaseKey.toString());
+            }
+            var response = restTemplate.exchange(endpoint, method, new HttpEntity<>(headers), byte[].class);
             MediaType type = response.getHeaders().getContentType();
             result = ResponseEntity.status(response.getStatusCode())
                     .contentType(type == null ? MediaType.APPLICATION_JSON : type)
@@ -125,6 +156,11 @@ public class FrontendService {
                     && (MediaType.APPLICATION_JSON.includes(type)
                     || new MediaType("application", "*+json").includes(type))) {
                 result = ResponseEntity.status(status).contentType(type).body(body);
+            } else if (purchaseKey != null && (status.value() == 503 || status.value() == 504)
+                    && isPendingPurchase(ex, purchaseKey)) {
+                result = ResponseEntity.status(status).contentType(MediaType.APPLICATION_JSON)
+                        .body(Map.of("error", "Purchase outcome is pending", "code", "WRITE_PENDING",
+                                "operationId", purchaseKey.toString()));
             } else {
                 // Keep upstream status codes while withholding upstream diagnostics and non-JSON errors.
                 result = error(status, "Backend rejected or could not process the request");
@@ -155,6 +191,16 @@ public class FrontendService {
             log.warn(summary, operation, backend, method, status.value(), outcome, elapsedMs, replica);
         }
         return result;
+    }
+
+    private static boolean isPendingPurchase(RestClientResponseException failure, UUID operation) {
+        try {
+            JsonNode body = failure.getResponseBodyAs(JsonNode.class);
+            return body != null && "WRITE_PENDING".equals(body.path("code").stringValue(""))
+                    && operation.toString().equals(body.path("operationId").stringValue(""));
+        } catch (RestClientException | IllegalStateException ex) {
+            return false;
+        }
     }
 
     private ResponseEntity<Map<String, String>> invalidIdentifier(String operation) {

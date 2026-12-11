@@ -96,6 +96,22 @@ class FrontendControllerTests {
     }
 
     @Test
+    void preservesPurchaseIdentityAndPendingEnvelopeAcrossTheGateway() throws Exception {
+        String key = "3c458b19-6f3f-4f19-ab18-3b6a7217f145";
+        backend.expect(requestTo("http://backend.test/order/purchase/2"))
+                .andExpect(method(POST))
+                .andExpect(org.springframework.test.web.client.match.MockRestRequestMatchers.header("Idempotency-Key", key))
+                .andRespond(withStatus(HttpStatus.SERVICE_UNAVAILABLE).contentType(APPLICATION_JSON)
+                        .body("{\"code\":\"WRITE_PENDING\",\"operationId\":\"" + key + "\"}"));
+
+        mvc.perform(post("/purchase/2").header("Idempotency-Key", key))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(header().string("Idempotency-Key", key))
+                .andExpect(jsonPath("$.operationId").value(key))
+                .andExpect(jsonPath("$.code").value("WRITE_PENDING"));
+    }
+
+    @Test
     void missingBookPreservesCatalog404() throws Exception {
         backend.expect(requestTo("http://backend.test/catalog/info/999"))
                 .andExpect(method(GET))

@@ -340,22 +340,24 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Configure two Order instances.
-- [ ] Independent SQLite database paths.
-- [ ] Replica identifiers.
-- [ ] Peer replica configuration.
-- [ ] Compatible Dockerfile and runtime configuration.
+- [x] Configure two Order instances.
+- [x] Independent SQLite database paths.
+- [x] Replica identifiers.
+- [x] Peer replica configuration.
+- [x] Compatible Dockerfile and runtime configuration.
 
 **Acceptance criteria:**
 
-- [ ] Start isolated instances in future implementation tests and verify different IDs, files and peer URLs.
-- [ ] Record the test command and observed result for A11; verify the change stays within the listed ownership.
+- [x] Start isolated instances in future implementation tests and verify different IDs, files and peer URLs.
+- [x] Record the test command and observed result for A11; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f order-service/pom.xml package` passed all 14 tests with disposable SQLite data, including default and fixed roles, invalid configuration and independent initialization with a preserved legacy row.
 
 **Owned files:** `order-service/src/main/resources/`, `order-service/src/main/java/`, `order-service/Dockerfile`.
 
 **Dependencies:** shared replica configuration; independent of Catalog implementation.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A12 — Replicate saved order records and gate success on acknowledgement
 
@@ -695,7 +697,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A08 | `feat(cache): implement server-push invalidation endpoints` | Completed |
 | A09 | `feat(cache): prevent stale reads during concurrent writes` | Completed |
 | A10 | `feat(cache): add cache configuration and metrics` | Completed |
-| A11 | `feat(order): configure independent order replicas` | Not started |
+| A11 | `feat(order): configure independent order replicas` | Completed |
 | A12 | `feat(order): implement synchronous order replication` | Not started |
 | A13 | `feat(order): coordinate concurrent order writes` | Not started |
 | A14 | `fix(order): handle replication failures and duplicate operations` | Not started |

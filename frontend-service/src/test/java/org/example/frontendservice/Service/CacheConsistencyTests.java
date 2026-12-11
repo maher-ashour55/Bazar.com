@@ -58,6 +58,8 @@ class CacheConsistencyTests {
             }
             send(request, 200, "{\"title\":\"Book\",\"quantity\":" + quantity + ",\"price\":5}");
         });
+        catalog.createContext("/api/catalog/search/", request -> send(request, 200,
+                "[{\"id\":1,\"title\":\"Book\"}]"));
         catalogWorkers = Executors.newFixedThreadPool(4);
         catalog.setExecutor(catalogWorkers);
         catalog.start();
@@ -125,6 +127,96 @@ class CacheConsistencyTests {
     }
 
     @Test
+    void aPreviouslySelectedHitKeepsItsSnapshotWhileLaterReadsAreFenced() throws Exception {
+        info(1, 10);
+        var selected = new CountDownLatch(1);
+        var deliver = new CountDownLatch(1);
+        var worker = Executors.newSingleThreadExecutor();
+        try {
+            var response = worker.submit(() -> {
+                var hit = coordinator.beginRead(1, true).hit();
+                selected.countDown();
+                await(deliver);
+                return hit;
+            });
+            await(selected);
+            UUID operation = UUID.randomUUID();
+            invalidate(1, operation, epoch, 7, 200);
+            unavailable(1);
+            mvc.perform(get("/search/{topic}", "systems")).andExpect(status().isOk())
+                    .andExpect(jsonPath("$[0].id").value(1));
+            assertThat(reads.get()).isEqualTo(1);
+            assertThat(cache.get(1)).isNull();
+            stock.set(9);
+            complete(1, operation, epoch, "COMMITTED", 8, 200);
+            info(1, 9);
+            deliver.countDown();
+            var old = response.get(5, SECONDS);
+            assertThat(old.getStatusCode().value()).isEqualTo(200);
+            assertThat(new JsonMapper().readTree((byte[]) old.getBody()).path("quantity").intValue()).isEqualTo(10);
+            info(1, 9);
+            assertThat(reads.get()).isEqualTo(2);
+        } finally {
+            deliver.countDown();
+            worker.shutdownNow();
+        }
+    }
+
+    @Test
+    void twoOldMissesReleasedInReverseOrderCannotRepopulateAcrossTwoWrites() throws Exception {
+        var firstArrived = new CountDownLatch(1);
+        var secondArrived = new CountDownLatch(1);
+        var releaseFirst = new CountDownLatch(1);
+        var releaseSecond = new CountDownLatch(1);
+        var order = new AtomicInteger();
+        var workers = Executors.newFixedThreadPool(2);
+        hold = () -> {
+            if (order.getAndIncrement() == 0) {
+                firstArrived.countDown();
+                await(releaseFirst);
+            } else {
+                secondArrived.countDown();
+                await(releaseSecond);
+            }
+        };
+        try {
+            var first = workers.submit(() -> mvc.perform(get("/info/1")).andReturn().getResponse());
+            await(firstArrived);
+            var second = workers.submit(() -> mvc.perform(get("/info/1")).andReturn().getResponse());
+            await(secondArrived);
+            UUID older = UUID.randomUUID();
+            invalidate(1, older, epoch, 7, 200);
+            stock.set(9);
+            complete(1, older, epoch, "COMMITTED", 8, 200);
+            UUID newer = UUID.randomUUID();
+            invalidate(1, newer, epoch, 8, 200);
+            complete(1, older, epoch, "COMMITTED", 8, 200);
+            unavailable(1);
+            info(2, 9);
+            info(3, 9);
+            info(4, 9);
+            assertThat(cache.metricsSnapshot().evictions()).isEqualTo(1);
+            unavailable(1);
+            stock.set(8);
+            complete(1, newer, epoch, "COMMITTED", 9, 200);
+            releaseSecond.countDown();
+            assertThat(second.get(5, SECONDS).getStatus()).isEqualTo(503);
+            assertThat(cache.get(1)).isNull();
+            releaseFirst.countDown();
+            assertThat(first.get(5, SECONDS).getStatus()).isEqualTo(503);
+            assertThat(cache.get(1)).isNull();
+            assertThat(cache.metricsSnapshot().staleResponses()).isEqualTo(2);
+            info(1, 8);
+            info(1, 8);
+            assertThat(reads.get()).isEqualTo(6);
+        } finally {
+            releaseFirst.countDown();
+            releaseSecond.countDown();
+            workers.shutdownNow();
+        }
+    }
+
+    @Test
     void overlappingUnknownDuplicateAndDelayedMessagesOnlyReleaseTheirOwnFence() throws Exception {
         UUID older = UUID.randomUUID();
         UUID newer = UUID.randomUUID();
@@ -180,6 +272,7 @@ class CacheConsistencyTests {
         unavailable(1);
         info(2, 10);
         complete(1, op, epoch, "COMMITTED", 8, 409);
+        invalidate(1, UUID.randomUUID(), epoch, 8, 409);
         unavailable(1);
         stock.set(9);
         complete(1, op, restarted, "COMMITTED", 8, 200);
@@ -225,6 +318,32 @@ class CacheConsistencyTests {
         stock.set(9);
         complete(1, pending, active.get(), "COMMITTED", 8, 200);
         info(1, 9);
+    }
+
+    @Test
+    void failedRegistrationExhaustsRetriesAndLeavesReadsAndNotificationsClosed() throws Exception {
+        var registrations = new AtomicInteger();
+        catalog.createContext("/internal/catalog/cache-session", request -> {
+            if (request.getRequestMethod().equals("GET")) {
+                send(request, 200, "{\"epoch\":null}");
+            } else {
+                registrations.incrementAndGet();
+                send(request, 503, "{}");
+            }
+        });
+        UUID operation = UUID.randomUUID();
+        invalidate(1, operation, epoch, 7, 200);
+        assertThat(coordinator.bootstrapNeeded(0)).isTrue();
+        var bootstrap = new CacheSessionBootstrap(coordinator, origin.toString(), 1000, 2000);
+        for (int refresh = 0; refresh < 5; refresh++) {
+            bootstrap.refresh();
+        }
+        assertThat(registrations.get()).isEqualTo(3);
+        mvc.perform(get("/internal/health/ready")).andExpect(status().isServiceUnavailable());
+        unavailable(1);
+        unavailable(2);
+        complete(1, operation, epoch, "COMMITTED", 8, 503);
+        assertThat(reads.get()).isZero();
     }
 
     @Test

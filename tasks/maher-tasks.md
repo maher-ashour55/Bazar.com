@@ -480,23 +480,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Cache invalidation tests.
-- [ ] Concurrent read/write tests.
-- [ ] Stale response prevention.
-- [ ] Duplicate invalidation tests.
-- [ ] Interrupted update tests.
-- [ ] Post-invalidation cache miss tests.
+- [x] Cache invalidation tests.
+- [x] Concurrent read/write tests.
+- [x] Stale response prevention.
+- [x] Duplicate invalidation tests.
+- [x] Interrupted update tests.
+- [x] Post-invalidation cache miss tests.
 
 **Acceptance criteria:**
 
-- [ ] Use deterministic barriers to test delayed responses, duplicate messages and fence recovery.
-- [ ] Record the test command and observed result for A16; verify the change stays within the listed ownership.
+- [x] Use deterministic barriers to test delayed responses, duplicate messages and fence recovery.
+- [x] Record the test command and observed result for A16; verify the change stays within the listed ownership.
+
+**Evidence:** [Cache consistency verification](../docs/cache-consistency-verification.md). Full Frontend package passed 120 test cases. Five focused repetitions passed all 49 cases per run.
 
 **Owned files:** `frontend-service/src/test/java/`.
 
 **Dependencies:** A08–A10; mock sender.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A17 — Exercise Order replication, retries and persistence independently
 
@@ -710,7 +712,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A13 | `feat(order): coordinate concurrent order writes` | Completed |
 | A14 | `fix(order): handle replication failures and duplicate operations` | Completed |
 | A15 | `test(frontend): verify caching and load balancing` | Completed |
-| A16 | `test(cache): verify consistency under concurrent requests` | Not started |
+| A16 | `test(cache): verify consistency under concurrent requests` | Completed |
 | A17 | `test(order): verify replication and concurrent purchases` | Not started |
 | A18 | `test(integration): verify end-to-end system consistency` | Not started |
 | A19 | `test(performance): implement response time measurement scripts` | Not started |

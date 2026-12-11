@@ -1,90 +1,33 @@
-
 package dos.catalogserver.Service;
 
 import dos.catalogserver.Exception.BookNotFoundException;
-import dos.catalogserver.Model.*;
+import dos.catalogserver.Model.BookSearchResult;
 import dos.catalogserver.Repository.BookRepository;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class CatalogService {
+    private static final Logger log = LoggerFactory.getLogger(CatalogService.class);
+    private final BookRepository books;
+    private final String replicaId;
 
-    @Autowired
-    private BookRepository bookRepository;
+    public CatalogService(BookRepository books, @Value("${catalog.replica-id}") String replicaId) {
+        this.books = books;
+        this.replicaId = replicaId;
+    }
 
     public List<BookSearchResult> findByTopic(String topic) {
-        if (bookRepository.findByTopic(topic).isEmpty()) {
-            throw new BookNotFoundException(
-                    "No books found for topic: " + topic
-            );
+        log.info("service=catalog replica={} action=search topic={}", replicaId, topic);
+        var matches = books.findByTopic(topic);
+        if (matches.isEmpty()) {
+            throw new BookNotFoundException("No books found for topic: " + topic);
         }
-
-        return bookRepository.findByTopic(topic).stream()
-                .map(b -> new BookSearchResult(b.getId(), b.getTitle()))
-                .toList();
+        return matches.stream().map(book -> new BookSearchResult(book.getId(), book.getTitle())).toList();
     }
 
-    public BookInfoResult findById(int id) {
-        Book book = bookRepository.findById(id)
-                .orElseThrow(() ->
-                        new BookNotFoundException("Book not found: " + id)
-                );
-
-        return toInfoResult(book);
-    }
-
-    public BookInfoResult update(int id, UpdateRequest request) {
-        if (request == null
-                || (request.getQuantity() == null
-                && request.getPrice() == null)) {
-            throw new IllegalArgumentException(
-                    "At least one of quantity or price must be provided"
-            );
-        }
-
-        if (bookRepository.findById(id).isEmpty()) {
-            throw new BookNotFoundException("Book not found: " + id);
-        }
-
-        if (request.getQuantity() != null) {
-            bookRepository.updateQuantity(id, request.getQuantity());
-        }
-
-        if (request.getPrice() != null) {
-            bookRepository.updatePrice(id, request.getPrice());
-        }
-
-        return findById(id);
-    }
-
-    // Atomically decrease stock by one.
-    public BookInfoResult decrementStock(int id) {
-
-        // Check whether the book exists.
-        if (bookRepository.findById(id).isEmpty()) {
-            throw new BookNotFoundException("Book not found: " + id);
-        }
-
-        // Atomic database update.
-        int updatedRows = bookRepository.decrementQuantity(id);
-
-        // No stock available.
-        if (updatedRows == 0) {
-            return null;
-        }
-
-        // Return updated book information.
-        return findById(id);
-    }
-
-    private BookInfoResult toInfoResult(Book book) {
-        return new BookInfoResult(
-                book.getTitle(),
-                book.getQuantity(),
-                book.getPrice()
-        );
-    }
 }

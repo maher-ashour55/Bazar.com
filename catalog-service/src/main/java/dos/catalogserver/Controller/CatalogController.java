@@ -1,24 +1,29 @@
-
 package dos.catalogserver.Controller;
 
-import dos.catalogserver.Model.BookInfoResult;
 import dos.catalogserver.Model.BookSearchResult;
+import dos.catalogserver.Model.CatalogProtocol.Mutation;
 import dos.catalogserver.Model.UpdateRequest;
 import dos.catalogserver.Service.CatalogService;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
+import dos.catalogserver.Service.CatalogWrites;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import tools.jackson.databind.JsonNode;
 
 import java.util.List;
-import java.util.Map;
+import java.util.UUID;
+
+import static dos.catalogserver.Model.CatalogProtocol.*;
 
 @RestController
 @RequestMapping("/api/catalog")
 public class CatalogController {
+    private final CatalogService service;
+    private final CatalogWrites writes;
 
-    @Autowired
-    private CatalogService service;
+    public CatalogController(CatalogService service, CatalogWrites writes) {
+        this.service = service;
+        this.writes = writes;
+    }
 
     @GetMapping("/search/{topic}")
     public List<BookSearchResult> search(@PathVariable String topic) {
@@ -26,29 +31,25 @@ public class CatalogController {
     }
 
     @GetMapping("/info/{id}")
-    public BookInfoResult info(@PathVariable int id) {
-        return service.findById(id);
+    public ResponseEntity<?> info(@PathVariable int id) {
+        return writes.info(id);
     }
 
     @PutMapping("/update/{id}")
-    public BookInfoResult update(
-            @PathVariable int id,
-            @RequestBody UpdateRequest request) {
-        return service.update(id, request);
+    public ResponseEntity<?> update(@PathVariable int id, @RequestBody JsonNode request,
+                                    @RequestHeader(name = KEY, required = false) String key,
+                                    @RequestHeader(name = FORWARDED, required = false) String forwarded) {
+        return writes.write(new Mutation(operation(key), id, UpdateRequest.from(request)), forwarded != null);
     }
 
-    // Atomically decrement stock by one.
     @PostMapping("/decrement/{id}")
-    public ResponseEntity<?> decrement(@PathVariable int id) {
+    public ResponseEntity<?> decrement(@PathVariable int id,
+                                       @RequestHeader(name = KEY, required = false) String key,
+                                       @RequestHeader(name = FORWARDED, required = false) String forwarded) {
+        return writes.write(new Mutation(operation(key), id, null), forwarded != null);
+    }
 
-        BookInfoResult result = service.decrementStock(id);
-
-        if (result == null) {
-            return ResponseEntity
-                    .status(HttpStatus.CONFLICT)
-                    .body(Map.of("error", "Item out of stock"));
-        }
-
-        return ResponseEntity.ok(result);
+    private static UUID operation(String key) {
+        return key == null ? UUID.randomUUID() : uuid(key);
     }
 }

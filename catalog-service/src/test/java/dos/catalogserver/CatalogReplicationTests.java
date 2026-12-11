@@ -114,6 +114,16 @@ class CatalogReplicationTests {
             }
             assertThat(primary.stock(2)).isZero();
             assertThat(secondary.stock(2)).isZero();
+            var previous = "{\"bookId\":2,\"baseVersion\":3,\"version\":4,\"price\":36.5,\"quantity\":1}";
+            assertThat(secondary.apply(purchase, purchase, previous).status()).isEqualTo(200);
+            assertThat(secondary.stock(2)).isZero();
+            UUID unrecognized = UUID.randomUUID();
+            assertThat(secondary.apply(unrecognized, purchase, previous).status()).isEqualTo(400);
+            assertThat(secondary.apply(unrecognized, unrecognized, previous).body().path("code").stringValue())
+                    .isEqualTo("VERSION_CONFLICT");
+            assertThat(secondary.apply(purchase, purchase, previous.replace("36.5", "5")).status()).isEqualTo(409);
+            assertThat(secondary.apply(purchase, purchase, previous.replace("\"quantity\":1", "\"quantity\":1.5"))
+                    .status()).isEqualTo(400);
             assertThat(secondary.get("/api/catalog/info/2").body().path("price").doubleValue()).isEqualTo(36.5);
             assertThat(primary.db.queryForList("SELECT * FROM books ORDER BY id"))
                     .isEqualTo(secondary.db.queryForList("SELECT * FROM books ORDER BY id"));

@@ -63,6 +63,12 @@ final class CatalogFixture implements AutoCloseable {
                 .body(new Registration(expected, epoch)).exchange(CatalogFixture::reply);
     }
 
+    Reply apply(UUID operation, UUID key, String body) {
+        return http.put().uri("/internal/catalog/operations/{id}", operation)
+                .header("Content-Type", "application/json").header("Idempotency-Key", key.toString())
+                .body(body).exchange(CatalogFixture::reply);
+    }
+
     int stock(int id) {
         return db.queryForObject("SELECT quantity FROM books WHERE id=?", Integer.class, id);
     }

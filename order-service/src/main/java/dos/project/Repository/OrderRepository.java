@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.PreparedStatement;
 import java.sql.Statement;
@@ -15,6 +16,7 @@ public class OrderRepository {
     @Autowired
     private JdbcTemplate jdbcTemplate;
 
+    @Transactional
     public OrderRecord save(int bookId, String title) {
         String purchasedAt = Instant.now().toString();
         String sql = "INSERT INTO orders (book_id, title, purchased_at) VALUES (?, ?, ?)";

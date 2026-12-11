@@ -54,22 +54,24 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Correct search and information request error handling.
-- [ ] Preserve backend HTTP status codes.
-- [ ] Preserve JSON response content types.
-- [ ] Handle unavailable backend services appropriately.
-- [ ] Prevent unexpected HTTP 500 responses for known client errors.
+- [x] Correct search and information request error handling.
+- [x] Preserve backend HTTP status codes.
+- [x] Preserve JSON response content types.
+- [x] Handle unavailable backend services appropriately.
+- [x] Prevent unexpected HTTP 500 responses for known client errors.
 
 **Acceptance criteria:**
 
-- [ ] Stub 404, 409 and unavailable peers; verify status and JSON media type.
-- [ ] Record the test command and observed result for A01; verify the change stays within the listed ownership.
+- [x] Stub 404, 409 and unavailable peers; verify status and JSON media type.
+- [x] Record the test command and observed result for A01; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml test` passed all 12 tests, including 11 MVC and backend-stub tests.
 
 **Owned files:** `frontend-service/src/main/java/org/example/frontendservice/{Controller,Service,config}/`.
 
 **Dependencies:** independent.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A02 — Follow the Lab 1 availability-query sequence while keeping decrement authoritative
 
@@ -79,24 +81,26 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Review the purchase workflow against the Lab 1 specification.
-- [ ] Verify book availability before purchasing.
-- [ ] Preserve the Catalog atomic decrement operation as the authoritative stock check.
-- [ ] Handle missing books and insufficient stock.
-- [ ] Improve purchase failure handling.
-- [ ] Document existing distributed failure limitations.
-- [ ] Treat GET as a precheck only; let the conditional decrement settle races.
+- [x] Review the purchase workflow against the Lab 1 specification.
+- [x] Verify book availability before purchasing.
+- [x] Preserve the Catalog atomic decrement operation as the authoritative stock check.
+- [x] Handle missing books and insufficient stock.
+- [x] Improve purchase failure handling.
+- [x] Document existing distributed failure limitations.
+- [x] Treat GET as a precheck only; let the conditional decrement settle races.
 
 **Acceptance criteria:**
 
-- [ ] Test call order, a missing item, and a race where the final copy disappears after lookup.
-- [ ] Record the test command and observed result for A02; verify the change stays within the listed ownership.
+- [x] Test call order, a missing item, and a race where the final copy disappears after lookup.
+- [x] Record the test command and observed result for A02; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f order-service/pom.xml test` passed all 11 tests with a temporary SQLite datasource. The loopback Catalog tests cover request order, a last-copy rejection, ambiguous timeout, and persistence failure. See [purchase failure window](../docs/order-lab1-failure-window.md).
 
 **Owned files:** `order-service/src/main/java/dos/project/{Client,Service}/`.
 
 **Dependencies:** A01 error contract; Catalog mock.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A03 — Make requests traceable across both services
 
@@ -106,23 +110,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Frontend request and response logging.
-- [ ] Order request logging.
-- [ ] Successful purchase logging.
-- [ ] Failed purchase logging.
-- [ ] Meaningful service identifiers.
-- [ ] Avoid logging sensitive information.
+- [x] Frontend request and response logging.
+- [x] Order request logging.
+- [x] Successful purchase logging.
+- [x] Failed purchase logging.
+- [x] Meaningful service identifiers.
+- [x] Avoid logging sensitive information.
 
 **Acceptance criteria:**
 
-- [ ] Capture success and failure logs; verify service identity and absence of sensitive data.
-- [ ] Record the test command and observed result for A03; verify the change stays within the listed ownership.
+- [x] Capture success and failure logs; verify service identity and absence of sensitive data.
+- [x] Record the test command and observed result for A03; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 12 tests; the same command with `order-service/pom.xml` and a temporary datasource passed 11. Captured logs verified Frontend success, connection failure and timeout, and Order persistence, stock rejection and persistence failure.
 
 **Owned files:** `frontend-service/src/main/java/`, `order-service/src/main/java/`.
 
 **Dependencies:** independent.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A04 — Capture Lab 1 regression evidence in new artifacts
 
@@ -132,25 +138,27 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Existing search functionality.
-- [ ] Existing book information functionality.
-- [ ] Successful purchases.
-- [ ] Missing book errors.
-- [ ] Out-of-stock errors.
-- [ ] Concurrent purchases.
-- [ ] Backend unavailability.
-- [ ] Preserve the original Lab 1 submission artifacts.
+- [x] Existing search functionality.
+- [x] Existing book information functionality.
+- [x] Successful purchases.
+- [x] Missing book errors.
+- [x] Out-of-stock errors.
+- [x] Concurrent purchases.
+- [x] Backend unavailability.
+- [x] Preserve the original Lab 1 submission artifacts.
 
 **Acceptance criteria:**
 
-- [ ] Run the cases against disposable data and verify that the original submission files are unchanged.
-- [ ] Record the test command and observed result for A04; verify the change stays within the listed ownership.
+- [x] Run the cases against disposable data and verify that the original submission files are unchanged.
+- [x] Record the test command and observed result for A04; verify the change stays within the listed ownership.
+
+**Evidence:** `tests/lab1-regression.ps1` passed 10 assertions against three real services with temporary SQLite files, including the original five checks. See the [commands, output and limitations](../docs/lab1-regression-results.md).
 
 **Owned files:** `tests/lab1-regression.ps1`, `docs/lab1-regression-results.md`.
 
 **Dependencies:** A01–A03; use isolated fixtures.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ## Phase 2 — Frontend Replication and Load Balancing
 
@@ -162,21 +170,23 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Configurable Catalog replica addresses.
-- [ ] Configurable Order replica addresses.
-- [ ] Independent backend client configuration.
-- [ ] Compatibility with existing public endpoints.
+- [x] Configurable Catalog replica addresses.
+- [x] Configurable Order replica addresses.
+- [x] Independent backend client configuration.
+- [x] Compatibility with existing public endpoints.
 
 **Acceptance criteria:**
 
-- [ ] Test replica list parsing and compatibility with a single backend address.
-- [ ] Record the test command and observed result for A05; verify the change stays within the listed ownership.
+- [x] Test replica list parsing and compatibility with a single backend address.
+- [x] Record the test command and observed result for A05; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 31 tests. Startup tests cover the documented replica environment lists, legacy properties, validation and endpoint paths. A05 uses the first configured address pending A06.
 
 **Owned files:** `frontend-service/src/main/resources/application.properties`, `frontend-service/src/main/java/`.
 
 **Dependencies:** shared configuration contract.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A06 — Distribute requests across healthy configured targets using round-robin selection
 
@@ -186,22 +196,24 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Catalog round-robin distribution.
-- [ ] Order round-robin distribution.
-- [ ] Thread-safe replica selection.
-- [ ] Replica selection logging.
-- [ ] Predictable behavior under concurrent requests.
+- [x] Catalog round-robin distribution.
+- [x] Order round-robin distribution.
+- [x] Thread-safe replica selection.
+- [x] Replica selection logging.
+- [x] Predictable behavior under concurrent requests.
 
 **Acceptance criteria:**
 
-- [ ] Use two stubs per service; verify alternating selection and valid selection under parallel calls.
-- [ ] Record the test command and observed result for A06; verify the change stays within the listed ownership.
+- [x] Use two stubs per service; verify alternating selection and valid selection under parallel calls.
+- [x] Record the test command and observed result for A06; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 44 tests. The real HTTP stubs received 50/50 sequential and 12/12 concurrent calls per group. The selector returned 400 selections per replica across three replicas, and the isolated Lab 1 regression passed all 10 checks. See [routing evidence](../docs/frontend-load-balancing.md).
 
 **Owned files:** `frontend-service/src/main/java/`.
 
 **Dependencies:** A05.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ## Phase 3 — Caching and Cache Consistency
 
@@ -213,24 +225,26 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] In-memory book information cache.
-- [ ] Cache keys based on book identifiers.
-- [ ] Cache hit handling.
-- [ ] Cache miss handling.
-- [ ] Thread-safe cache access.
-- [ ] Read-only caching.
-- [ ] No caching of purchase or update operations.
+- [x] In-memory book information cache.
+- [x] Cache keys based on book identifiers.
+- [x] Cache hit handling.
+- [x] Cache miss handling.
+- [x] Thread-safe cache access.
+- [x] Read-only caching.
+- [x] No caching of purchase or update operations.
 
 **Acceptance criteria:**
 
-- [ ] Count backend calls for repeated lookup and demonstrate that each purchase still reaches Order.
-- [ ] Record the test command and observed result for A07; verify the change stays within the listed ownership.
+- [x] Count backend calls for repeated lookup and demonstrate that each purchase still reaches Order.
+- [x] Record the test command and observed result for A07; verify the change stays within the listed ownership.
+
+**Evidence:** `BookInfoCache.java`, the Frontend wiring and tests passed `mvn -B -ntp -f frontend-service/pom.xml package` with 90 tests. Isolated HTTP stubs received 1 Catalog call for 100 lookups with caching enabled and 100 with caching disabled. Purchases remained uncached. The real Lab 1 regression passed 10 checks with caching disabled. See [commands, results and consistency limits](../docs/frontend-cache.md).
 
 **Owned files:** `frontend-service/src/main/java/`.
 
 **Dependencies:** A05; mock Catalog.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A08 — Accept Catalog invalidation and completion requests
 
@@ -240,23 +254,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Internal invalidation endpoint.
-- [ ] Internal completion endpoint.
-- [ ] Operation identifiers.
-- [ ] Invalidation acknowledgements.
-- [ ] Removal of outdated entries.
-- [ ] Compatibility with the agreed Catalog protocol.
+- [x] Internal invalidation endpoint.
+- [x] Internal completion endpoint.
+- [x] Operation identifiers.
+- [x] Invalidation acknowledgements.
+- [x] Removal of outdated entries.
+- [x] Compatibility with the agreed Catalog protocol.
 
 **Acceptance criteria:**
 
-- [ ] Assert ACK schemas and entry removal with a mock Catalog sender.
-- [ ] Record the test command and observed result for A08; verify the change stays within the listed ownership.
+- [x] Assert ACK schemas and entry removal with a mock Catalog sender.
+- [x] Record the test command and observed result for A08; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 98 tests including eight receiver cases. Mock notifications verified the proposed JSON ACKs, eviction, idempotency and validation. Coordinated reads remain closed until A09.
 
 **Owned files:** `frontend-service/src/main/java/`.
 
 **Dependencies:** A07; shared invalidation contract; mock sender.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A09 — Fence cache reads and fills while writes are unresolved
 
@@ -266,23 +282,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Coordinate reads and invalidations.
-- [ ] Prevent stale in-flight responses from repopulating the cache.
-- [ ] Handle concurrent updates to the same book.
-- [ ] Handle duplicate invalidation requests.
-- [ ] Handle failed or interrupted writes.
-- [ ] Prevent premature cache reactivation.
+- [x] Coordinate reads and invalidations.
+- [x] Prevent stale in-flight responses from repopulating the cache.
+- [x] Handle concurrent updates to the same book.
+- [x] Handle duplicate invalidation requests.
+- [x] Handle failed or interrupted writes.
+- [x] Prevent premature cache reactivation.
 
 **Acceptance criteria:**
 
-- [ ] Pause an old lookup across invalidation; verify that it cannot publish stale data or clear a newer fence.
-- [ ] Record the test command and observed result for A09; verify the change stays within the listed ownership.
+- [x] Pause an old lookup across invalidation; verify that it cannot publish stale data or clear a newer fence.
+- [x] Record the test command and observed result for A09; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 106 tests. Eight deterministic coordination cases exercised stale-response fencing and recovery with Catalog stubs, including 12 forced in-flight invalidation rounds. See [Frontend consistency](../docs/frontend-cache-consistency.md).
 
 **Owned files:** `frontend-service/src/main/java/`.
 
 **Dependencies:** A07–A08; shared fencing and recovery agreement.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A10 — Expose a reproducible cache toggle and useful metrics
 
@@ -292,23 +310,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Enable or disable caching through configuration.
-- [ ] Cache hit counters.
-- [ ] Cache miss counters.
-- [ ] Invalidation counters.
-- [ ] Cache-related timing measurements.
-- [ ] Meaningful cache logs.
+- [x] Enable or disable caching through configuration.
+- [x] Cache hit counters.
+- [x] Cache miss counters.
+- [x] Invalidation counters.
+- [x] Cache-related timing measurements.
+- [x] Meaningful cache logs.
 
 **Acceptance criteria:**
 
-- [ ] Check hit, miss and invalidation counter deltas with cache enabled and disabled.
-- [ ] Record the test command and observed result for A10; verify the change stays within the listed ownership.
+- [x] Check hit, miss and invalidation counter deltas with cache enabled and disabled.
+- [x] Record the test command and observed result for A10; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f frontend-service/pom.xml package` passed 116 tests. Three focused runs each passed 38 tests. Enabled stub metrics were 99 hits / 1 miss at 100 requests and 100 hits / 2 misses after invalidation at 102 requests. The real Lab 1 regression passed 10 checks with coordination and storage off. See [cache metrics](../docs/frontend-cache-metrics.md).
 
 **Owned files:** `frontend-service/src/main/java/`, `frontend-service/src/main/resources/application.properties`.
 
 **Dependencies:** A07–A09.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ## Phase 4 — Order Replication
 
@@ -320,22 +340,24 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Configure two Order instances.
-- [ ] Independent SQLite database paths.
-- [ ] Replica identifiers.
-- [ ] Peer replica configuration.
-- [ ] Compatible Dockerfile and runtime configuration.
+- [x] Configure two Order instances.
+- [x] Independent SQLite database paths.
+- [x] Replica identifiers.
+- [x] Peer replica configuration.
+- [x] Compatible Dockerfile and runtime configuration.
 
 **Acceptance criteria:**
 
-- [ ] Start isolated instances in future implementation tests and verify different IDs, files and peer URLs.
-- [ ] Record the test command and observed result for A11; verify the change stays within the listed ownership.
+- [x] Start isolated instances in future implementation tests and verify different IDs, files and peer URLs.
+- [x] Record the test command and observed result for A11; verify the change stays within the listed ownership.
+
+**Evidence:** `mvn -B -ntp -f order-service/pom.xml package` passed all 14 tests with disposable SQLite data, including default and fixed roles, invalid configuration and independent initialization with a preserved legacy row.
 
 **Owned files:** `order-service/src/main/resources/`, `order-service/src/main/java/`, `order-service/Dockerfile`.
 
 **Dependencies:** shared replica configuration; independent of Catalog implementation.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A12 — Replicate saved order records and gate success on acknowledgement
 
@@ -345,22 +367,24 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Internal REST replication endpoint.
-- [ ] Replicate successful order records.
-- [ ] Preserve consistent order identifiers.
-- [ ] Prevent replication loops.
-- [ ] Require replication acknowledgement before successful completion.
+- [x] Internal REST replication endpoint.
+- [x] Replicate successful order records.
+- [x] Preserve consistent order identifiers.
+- [x] Prevent replication loops.
+- [x] Require replication acknowledgement before successful completion.
 
 **Acceptance criteria:**
 
-- [ ] Mock the peer ACK; assert identical records and no success before ACK or on timeout.
-- [ ] Record the test command and observed result for A12; verify the change stays within the listed ownership.
+- [x] Mock the peer ACK; assert identical records and no success before ACK or on timeout.
+- [x] Record the test command and observed result for A12; verify the change stays within the listed ownership.
+
+**Evidence:** Order packaged with 16 passing tests. Two actual Spring Order instances with independent SQLite databases and a Catalog stub verified direct and forwarded purchases, the same key, matching records, durability before ACK and withheld success. Frontend packaged with 117 tests, including pending-key forwarding.
 
 **Owned files:** `order-service/src/main/java/`, `order-service/src/main/resources/schema.sql`.
 
 **Dependencies:** A11; shared replication contract; mock peer.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A13 — Sequence concurrent purchases and assign stable operation IDs
 
@@ -370,22 +394,24 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Coordinate concurrent order creation.
-- [ ] Generate unique operation identifiers.
-- [ ] Preserve order record consistency.
-- [ ] Support concurrent requests through both Order replicas.
-- [ ] Coordinate safely with Catalog stock operations.
+- [x] Coordinate concurrent order creation.
+- [x] Generate unique operation identifiers.
+- [x] Preserve order record consistency.
+- [x] Support concurrent requests through both Order replicas.
+- [x] Coordinate safely with Catalog stock operations.
 
 **Acceptance criteria:**
 
-- [ ] Send simultaneous purchases to both instances; verify distinct order IDs and single stock mutation per operation.
-- [ ] Record the test command and observed result for A13; verify the change stays within the listed ownership.
+- [x] Send simultaneous purchases to both instances; verify distinct order IDs and single stock mutation per operation.
+- [x] Record the test command and observed result for A13; verify the change stays within the listed ownership.
+
+**Evidence:** The full Order package passed 19 tests. Deterministic latch tests verified one winner in the last-copy race and one decrement per admitted key. The 24-request concurrent run through both ingress services produced matching logical records with zero duplicates.
 
 **Owned files:** `order-service/src/main/java/`, `order-service/src/main/resources/schema.sql`.
 
 **Dependencies:** A12; agree Catalog operation-ID propagation; mock Catalog.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A14 — Recover or surface ambiguous Order writes without duplicating sales
 
@@ -395,23 +421,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Idempotent replication requests.
-- [ ] Duplicate order prevention.
-- [ ] Timeout handling.
-- [ ] Partial failure handling.
-- [ ] Safe retry behavior.
-- [ ] Document cross-service consistency limitations and recovery behavior.
+- [x] Idempotent replication requests.
+- [x] Duplicate order prevention.
+- [x] Timeout handling.
+- [x] Partial failure handling.
+- [x] Safe retry behavior.
+- [x] Document cross-service consistency limitations and recovery behavior.
 
 **Acceptance criteria:**
 
-- [ ] Drop an ACK after apply and replay the same ID; verify one order and one Catalog decrement.
-- [ ] Record the test command and observed result for A14; verify the change stays within the listed ownership.
+- [x] Drop an ACK after apply and replay the same ID; verify one order and one Catalog decrement.
+- [x] Record the test command and observed result for A14; verify the change stays within the listed ownership.
+
+**Evidence:** The final Order package passed 26 tests, and three focused repeats passed 10 each. Two packaged JVMs verified 17 requests, 12 matching distinct orders, and safe same-key recovery after peer restart. Frontend passed 117 tests and real Lab 1 regression passed 10 checks. Uncertain Catalog decrements remain pending by default. See [recovery and limits](../docs/order-replication-recovery.md).
 
 **Owned files:** `order-service/src/main/java/`, `order-service/src/main/resources/schema.sql`, `docs/order-recovery.md`.
 
 **Dependencies:** A12–A13; shared failure contract.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ## Phase 5 — Testing
 
@@ -423,24 +451,26 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Cache hit tests.
-- [ ] Cache miss tests.
-- [ ] Cache disabled tests.
-- [ ] Catalog load balancing tests.
-- [ ] Order load balancing tests.
-- [ ] Backend error forwarding tests.
-- [ ] Mock Catalog testing.
+- [x] Cache hit tests.
+- [x] Cache miss tests.
+- [x] Cache disabled tests.
+- [x] Catalog load balancing tests.
+- [x] Order load balancing tests.
+- [x] Backend error forwarding tests.
+- [x] Mock Catalog testing.
 
 **Acceptance criteria:**
 
-- [ ] Assert cache counters, replica routes and backend call counts using mock peers.
-- [ ] Record the test command and observed result for A15; verify the change stays within the listed ownership.
+- [x] Assert cache counters, replica routes and backend call counts using mock peers.
+- [x] Record the test command and observed result for A15; verify the change stays within the listed ownership.
+
+**Evidence:** [Frontend routing and cache verification](../docs/frontend-verification.md). Full Frontend package passed 117 test cases. Both replica groups split 200 sequential requests 100/100.
 
 **Owned files:** `frontend-service/src/test/java/`.
 
 **Dependencies:** A05–A10; mock peers.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A16 — Exercise cache fencing under concurrent and interrupted writes
 
@@ -450,23 +480,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Cache invalidation tests.
-- [ ] Concurrent read/write tests.
-- [ ] Stale response prevention.
-- [ ] Duplicate invalidation tests.
-- [ ] Interrupted update tests.
-- [ ] Post-invalidation cache miss tests.
+- [x] Cache invalidation tests.
+- [x] Concurrent read/write tests.
+- [x] Stale response prevention.
+- [x] Duplicate invalidation tests.
+- [x] Interrupted update tests.
+- [x] Post-invalidation cache miss tests.
 
 **Acceptance criteria:**
 
-- [ ] Use deterministic barriers to test delayed responses, duplicate messages and fence recovery.
-- [ ] Record the test command and observed result for A16; verify the change stays within the listed ownership.
+- [x] Use deterministic barriers to test delayed responses, duplicate messages and fence recovery.
+- [x] Record the test command and observed result for A16; verify the change stays within the listed ownership.
+
+**Evidence:** [Cache consistency verification](../docs/cache-consistency-verification.md). Full Frontend package passed 120 test cases. Five focused repetitions passed all 49 cases per run.
 
 **Owned files:** `frontend-service/src/test/java/`.
 
 **Dependencies:** A08–A10; mock sender.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A17 — Exercise Order replication, retries and persistence independently
 
@@ -476,23 +508,25 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Order replica synchronization.
-- [ ] Concurrent purchase requests.
-- [ ] Duplicate operation handling.
-- [ ] Replication failure handling.
-- [ ] Order persistence.
-- [ ] Mock Catalog integration.
+- [x] Order replica synchronization.
+- [x] Concurrent purchase requests.
+- [x] Duplicate operation handling.
+- [x] Replication failure handling.
+- [x] Order persistence.
+- [x] Mock Catalog integration.
 
 **Acceptance criteria:**
 
-- [ ] Use two disposable SQLite files and mock Catalog; compare stored records after reopen and replay.
-- [ ] Record the test command and observed result for A17; verify the change stays within the listed ownership.
+- [x] Use two disposable SQLite files and mock Catalog; compare stored records after reopen and replay.
+- [x] Record the test command and observed result for A17; verify the change stays within the listed ownership.
+
+**Evidence:** [Order replication verification](../docs/order-replication-verification.md) and [independent quality gate](../docs/lab2-independent-verification.md). Order package passed 28 cases, five focused rounds passed 14 cases each, both SQLite databases matched in three real two-JVM runs, and the real Lab 1 regression passed 10 assertions.
 
 **Owned files:** `order-service/src/test/java/`.
 
 **Dependencies:** A11–A14; mock Catalog.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A18 — Validate the integrated system against the mandatory functional requirements
 
@@ -665,23 +699,23 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 
 | Commit | Planned message | Status |
 |---|---|---|
-| A01 | `fix(frontend): improve HTTP error handling and JSON responses` | Not started |
-| A02 | `fix(order): improve purchase workflow and stock verification` | Not started |
-| A03 | `feat(logging): add frontend and order request logging` | Not started |
-| A04 | `test(lab1): extend regression tests and document results` | Not started |
-| A05 | `feat(frontend): support multiple backend replicas` | Not started |
-| A06 | `feat(frontend): implement round-robin load balancing` | Not started |
-| A07 | `feat(cache): implement thread-safe in-memory cache` | Not started |
-| A08 | `feat(cache): implement server-push invalidation endpoints` | Not started |
-| A09 | `feat(cache): prevent stale reads during concurrent writes` | Not started |
-| A10 | `feat(cache): add cache configuration and metrics` | Not started |
-| A11 | `feat(order): configure independent order replicas` | Not started |
-| A12 | `feat(order): implement synchronous order replication` | Not started |
-| A13 | `feat(order): coordinate concurrent order writes` | Not started |
-| A14 | `fix(order): handle replication failures and duplicate operations` | Not started |
-| A15 | `test(frontend): verify caching and load balancing` | Not started |
-| A16 | `test(cache): verify consistency under concurrent requests` | Not started |
-| A17 | `test(order): verify replication and concurrent purchases` | Not started |
+| A01 | `fix(frontend): improve HTTP error handling and JSON responses` | Completed |
+| A02 | `fix(order): improve purchase workflow and stock verification` | Completed |
+| A03 | `feat(logging): add frontend and order request logging` | Completed |
+| A04 | `test(lab1): extend regression tests and document results` | Completed |
+| A05 | `feat(frontend): support multiple backend replicas` | Completed |
+| A06 | `feat(frontend): implement round-robin load balancing` | Completed |
+| A07 | `feat(cache): implement thread-safe in-memory cache` | Completed |
+| A08 | `feat(cache): implement server-push invalidation endpoints` | Completed |
+| A09 | `feat(cache): prevent stale reads during concurrent writes` | Completed |
+| A10 | `feat(cache): add cache configuration and metrics` | Completed |
+| A11 | `feat(order): configure independent order replicas` | Completed |
+| A12 | `feat(order): implement synchronous order replication` | Completed |
+| A13 | `feat(order): coordinate concurrent order writes` | Completed |
+| A14 | `fix(order): handle replication failures and duplicate operations` | Completed |
+| A15 | `test(frontend): verify caching and load balancing` | Completed |
+| A16 | `test(cache): verify consistency under concurrent requests` | Completed |
+| A17 | `test(order): verify replication and concurrent purchases` | Completed |
 | A18 | `test(integration): verify end-to-end system consistency` | Not started |
 | A19 | `test(performance): implement response time measurement scripts` | Not started |
 | A20 | `test(performance): measure cache invalidation overhead` | Not started |

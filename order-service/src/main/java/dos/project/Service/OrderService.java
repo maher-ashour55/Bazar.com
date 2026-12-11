@@ -10,11 +10,14 @@ import dos.project.Repository.OrderRepository;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.TransactionException;
 
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class OrderService {
@@ -34,38 +37,60 @@ public class OrderService {
     }
 
     public ResponseEntity<Map<String, String>> purchase(int id) {
+        long start = System.nanoTime();
+        if (id <= 0) {
+            return reject(id, start, "validation", HttpStatus.BAD_REQUEST, "Book identifier must be positive");
+        }
 
         CatalogBookInfo updated;
+        String stage = "availability";
 
         try {
-            // Atomically decrement stock in Catalog Service.
+            CatalogBookInfo available = catalogClient.getInfo(id);
+            if (available.getQuantity() == 0) {
+                throw new OutOfStockException(id);
+            }
+            // The lookup is a precheck. Catalog's conditional SQL decides races for the last copy.
+            stage = "decrement";
             updated = catalogClient.decrementStock(id);
 
         } catch (BookNotFoundException ex) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("error", ex.getMessage()));
+            return reject(id, start, stage, HttpStatus.NOT_FOUND, ex.getMessage());
 
         } catch (OutOfStockException ex) {
-            return ResponseEntity.status(HttpStatus.CONFLICT)
-                    .body(Map.of("error", ex.getMessage()));
+            return reject(id, start, stage, HttpStatus.CONFLICT, ex.getMessage());
 
         } catch (CatalogServiceException ex) {
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-                    .body(Map.of("error", ex.getMessage()));
+            return reject(id, start, stage, ex.getStatus(), ex.getMessage());
         }
 
-        if (updated == null) {
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE)
-                    .body(Map.of("error", "No response from Catalog Service"));
+        try {
+            orderRepository.save(id, updated.getTitle());
+        } catch (DataAccessException | TransactionException ex) {
+            // Catalog has already committed; replaying the decrement here can consume another copy.
+            return reject(id, start, "persistence", HttpStatus.INTERNAL_SERVER_ERROR, "Could not save order");
         }
-
-        // Save the successful purchase in the Orders database.
-        orderRepository.save(id, updated.getTitle());
 
         String message = "bought book " + updated.getTitle();
 
-        log.info(message);
+        log.info("{} service=order operation=purchase bookId={} status=200 availability=verified "
+                + "decrement=applied persistence=saved durationMs={}", message, id, elapsedMs(start));
 
         return ResponseEntity.ok(Map.of("message", message));
+    }
+
+    private ResponseEntity<Map<String, String>> reject(int id, long start, String stage, HttpStatus status,
+                                                       String message) {
+        String summary = "service=order operation=purchase bookId={} stage={} status={} outcome={} durationMs={}";
+        if (status == HttpStatus.INTERNAL_SERVER_ERROR || status == HttpStatus.BAD_GATEWAY) {
+            log.error(summary, id, stage, status.value(), message, elapsedMs(start));
+        } else {
+            log.warn(summary, id, stage, status.value(), message, elapsedMs(start));
+        }
+        return ResponseEntity.status(status).body(Map.of("error", message));
+    }
+
+    private long elapsedMs(long start) {
+        return TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start);
     }
 }

@@ -28,3 +28,11 @@ The coordinator reserves a stable order UUID before the first Catalog mutation a
 Both replicas preserve their legacy `orders` table and add `order_operations` with unique operation and logical order identifiers. The local integer row ID is not a replication identity. Each local order insert and its journal transition share a transaction. Purchase success retains the existing `{"message":"bought book …"}` body and requires the coordinator to receive and record a matching peer ACK. An unconfirmed write can return 503 or 504 with `code: "WRITE_PENDING"` and the operation ID.
 
 At A12, real HTTP tests ran two isolated Spring Order instances and one Catalog stub. They observed equivalent logical contents, no Catalog work at the peer, and an incomplete purchase until the peer commit ACK was released. Order passed 16 tests and Frontend passed 117. Replication remains opt-in. Full failure reconciliation follows in A14.
+
+## Concurrent coordinator writes
+
+One coordinator owns every mutation. An in-process per-key admission map rejects a concurrent matching request as pending and a same-key request for a different book as a conflict. Admission is released when the owner exits. The durable unique operation and order UUID constraints remain authoritative after restart. Different operation IDs can proceed concurrently. Catalog's atomic decrement remains the last-copy decision.
+
+SQLite uses a one-second busy timeout per connection. Foreign HTTP calls run outside SQLite transactions. Immutable replicated records can arrive out of order because each applies to its own unique operation and order UUID. The peer never updates a stored record on replay. The coordinator records success only after the ACK for that exact operation. SQLite can serialize short writes, and replica availability still determines whether a purchase can be confirmed.
+
+A13 packaged with 19 tests. Across both ingress services, 24 concurrent distinct purchases for two books produced 24 matching records per database with no duplicates. In a separate last-copy race both lookups saw one copy before decrement, and two Catalog decrement attempts produced one confirmed decrement, one HTTP 200, one HTTP 409 and stock zero. A simultaneous same-key request produced a pending response and no extra Catalog decrement.

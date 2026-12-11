@@ -12,6 +12,7 @@ import dos.project.config.OrderReplicaSettings;
 import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataAccessException;
@@ -29,6 +30,7 @@ public class ReplicatedOrderService {
     private final CatalogClient catalog;
     private final OrderReplicaClient replicas;
     private final OrderOperationRepository operations;
+    private final Map<UUID, Integer> active = new ConcurrentHashMap<>();
 
     public ReplicatedOrderService(OrderReplicaSettings settings, CatalogClient catalog, OrderReplicaClient replicas,
                                   OrderOperationRepository operations) {
@@ -54,6 +56,23 @@ public class ReplicatedOrderService {
                 return pending(key, OrderReplicaClient.unavailable(ex), "Coordinator outcome not confirmed");
             }
         }
+        return coordinate(id, key);
+    }
+
+    private ResponseEntity<?> coordinate(int id, UUID key) {
+        Integer runningBook = active.putIfAbsent(key, id);
+        if (runningBook != null) {
+            return runningBook == id ? pending(key, HttpStatus.SERVICE_UNAVAILABLE, "Purchase is in progress")
+                    : conflict();
+        }
+        try {
+            return execute(id, key);
+        } finally {
+            active.remove(key);
+        }
+    }
+
+    private ResponseEntity<?> execute(int id, UUID key) {
         try {
             boolean fresh = operations.reserve(key, id);
             Operation operation = operations.find(key);

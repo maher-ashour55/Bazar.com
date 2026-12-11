@@ -394,22 +394,24 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Coordinate concurrent order creation.
-- [ ] Generate unique operation identifiers.
-- [ ] Preserve order record consistency.
-- [ ] Support concurrent requests through both Order replicas.
-- [ ] Coordinate safely with Catalog stock operations.
+- [x] Coordinate concurrent order creation.
+- [x] Generate unique operation identifiers.
+- [x] Preserve order record consistency.
+- [x] Support concurrent requests through both Order replicas.
+- [x] Coordinate safely with Catalog stock operations.
 
 **Acceptance criteria:**
 
-- [ ] Send simultaneous purchases to both instances; verify distinct order IDs and single stock mutation per operation.
-- [ ] Record the test command and observed result for A13; verify the change stays within the listed ownership.
+- [x] Send simultaneous purchases to both instances; verify distinct order IDs and single stock mutation per operation.
+- [x] Record the test command and observed result for A13; verify the change stays within the listed ownership.
+
+**Evidence:** The full Order package passed 19 tests. Deterministic latch tests verified one winner in the last-copy race and one decrement per admitted key. The 24-request concurrent run through both ingress services produced matching logical records with zero duplicates.
 
 **Owned files:** `order-service/src/main/java/`, `order-service/src/main/resources/schema.sql`.
 
 **Dependencies:** A12; agree Catalog operation-ID propagation; mock Catalog.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A14 — Recover or surface ambiguous Order writes without duplicating sales
 
@@ -701,7 +703,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A10 | `feat(cache): add cache configuration and metrics` | Completed |
 | A11 | `feat(order): configure independent order replicas` | Completed |
 | A12 | `feat(order): implement synchronous order replication` | Completed |
-| A13 | `feat(order): coordinate concurrent order writes` | Not started |
+| A13 | `feat(order): coordinate concurrent order writes` | Completed |
 | A14 | `fix(order): handle replication failures and duplicate operations` | Not started |
 | A15 | `test(frontend): verify caching and load balancing` | Not started |
 | A16 | `test(cache): verify consistency under concurrent requests` | Not started |

@@ -52,9 +52,9 @@ final class OrderReplicaFixture implements AutoCloseable {
         try (var first = new ServerSocket(0); var second = new ServerSocket(0)) {
             coordinatorPort = first.getLocalPort();
             peerPort = second.getLocalPort();
+            catalog = server(this::catalogRequest);
+            peerProxy = server(this::proxyApply);
         }
-        catalog = server(this::catalogRequest);
-        peerProxy = server(this::proxyApply);
     }
 
     private HttpServer server(com.sun.net.httpserver.HttpHandler handler) throws IOException {
@@ -83,8 +83,7 @@ final class OrderReplicaFixture implements AutoCloseable {
                         "--catalog.coordinator-base-url=" + origin(catalog.getAddress().getPort()),
                         "--catalog.read-timeout=3s", "--HTTP_INTERNAL_TIMEOUT_MS=1000",
                         "--HTTP_CATALOG_WRITE_TIMEOUT_MS=1500", "--HTTP_ORDER_WRITE_TIMEOUT_MS=8000",
-                        "--order.catalog-idempotent-retry-enabled=" + catalogReplayEnabled, "--spring.main.banner-mode=off",
-                        "--logging.level.root=WARN");
+                        "--order.catalog-idempotent-retry-enabled=" + catalogReplayEnabled, "--spring.main.banner-mode=off");
     }
 
     HttpResponse<String> purchase(int port, int book, UUID key) throws Exception {

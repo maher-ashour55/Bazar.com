@@ -92,7 +92,9 @@ class BackendReplicaConfigurationTests {
                             .andExpect(method(GET)).andRespond(withSuccess("[]", APPLICATION_JSON));
                     backend.expect(requestTo("http://catalog-b/api/catalog/info/2"))
                             .andExpect(method(GET)).andRespond(withSuccess("{}", APPLICATION_JSON));
-                    backend.expect(requestTo("http://order-a/api/order/purchase/2"))
+                    MockRestServiceServer orderBackend = MockRestServiceServer
+                            .bindTo(current.getBean("purchaseRestTemplate", RestTemplate.class)).build();
+                    orderBackend.expect(requestTo("http://order-a/api/order/purchase/2"))
                             .andExpect(method(POST)).andRespond(withSuccess("{}", APPLICATION_JSON));
 
                     FrontendService frontend = current.getBean(FrontendService.class);
@@ -100,6 +102,7 @@ class BackendReplicaConfigurationTests {
                     assertThat(frontend.info(2).getStatusCode().value()).isEqualTo(200);
                     assertThat(frontend.purchase(2).getStatusCode().value()).isEqualTo(200);
                     backend.verify();
+                    orderBackend.verify();
                 });
     }
 

@@ -2,6 +2,7 @@ package dos.project.Client;
 
 import dos.project.Model.ReplicatedOrder;
 import dos.project.config.OrderReplicaSettings;
+import dos.project.config.InternalServiceAuth;
 import java.net.SocketTimeoutException;
 import java.net.http.HttpClient;
 import java.net.http.HttpTimeoutException;
@@ -27,10 +28,10 @@ public final class OrderReplicaClient {
     private final RestClient forwardClient;
     private final RestClient replicationClient;
 
-    public OrderReplicaClient(OrderReplicaSettings settings) {
+    public OrderReplicaClient(OrderReplicaSettings settings, InternalServiceAuth authentication) {
         this.settings = settings;
-        forwardClient = client(settings.connectTimeout(), settings.forwardTimeout());
-        replicationClient = client(settings.connectTimeout(), settings.replicationTimeout());
+        forwardClient = client(settings.connectTimeout(), settings.forwardTimeout(), authentication);
+        replicationClient = client(settings.connectTimeout(), settings.replicationTimeout(), authentication);
     }
 
     public ResponseEntity<byte[]> forward(int id, UUID operationId) {
@@ -65,6 +66,20 @@ public final class OrderReplicaClient {
         }
     }
 
+    public boolean writeDependencyAvailable() {
+        var origin = settings.coordinator() ? settings.peerUrl() : settings.coordinatorUrl();
+        String probe = settings.coordinator() ? "ready" : "write-availability";
+        try {
+            var request = replicationClient.get().uri(origin.resolve("/internal/health/" + probe));
+            if (!settings.coordinator()) {
+                request.header(FORWARDED, "true");
+            }
+            return request.retrieve().toBodilessEntity().getStatusCode() == HttpStatus.OK;
+        } catch (RestClientException ex) {
+            return false;
+        }
+    }
+
     public static HttpStatus unavailable(RestClientException failure) {
         Throwable cause = NestedExceptionUtils.getMostSpecificCause(failure);
         return failure instanceof ResourceAccessException
@@ -72,10 +87,10 @@ public final class OrderReplicaClient {
                 ? HttpStatus.GATEWAY_TIMEOUT : HttpStatus.SERVICE_UNAVAILABLE;
     }
 
-    private static RestClient client(Duration connect, Duration read) {
+    private static RestClient client(Duration connect, Duration read, InternalServiceAuth authentication) {
         HttpClient http = HttpClient.newBuilder().connectTimeout(connect).build();
         var factory = new JdkClientHttpRequestFactory(http);
         factory.setReadTimeout(read);
-        return RestClient.builder().requestFactory(factory).build();
+        return RestClient.builder().requestFactory(factory).defaultHeaders(authentication::authenticate).build();
     }
 }

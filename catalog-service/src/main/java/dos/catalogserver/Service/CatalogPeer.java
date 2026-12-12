@@ -16,8 +16,10 @@ import dos.catalogserver.Model.CatalogProtocol.Fence;
 import dos.catalogserver.Model.CatalogProtocol.Invalidation;
 import dos.catalogserver.Model.CatalogProtocol.Mutation;
 import dos.catalogserver.config.CatalogSettings;
+import dos.catalogserver.config.InternalServiceAuth;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
@@ -34,11 +36,11 @@ class CatalogPeer {
     private final RestClient internal;
     private final RestClient forward;
 
-    CatalogPeer(CatalogSettings settings) {
+    CatalogPeer(CatalogSettings settings, InternalServiceAuth authentication) {
         this.settings = settings;
         var http = HttpClient.newBuilder().connectTimeout(settings.connectTimeout()).build();
-        internal = client(http, settings.internalTimeout());
-        forward = client(http, settings.forwardTimeout());
+        internal = client(http, settings.internalTimeout(), authentication);
+        forward = client(http, settings.forwardTimeout(), authentication);
     }
 
     void replicate(UUID key, Apply snapshot) {
@@ -82,9 +84,33 @@ class CatalogPeer {
                 }
             }
         } catch (RestClientException ex) {
+            if (timedOut(ex)) {
+                throw new CatalogFailure(HttpStatus.GATEWAY_TIMEOUT,
+                        "CATALOG_TIMEOUT", "Coordinator read-state timed out", null);
+            }
             throw CatalogFailure.unavailable("Coordinator could not confirm the book version");
         }
         throw CatalogFailure.unavailable("Invalid coordinator read state");
+    }
+
+    boolean ready(URI origin) {
+        return healthy(origin, "ready");
+    }
+
+    boolean writeAvailable(URI origin) {
+        return healthy(origin, "write-availability");
+    }
+
+    private boolean healthy(URI origin, String probe) {
+        if (origin == null) {
+            return true;
+        }
+        try {
+            return internal.get().uri(origin.resolve("/internal/health/" + probe))
+                    .retrieve().toBodilessEntity().getStatusCode().value() == 200;
+        } catch (RestClientException ex) {
+            return false;
+        }
     }
 
     ResponseEntity<byte[]> forward(Mutation mutation) {
@@ -118,9 +144,9 @@ class CatalogPeer {
         return cause instanceof HttpTimeoutException || cause instanceof SocketTimeoutException;
     }
 
-    private static RestClient client(HttpClient http, Duration timeout) {
+    private static RestClient client(HttpClient http, Duration timeout, InternalServiceAuth authentication) {
         var requests = new JdkClientHttpRequestFactory(http);
         requests.setReadTimeout(timeout);
-        return RestClient.builder().requestFactory(requests).build();
+        return RestClient.builder().requestFactory(requests).defaultHeaders(authentication::authenticate).build();
     }
 }

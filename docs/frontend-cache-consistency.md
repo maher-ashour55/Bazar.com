@@ -1,6 +1,6 @@
 # Frontend cache coordination
 
-A08 and A09 implement the proposed Frontend side of the Lab 2 protocol. The Catalog contract is provisional pending joint review and integration with Mahmoud's sender and coordinator. Frontend trusts the configured Catalog coordinator's terminal outcomes. Acknowledgements do not independently prove Catalog replication.
+A08 and A09 implement the Frontend half of the Lab 2 protocol. The merged Catalog sender uses the same wire contract. Frontend accepts terminal outcomes from authenticated participants, and Catalog waits for its own peer acknowledgement before issuing a committed completion.
 
 ## Wire contract
 
@@ -12,7 +12,7 @@ A08 and A09 implement the proposed Frontend side of the Lab 2 protocol. The Cata
 
 Send `Content-Type: application/json` and the same UUID in `Idempotency-Key` and `operationId`. The book ID is a positive integer, the epoch is a UUID, and versions are nonnegative integers. A valid terminal outcome is `COMMITTED` at base version plus one or `ABORTED` at the unchanged base version. Only a confirmed abort may use `ABORTED`. Invalid input returns 400, unsupported media 415, stale epochs and inconsistent operations 409, and disabled or uninitialized coordination 503. Exact retries replay their ACK, including after completion. A UUID is bound to one book and base version within its epoch.
 
-The endpoints assume a trusted private service network. The `/internal` prefix provides no access control by itself. No shared authentication credentials were added. An external deployment must prevent public ingress to internal paths before enabling coordination.
+Invalidate and complete require the shared `X-Internal-Service-Token`. A rejected request cannot evict, fence or release a book. The token establishes service-group trust and travels over plain HTTP on the private Compose network. Frontend defaults to loopback for host access.
 
 ## Read and write ordering
 
@@ -26,7 +26,7 @@ Only books with notifications retain per-book state. Pending and terminal notifi
 
 ## Bootstrap and recovery
 
-`CACHE_CONSISTENCY_ENABLED` is false by default for Lab 1 compatibility. When enabled, set `CATALOG_COORDINATOR_BASE_URL` to C1's HTTP(S) origin. Frontend reads C1's current epoch and uses the proposed `GET` and `POST /internal/catalog/cache-session` compare-and-set handshake to install the authoritative pending snapshot. Reads and callbacks fail closed before this snapshot is installed. A request repeats the same new epoch if the response was lost. HTTP budgets use `HTTP_CONNECT_TIMEOUT_MS` and `HTTP_INTERNAL_TIMEOUT_MS`.
+`CACHE_CONSISTENCY_ENABLED` is false by default for Lab 1 compatibility. When enabled, set `CATALOG_COORDINATOR_BASE_URL` to C1's HTTP(S) origin and supply `INTERNAL_SERVICE_TOKEN`. Frontend uses authenticated `GET` and `POST /internal/catalog/cache-session` to install the authoritative pending snapshot. Reads and authenticated callbacks fail closed before installation. A request repeats the same new epoch if the response was lost. HTTP budgets use `HTTP_CONNECT_TIMEOUT_MS` and `HTTP_INTERNAL_TIMEOUT_MS`.
 
 After a fence has remained pending for 30 seconds, Frontend closes book reads and starts reconciliation with a fresh epoch. Time alone never releases a pending operation. A returned snapshot can restore pending fences. If C1 is unreachable or sends an invalid snapshot, Frontend remains unready. It attempts bootstrap at most three times per epoch, with a two-second delay between scheduler invocations, then requires operator intervention and restart after C1 is ready. Restart correctness depends on C1 making the registration and pending snapshot authoritative under its write gate and preventing old-epoch writes. Catalog durability, sender retries and actual replica synchronization still require integration.
 

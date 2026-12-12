@@ -37,6 +37,7 @@ class CatalogCacheTests {
             proxy.on("/internal/catalog/operations/" + key, exchange -> {
                 var applied = secondary.http.put().uri(exchange.getRequestURI().getPath())
                         .header("Content-Type", "application/json").header("Idempotency-Key", key.toString())
+                        .header("X-Internal-Service-Token", exchange.getRequestHeaders().getFirst("X-Internal-Service-Token"))
                         .body(ProtocolStub.body(exchange)).exchange(CatalogFixture::reply);
                 if (peerCalls.incrementAndGet() == 1 && applied.status() == 200) {
                     // Apply succeeded, but the return path can no longer deliver its ACK.

@@ -11,6 +11,8 @@ import dos.catalogserver.Model.CatalogProtocol.Registration;
 import dos.catalogserver.Service.CatalogWrites;
 import dos.catalogserver.config.CatalogSettings;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.dao.DataAccessException;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import tools.jackson.databind.JsonNode;
 
@@ -30,9 +32,36 @@ public class CatalogInternalController {
     }
 
     @GetMapping("/health/ready")
-    public Map<String, String> ready() {
-        db.queryForObject("SELECT COUNT(*) FROM books", Long.class);
+    public ResponseEntity<Map<String, String>> ready() {
+        return health(false);
+    }
+
+    @GetMapping("/health/live")
+    public Map<String, String> live() {
         return Map.of("status", "UP", "service", settings.id());
+    }
+
+    @GetMapping("/health/write-availability")
+    public ResponseEntity<Map<String, String>> writeAvailability() {
+        return health(true);
+    }
+
+    private ResponseEntity<Map<String, String>> health(boolean checkWrite) {
+        boolean up;
+        try {
+            db.queryForObject("""
+                    SELECT (SELECT COUNT(*) FROM (SELECT 1 FROM books LIMIT 1))
+                         + (SELECT COUNT(*) FROM (SELECT 1 FROM catalog_writes LIMIT 1))
+                         + (SELECT COUNT(*) FROM (SELECT 1 FROM catalog_applies LIMIT 1))
+                         + (SELECT COUNT(*) FROM (SELECT 1 FROM catalog_versions LIMIT 1))
+                         + (SELECT COUNT(*) FROM (SELECT 1 FROM catalog_cache_session LIMIT 1))
+                    """, Long.class);
+            up = checkWrite ? writes.writeAvailable() : writes.coordinatorReady();
+        } catch (DataAccessException ex) {
+            up = false;
+        }
+        return ResponseEntity.status(up ? 200 : 503)
+                .body(Map.of("status", up ? "UP" : "DOWN", "service", settings.id()));
     }
 
     @GetMapping("/catalog/books/{id}/read-state")

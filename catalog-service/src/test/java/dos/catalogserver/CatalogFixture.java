@@ -17,6 +17,7 @@ import org.springframework.web.client.RestClient;
 import tools.jackson.databind.JsonNode;
 
 final class CatalogFixture implements AutoCloseable {
+    static final String TOKEN = UUID.randomUUID().toString();
     record Reply(int status, JsonNode body) { }
 
     final ConfigurableApplicationContext context;
@@ -26,7 +27,8 @@ final class CatalogFixture implements AutoCloseable {
 
     CatalogFixture(Path database, int requestedPort, String... settings) {
         var arguments = new ArrayList<>(List.of("--server.port=" + requestedPort, "--server.address=127.0.0.1",
-                "--spring.datasource.url=jdbc:sqlite:" + database, "--spring.main.banner-mode=off"));
+                "--spring.datasource.url=jdbc:sqlite:" + database, "--spring.main.banner-mode=off",
+                "--INTERNAL_SERVICE_TOKEN=" + TOKEN));
         arguments.addAll(List.of(settings));
         context = new SpringApplicationBuilder(CatalogServerApplication.class).run(arguments.toArray(String[]::new));
         db = context.getBean(JdbcTemplate.class);
@@ -55,17 +57,23 @@ final class CatalogFixture implements AutoCloseable {
     }
 
     Reply get(String path) {
-        return http.get().uri(path).exchange(CatalogFixture::reply);
+        var request = http.get().uri(path);
+        if (path.startsWith("/internal/catalog/")) {
+            request.header("X-Internal-Service-Token", TOKEN);
+        }
+        return request.exchange(CatalogFixture::reply);
     }
 
     Reply register(UUID expected, UUID epoch) {
         return http.post().uri("/internal/catalog/cache-session").header("Content-Type", "application/json")
+                .header("X-Internal-Service-Token", TOKEN)
                 .body(new Registration(expected, epoch)).exchange(CatalogFixture::reply);
     }
 
     Reply apply(UUID operation, UUID key, String body) {
         return http.put().uri("/internal/catalog/operations/{id}", operation)
                 .header("Content-Type", "application/json").header("Idempotency-Key", key.toString())
+                .header("X-Internal-Service-Token", TOKEN)
                 .body(body).exchange(CatalogFixture::reply);
     }
 

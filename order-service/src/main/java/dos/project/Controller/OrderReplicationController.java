@@ -50,6 +50,14 @@ public class OrderReplicationController {
                 .body(Map.of("status", ready ? "UP" : "DOWN", "service", settings.id()));
     }
 
+    @GetMapping("/internal/health/write-availability")
+    public ResponseEntity<Map<String, String>> writeAvailability(
+            @RequestHeader(value = OrderReplicaClient.FORWARDED, required = false) String forwarded) {
+        boolean available = service.writeAvailable(forwarded != null);
+        return ResponseEntity.status(available ? 200 : 503)
+                .body(Map.of("status", available ? "UP" : "DOWN", "service", settings.id()));
+    }
+
     @PutMapping(path = "/internal/order/operations/{operationId}", consumes = "application/json",
             produces = "application/json")
     public ResponseEntity<?> apply(@PathVariable String operationId, @RequestHeader(OrderReplicaClient.KEY) String key,

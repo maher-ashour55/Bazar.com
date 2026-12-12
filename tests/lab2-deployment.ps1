@@ -15,6 +15,7 @@ $storage = @('catalog-1', 'catalog-2', 'order-1', 'order-2')
 $purchaseKey = [guid]::NewGuid().ToString()
 $previousPort = $env:BAZAR_FRONTEND_PORT
 $previousBind = $env:BAZAR_FRONTEND_BIND_ADDRESS
+$previousToken = $env:INTERNAL_SERVICE_TOKEN
 $created = $false
 $passed = 0
 New-Item -ItemType Directory -Path $evidence | Out-Null
@@ -37,6 +38,8 @@ function Check([string]$Name, [bool]$Condition) {
 function Containers {
     $ids = @{}
     $volumes = @()
+    Check 'Exactly five application containers exist in the isolated project' (
+        @(Compose @('ps', '--all', '--quiet')).Count -eq $services.Count)
     foreach ($service in $services) {
         $id = Compose @('ps', '-q', $service)
         Check "$service has a running Compose container" (-not [string]::IsNullOrWhiteSpace($id))
@@ -98,6 +101,7 @@ key = sys.argv[2]
 def rows(service, query, args=()):
     file = directory / (service + ".db")
     with closing(sqlite3.connect(file.as_uri() + "?mode=ro", uri=True)) as db:
+        assert db.execute("PRAGMA integrity_check").fetchall() == [("ok",)]
         return db.execute(query, args).fetchall()
 
 books = [rows(service, """
@@ -128,13 +132,17 @@ print(json.dumps(dict(books=books[0], orders=orders[0], operation=key, order_jou
 try {
     $env:BAZAR_FRONTEND_PORT = '0'
     $env:BAZAR_FRONTEND_BIND_ADDRESS = '127.0.0.1'
+    $env:INTERNAL_SERVICE_TOKEN = [guid]::NewGuid().ToString('N') + [guid]::NewGuid().ToString('N')
     Write-Host "Compose project $project"
     Write-Host "Evidence folder $evidence"
     Compose @('config', '--quiet')
     Check 'Compose configuration is valid' $true
-    $config = Compose @('config', '--format', 'json')
-    $config | Set-Content -LiteralPath (Join-Path $evidence 'compose-config.json') -Encoding UTF8
-    Write-Host "Frontend cache storage $((($config -join [Environment]::NewLine) | ConvertFrom-Json).services.'frontend-service'.environment.CACHE_ENABLED)"
+    $config = ((Compose @('config', '--format', 'json')) -join [Environment]::NewLine) | ConvertFrom-Json
+    foreach ($service in $config.services.PSObject.Properties.Value) {
+        $service.environment.INTERNAL_SERVICE_TOKEN = '[redacted]'
+    }
+    $config | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath (Join-Path $evidence 'compose-config.json') -Encoding UTF8
+    Write-Host "Frontend cache storage $($config.services.'frontend-service'.environment.CACHE_ENABLED)"
 
     $created = $true
     Compose @('build')
@@ -145,6 +153,19 @@ try {
     Write-Host "Frontend $base"
     $health = Invoke-RestMethod -Uri "$base/internal/health/ready" -TimeoutSec 10
     Check 'Frontend is reachable through its published port' ($health.status -eq 'UP')
+    $search = Invoke-RestMethod -Uri "$base/search/distributed%20systems" -TimeoutSec 10
+    Check 'Public search works without internal credentials' (($search.id | Sort-Object) -join ',' -eq '1,2,5')
+    foreach ($route in @('invalidate','complete')) {
+        try {
+            Invoke-WebRequest -UseBasicParsing -Uri "$base/internal/cache/$route/2" -Method Post `
+                -ContentType 'application/json' -Body '{}' -TimeoutSec 10 | Out-Null
+            $status = 200
+        } catch {
+            if ($null -eq $_.Exception.Response) { throw }
+            $status = [int]$_.Exception.Response.StatusCode
+        }
+        Check "Published Frontend rejects unauthorized $route" ($status -eq 403)
+    }
 
     foreach ($service in @('catalog-1', 'catalog-2')) {
         Check "$service returns seven seeded IDs over the Compose network" (
@@ -213,6 +234,7 @@ try {
     } finally {
         $env:BAZAR_FRONTEND_PORT = $previousPort
         $env:BAZAR_FRONTEND_BIND_ADDRESS = $previousBind
+        $env:INTERNAL_SERVICE_TOKEN = $previousToken
         Write-Host "Deployment evidence $evidence"
     }
 }

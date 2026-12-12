@@ -4,7 +4,7 @@ Bazar.com is a distributed bookstore for An-Najah National University’s Distri
 
 ## Quick start
 
-Start in the repository root with Docker Engine and Docker Compose running.
+Start from the root of the integrated `main` branch with Docker Engine and Docker Compose running. Generate an internal token and keep it in the local, Git-ignored `.env` file or in the process environment.
 
 ```sh
 docker compose config --quiet
@@ -13,7 +13,7 @@ docker compose ps
 curl http://localhost:8083/info/2
 ```
 
-Use `docker compose down` to stop the stack and keep its data. Frontend uses host port 8083. The Catalog and Order endpoints are available on the private Compose network.
+Use `docker compose down` to stop the stack and keep its data. Frontend defaults to `127.0.0.1:8083`. Catalog and Order stay on the Compose network. Clients of public APIs do not need the token. See the setup guide for token generation, timeout settings and the limits of the health probes.
 
 - [Lab 2 setup, APIs, and troubleshooting](docs/lab2-setup.md)
 - [Catalog replication, cache coordination, and recovery](docs/lab2-catalog.md)

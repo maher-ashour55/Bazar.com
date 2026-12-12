@@ -68,6 +68,12 @@ For a version conflict, lost volume, or corrupted journal, stop incoming writes 
 
 One coordinator and synchronous acknowledgements simplify sequencing and prevent overselling at the cost of availability during peer failures. The coordinator remains fixed. Volume loss and snapshot repair require an operator. Catalog and Order have separate transactions, so persistent Order storage loss can leave stock consumed without a corresponding delivered order. SQLite journals and the Frontend session’s recorded notification outcomes grow with activity. The internal routes are designed for the private Compose network.
 
+The fair write gate deliberately spans authentication callbacks, peer ACKs and session registration. This gives session rotation and mutation a single ordering boundary, and prevents a snapshot from omitting an intent or using the wrong epoch. All books share that gate and a caller waits up to three seconds for it. SQLite transactions end before HTTP calls. A blocked peer can increase latency or cause a pending response for unrelated writes. The coordinator retains the bound of three automatic recovery attempts per operation per process, after which an operator or caller can replay the original operation.
+
+After Frontend applies completion, the coordinator still waits for its ACK before recording `DONE`. In this interval Catalog can return 503 for `info`; the cache does not repopulate with old data. Keeping the journal unresolved enables recovery when the completion ACK is lost. Authenticated startup/readiness and timeout details are in the [wire contract](lab2-api-contract.md).
+
+For `VERSION_CONFLICT`, storage loss or inconsistent journals, pause mutations for the affected deployment and retain its original volumes and logs. Take consistent offline backups of all four SQLite files, confirm the expected predecessor and canonical journal on the coordinator, and compare both Catalog snapshots and related Order keys. Restore a verified, coordinated backup or use a separately reviewed reconciliation on copies. Verify versions, pending operations and matching data before admitting the affected replica again. Replay only with the original IDs once the correct predecessor is restored. Avoid changing IDs, forcing version advancement or deleting storage to make an ACK pass.
+
 ## Verification
 
 | Command | Result |

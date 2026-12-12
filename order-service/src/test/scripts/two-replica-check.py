@@ -105,7 +105,7 @@ def allocate_ports():
         return first.getsockname()[1], second.getsockname()[1]
 
 
-def start(jar, directory, id_, port, remote, primary, catalog):
+def start(jar, directory, id_, port, remote, primary, catalog, token):
     log = directory / f"{id_}.log"
     with log.open("ab") as output:
         process = subprocess.Popen(
@@ -116,6 +116,7 @@ def start(jar, directory, id_, port, remote, primary, catalog):
              f"--order.peer-base-url={origin(remote)}", f"--catalog.coordinator-base-url={origin(catalog)}",
              "--HTTP_ORDER_WRITE_TIMEOUT_MS=8000"],
             cwd=directory, stdout=output, stderr=subprocess.STDOUT,
+            env={**os.environ, "INTERNAL_SERVICE_TOKEN": token},
             creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
         )
     return process
@@ -165,6 +166,7 @@ def run(jar):
     print(f"Fixture directory: {directory}", flush=True)
     primary, secondary = allocate_ports()
     catalog = CatalogFixture()
+    token = str(uuid4())
     coordinator = peer = None
     outcomes = []
     keys = set()
@@ -202,10 +204,10 @@ def run(jar):
         return len(one)
 
     try:
-        peer = start(jar, directory, "order-2", secondary, primary, primary, catalog.port)
+        peer = start(jar, directory, "order-2", secondary, primary, primary, catalog.port, token)
         wait_for(peer, secondary, "/internal/health/live")
         assert request(secondary, "GET", "/internal/health/ready")[0] == 503
-        coordinator = start(jar, directory, "order-1", primary, secondary, primary, catalog.port)
+        coordinator = start(jar, directory, "order-1", primary, secondary, primary, catalog.port, token)
         wait_for(coordinator, primary, "/internal/health/ready")
         wait_for(peer, secondary, "/internal/health/ready")
         with ThreadPoolExecutor(max_workers=8) as pool:
@@ -245,10 +247,10 @@ def run(jar):
         assert request(primary, "GET", "/internal/health/live")[0] == 200
         assert request(primary, "GET", "/internal/health/ready")[0] == 200
         stop(coordinator)
-        peer = start(jar, directory, "order-2", secondary, primary, primary, catalog.port)
+        peer = start(jar, directory, "order-2", secondary, primary, primary, catalog.port, token)
         wait_for(peer, secondary, "/internal/health/live")
         assert request(secondary, "GET", "/internal/health/ready")[0] == 503
-        coordinator = start(jar, directory, "order-1", primary, secondary, primary, catalog.port)
+        coordinator = start(jar, directory, "order-1", primary, secondary, primary, catalog.port, token)
         wait_for(coordinator, primary, "/internal/health/ready")
         wait_for(peer, secondary, "/internal/health/ready")
         assert purchase(secondary, 6, pending_key)[0] == 200

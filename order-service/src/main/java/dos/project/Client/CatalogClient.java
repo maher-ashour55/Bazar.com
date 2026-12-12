@@ -65,6 +65,15 @@ public class CatalogClient {
         return request(coordinatorQuery, HttpMethod.GET, "/api/catalog/info/{id}", id, null);
     }
 
+    public boolean writeAvailable() {
+        try {
+            return coordinatorQuery.get().uri("/internal/health/write-availability")
+                    .retrieve().toBodilessEntity().getStatusCode() == HttpStatus.OK;
+        } catch (RestClientException ex) {
+            return false;
+        }
+    }
+
     public CatalogBookInfo decrementStock(int id, UUID operationId) {
         return request(coordinator, HttpMethod.POST, "/api/catalog/decrement/{id}", id, operationId);
     }

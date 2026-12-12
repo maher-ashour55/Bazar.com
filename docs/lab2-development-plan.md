@@ -1,5 +1,7 @@
 # Lab 1 completion and Lab 2 development plan
 
+The two feature branches have merged. See the [pre-integration hardening record](lab2-pre-integration-fixes.md) for current evidence and remaining limits. The paired performance workloads, final integrated suite and submission tasks remain pending.
+
 **Status** — Proposed, for joint review. The preparation commit is separate from the 22 Maher and 17 Mahmoud implementation commits. This document records source review and a test plan, with no new test results.
 
 ## Lab 1 audit and assignments

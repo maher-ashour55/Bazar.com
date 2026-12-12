@@ -26,6 +26,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import static java.nio.charset.StandardCharsets.UTF_8;
 
 final class OrderReplicaFixture implements AutoCloseable {
+    final String token = UUID.randomUUID().toString();
     final AtomicInteger decrementRequests = new AtomicInteger();
     final AtomicInteger decrements = new AtomicInteger();
     final AtomicInteger applyRequests = new AtomicInteger();
@@ -80,6 +81,7 @@ final class OrderReplicaFixture implements AutoCloseable {
                 .run("--server.address=127.0.0.1", "--server.port=" + port,
                         "--spring.datasource.url=jdbc:sqlite:" + directory.resolve(id + ".db"),
                         "--order.replication.enabled=true", "--order.replica-id=" + id,
+                        "--INTERNAL_SERVICE_TOKEN=" + token,
                         "--order.coordinator-base-url=" + origin(coordinatorPort),
                         "--order.peer-base-url=" + origin(remotePort),
                         "--catalog.coordinator-base-url=" + origin(catalog.getAddress().getPort()),
@@ -98,6 +100,7 @@ final class OrderReplicaFixture implements AutoCloseable {
     HttpResponse<String> apply(int port, UUID key, String payload) throws Exception {
         var request = HttpRequest.newBuilder(origin(port).resolve("/internal/order/operations/" + key))
                 .timeout(Duration.ofSeconds(4)).header("Idempotency-Key", key.toString())
+                .header("X-Internal-Service-Token", token)
                 .header("Content-Type", "application/json").PUT(HttpRequest.BodyPublishers.ofString(payload)).build();
         return client.send(request, HttpResponse.BodyHandlers.ofString());
     }

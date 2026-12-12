@@ -5,6 +5,8 @@ import org.example.frontendservice.config.BackendReplicas;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.core.NestedExceptionUtils;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpEntity;
@@ -35,6 +37,7 @@ public class FrontendService {
     private static final Logger log = LoggerFactory.getLogger(FrontendService.class);
 
     private final RestTemplate restTemplate;
+    private final RestTemplate purchaseRestTemplate;
 
     private final RoundRobinSelector catalog;
     private final RoundRobinSelector order;
@@ -43,9 +46,17 @@ public class FrontendService {
     private final boolean cacheEnabled;
 
     public FrontendService(RestTemplate restTemplate, BackendReplicas replicas, BookInfoCache cache,
-                           CacheWriteCoordinator coordinator,
+                           CacheWriteCoordinator coordinator, boolean cacheEnabled) {
+        this(restTemplate, restTemplate, replicas, cache, coordinator, cacheEnabled);
+    }
+
+    @Autowired
+    public FrontendService(@Qualifier("restTemplate") RestTemplate restTemplate,
+                           @Qualifier("purchaseRestTemplate") RestTemplate purchaseRestTemplate,
+                           BackendReplicas replicas, BookInfoCache cache, CacheWriteCoordinator coordinator,
                            @Value("${cache.enabled:false}") boolean cacheEnabled) {
         this.restTemplate = restTemplate;
+        this.purchaseRestTemplate = purchaseRestTemplate;
         this.catalog = new RoundRobinSelector(replicas.catalog());
         this.order = new RoundRobinSelector(replicas.order());
         this.cache = cache;
@@ -142,7 +153,8 @@ public class FrontendService {
             if (purchaseKey != null) {
                 headers.set("Idempotency-Key", purchaseKey.toString());
             }
-            var response = restTemplate.exchange(endpoint, method, new HttpEntity<>(headers), byte[].class);
+            RestTemplate client = purchaseKey == null ? restTemplate : purchaseRestTemplate;
+            var response = client.exchange(endpoint, method, new HttpEntity<>(headers), byte[].class);
             MediaType type = response.getHeaders().getContentType();
             result = ResponseEntity.status(response.getStatusCode())
                     .contentType(type == null ? MediaType.APPLICATION_JSON : type)

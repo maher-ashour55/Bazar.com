@@ -32,6 +32,11 @@ public class CacheNotificationController {
         this.coordinator = coordinator;
     }
 
+    @GetMapping(path = "/health/live", produces = "application/json")
+    public Map<String, String> liveness() {
+        return Map.of("status", "UP", "service", "frontend-service");
+    }
+
     @GetMapping(path = "/health/ready", produces = "application/json")
     public ResponseEntity<?> readiness() {
         boolean ready = coordinator.ready();

@@ -36,6 +36,8 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 class CacheConsistencyTests {
+    private final org.example.frontendservice.config.InternalServiceAuth authentication =
+            new org.example.frontendservice.config.InternalServiceAuth(UUID.randomUUID().toString(), true);
     private final UUID epoch = UUID.randomUUID();
     private final AtomicInteger stock = new AtomicInteger(10);
     private final AtomicInteger reads = new AtomicInteger();
@@ -307,7 +309,7 @@ class CacheConsistencyTests {
         });
         invalidate(1, UUID.randomUUID(), epoch, 7, 200);
         assertThat(coordinator.bootstrapNeeded(0)).isTrue();
-        var bootstrap = new CacheSessionBootstrap(coordinator, origin.toString(), 1000, 2000);
+        var bootstrap = new CacheSessionBootstrap(coordinator, origin.toString(), 1000, 2000, authentication);
         bootstrap.refresh();
         unavailable(1);
         unavailable(2);
@@ -334,7 +336,7 @@ class CacheConsistencyTests {
         UUID operation = UUID.randomUUID();
         invalidate(1, operation, epoch, 7, 200);
         assertThat(coordinator.bootstrapNeeded(0)).isTrue();
-        var bootstrap = new CacheSessionBootstrap(coordinator, origin.toString(), 1000, 2000);
+        var bootstrap = new CacheSessionBootstrap(coordinator, origin.toString(), 1000, 2000, authentication);
         for (int refresh = 0; refresh < 5; refresh++) {
             bootstrap.refresh();
         }
@@ -431,10 +433,10 @@ class CacheConsistencyTests {
     @Test
     void sessionTimeoutsMustBePositive() {
         assertThatIllegalArgumentException()
-                .isThrownBy(() -> new CacheSessionBootstrap(coordinator, origin.toString(), 0, 1500));
+                .isThrownBy(() -> new CacheSessionBootstrap(coordinator, origin.toString(), 0, 1500, authentication));
         assertThatIllegalArgumentException()
-                .isThrownBy(() -> new CacheSessionBootstrap(coordinator, origin.toString(), 500, -1));
-        assertThat(new CacheSessionBootstrap(coordinator, origin.toString(), 500, 1500)).isNotNull();
+                .isThrownBy(() -> new CacheSessionBootstrap(coordinator, origin.toString(), 500, -1, authentication));
+        assertThat(new CacheSessionBootstrap(coordinator, origin.toString(), 500, 1500, authentication)).isNotNull();
     }
 
     private void assertMetrics(boolean enabled, int clients, int backend, int hits, int misses, int invalidations) {

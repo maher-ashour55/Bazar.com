@@ -4,6 +4,9 @@ x-healthcheck: &healthcheck
   retries: 12
   start_period: 20s
 
+x-internal-env: &internal-env
+  INTERNAL_SERVICE_TOKEN: "${INTERNAL_SERVICE_TOKEN:?Set INTERNAL_SERVICE_TOKEN in the environment or a local .env file}"
+
 x-catalog: &catalog
   build: ./catalog-service
   healthcheck:
@@ -11,6 +14,7 @@ x-catalog: &catalog
     test: [CMD, curl, --fail, --silent, --max-time, "2", "http://127.0.0.1:8081/internal/health/ready"]
 
 x-catalog-env: &catalog-env
+  <<: *internal-env
   SPRING_DATASOURCE_URL: jdbc:sqlite:/app/data/catalog.db
   COORDINATOR_BASE_URL: http://catalog-1:8081
   FRONTEND_BASE_URL: http://frontend-service:8083
@@ -22,6 +26,7 @@ x-order: &order
     test: [CMD, curl, --fail, --silent, --max-time, "2", "http://127.0.0.1:8082/internal/health/ready"]
 
 x-order-env: &order-env
+  <<: *internal-env
   SPRING_DATASOURCE_URL: jdbc:sqlite:/app/data/orders.db
   CATALOG_BASE_URL: http://catalog-1:8081
   CATALOG_COORDINATOR_BASE_URL: http://catalog-1:8081
@@ -75,17 +80,19 @@ services:
   frontend-service:
     build: ./frontend-service
     ports:
-      - "${BAZAR_FRONTEND_BIND_ADDRESS:-0.0.0.0}:${BAZAR_FRONTEND_PORT:-8083}:8083"
+      - "${BAZAR_FRONTEND_BIND_ADDRESS:-127.0.0.1}:${BAZAR_FRONTEND_PORT:-8083}:8083"
     depends_on:
       catalog-1:
         condition: service_healthy
     environment:
+      <<: *internal-env
       CATALOG_REPLICA_URLS: http://catalog-1:8081,http://catalog-2:8081
       ORDER_REPLICA_URLS: http://order-1:8082,http://order-2:8082
       CATALOG_COORDINATOR_BASE_URL: http://catalog-1:8081
       CACHE_ENABLED: "${CACHE_ENABLED:-true}"
       CACHE_CONSISTENCY_ENABLED: "true"
-      FRONTEND_BACKEND_READ_TIMEOUT: 30s
+      FRONTEND_BACKEND_READ_TIMEOUT: 3500ms
+      FRONTEND_BACKEND_PURCHASE_TIMEOUT: 30s
     healthcheck:
       <<: *healthcheck
       test: [CMD, curl, --fail, --silent, --max-time, "2", "http://127.0.0.1:8083/internal/health/ready"]

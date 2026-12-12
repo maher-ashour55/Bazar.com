@@ -7,6 +7,7 @@ import java.util.UUID;
 
 import org.example.frontendservice.Service.CacheWriteCoordinator.Fence;
 import org.example.frontendservice.config.AppConfig;
+import org.example.frontendservice.config.InternalServiceAuth;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -31,13 +32,18 @@ final class CacheSessionBootstrap {
     CacheSessionBootstrap(CacheWriteCoordinator coordinator,
                           @Value("${catalog.coordinator-base-url:}") String catalogOrigin,
                           @Value("${HTTP_CONNECT_TIMEOUT_MS:500}") long connectMillis,
-                          @Value("${HTTP_INTERNAL_TIMEOUT_MS:1500}") long readMillis) {
+                          @Value("${HTTP_INTERNAL_TIMEOUT_MS:1500}") long readMillis,
+                          InternalServiceAuth authentication) {
         this.coordinator = coordinator;
         if (connectMillis <= 0 || readMillis <= 0) {
             throw new IllegalArgumentException("Catalog session HTTP timeouts must be positive");
         }
         endpoint = coordinator.enabled() ? sessionEndpoint(catalogOrigin) : null;
         client = AppConfig.backendClient(Duration.ofMillis(connectMillis), Duration.ofMillis(readMillis));
+        client.getInterceptors().add((request, body, execution) -> {
+            authentication.authenticate(request.getHeaders());
+            return execution.execute(request, body);
+        });
     }
 
     @Scheduled(fixedDelay = 2000)

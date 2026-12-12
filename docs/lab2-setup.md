@@ -9,14 +9,29 @@ Use Docker Engine or Docker Desktop in Linux container mode and Docker Compose w
 ```sh
 git clone https://github.com/maher-ashour55/Bazar.com.git
 cd Bazar.com
-git switch --track origin/feature/lab2-catalog
+git switch main
+```
+
+Generate a fresh shared token before the first launch. In PowerShell, this sets it only for the current shell and its child processes. In a shell with OpenSSL, use `export INTERNAL_SERVICE_TOKEN="$(openssl rand -hex 32)"`.
+
+```powershell
+$tokenBytes = New-Object byte[] 32
+$tokenGenerator = [Security.Cryptography.RandomNumberGenerator]::Create()
+try { $tokenGenerator.GetBytes($tokenBytes) } finally { $tokenGenerator.Dispose() }
+$env:INTERNAL_SERVICE_TOKEN = ([BitConverter]::ToString($tokenBytes)).Replace('-', '').ToLowerInvariant()
+Remove-Variable tokenBytes,tokenGenerator
+```
+
+Alternatively, copy `.env.example` to the Git-ignored `.env` file and set the generated value there. Restrict local access to that file. Do not share the output of interpolated `docker compose config` or container environment inspection. Rotate the token consistently across all five services by recreating them with the same value and existing volumes.
+
+```sh
 docker compose config --quiet
 docker compose build
 docker compose up -d --wait
 docker compose ps
 ```
 
-Use the checked-out integrated branch for the same commands once Lab 2 is merged. Catalog and Order use the Compose service names below as DNS names. Only Frontend has a published port.
+Catalog and Order use Compose DNS and stay on its network. Frontend publishes only its configured host binding, loopback by default. Internal requests require `X-Internal-Service-Token` even if the corresponding route is reachable from the host.
 
 | Service | Internal port | Host port | Volume | SQLite path |
 | --- | ---: | ---: | --- | --- |
@@ -47,8 +62,13 @@ The Compose file sets the replica and dependency configuration. The service orig
 | `HTTP_CONNECT_TIMEOUT_MS`, `HTTP_INTERNAL_TIMEOUT_MS` | Catalog and peer protocol clients | Catalog defaults to 500 ms to connect and 1500 ms for replication, cache callbacks, and read-state requests. |
 | `HTTP_CATALOG_WRITE_TIMEOUT_MS` | Catalog, Order | Defaults to 15000 ms for a secondary Catalog forward or Order’s keyed Catalog decrement. |
 | `CATALOG_RECOVERY_DELAY_MS` | Catalog | Delay between scheduled recovery attempts, default 2000. |
-| `FRONTEND_BACKEND_READ_TIMEOUT` | Frontend | Shared outgoing read timeout. Compose allows 30 seconds for the complete purchase path. |
-| `BAZAR_FRONTEND_BIND_ADDRESS`, `BAZAR_FRONTEND_PORT` | Compose | Change the published Frontend address or port. Defaults are `0.0.0.0` and `8083`. |
+| `INTERNAL_SERVICE_TOKEN` | All five services | Required by Compose and whenever the corresponding coordinated protocol is enabled. Standalone Lab 1 does not require it. Use the same value in all participating processes. |
+| `CACHE_MAX_ENTRIES` | Frontend | LRU capacity, default 256. |
+| `ORDER_BASE_URL`, `CATALOG_BASE_URL` | Frontend | Standalone fallbacks. Default to `http://localhost:8082/api/order` and `http://localhost:8081/api/catalog`. |
+| `FRONTEND_BACKEND_CONNECT_TIMEOUT`, `FRONTEND_BACKEND_READ_TIMEOUT`, `FRONTEND_BACKEND_PURCHASE_TIMEOUT` | Frontend | `1s` connect, `3500ms` search/info, `30s` purchase. |
+| `CATALOG_CONNECT_TIMEOUT`, `CATALOG_READ_TIMEOUT` | Order | `1s` connect and `2s` for precheck or standalone Catalog requests. |
+| `HTTP_ORDER_WRITE_TIMEOUT_MS` | Order | Defaults to 30000. O2 caps forwarding at 25000. |
+| `BAZAR_FRONTEND_BIND_ADDRESS`, `BAZAR_FRONTEND_PORT` | Compose | Defaults are `127.0.0.1` and `8083`. Set explicitly for a remote demonstration on a trusted network. |
 
 ## HTTP requests
 
@@ -58,6 +78,8 @@ The Compose file sets the replica and dependency configuration. The service orig
 | Catalog | `GET /api/catalog/search/{topic}`, `GET /api/catalog/info/{id}`, `PUT /api/catalog/update/{id}`, `POST /api/catalog/decrement/{id}` |
 | Order | `POST /api/order/purchase/{id}` |
 | Readiness | `GET /internal/health/ready` on each service |
+| Liveness | `GET /internal/health/live` on each service |
+| Dependency availability | `GET /internal/health/write-availability` on Catalog and Order. Diagnostic only. |
 
 ```powershell
 Invoke-RestMethod 'http://localhost:8083/search/distributed%20systems'
@@ -92,6 +114,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\tests\lab2-deployment.ps1
 ```
 
 For regular shutdown, `docker compose down` keeps the four volumes. To restart an existing deployment with its persisted data, run `docker compose up -d --wait` with the same project name.
+
+Liveness checks the process. Readiness checks local initialization and storage, also the coordinator from each secondary and the installed cache session from Frontend. Write availability samples the necessary dependencies. It can change before the next request and does not certify an individual journal. Compose startup uses readiness only, so the Catalog coordinator can start before Frontend registers.
 
 ## Local tests
 

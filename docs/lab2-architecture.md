@@ -49,7 +49,7 @@ Frontend owns request routing, independent atomic round-robin counters, lookup c
 | `order-1` | 8082 | — | Order coordinator | `/app/data/orders.db` | `order-1-data` |
 | `order-2` | 8082 | — | Order secondary | `/app/data/orders.db` | `order-2-data` |
 
-Compose DNS names double as replica IDs. Use generated container names and one Compose network. Use a container-side client for direct backend API tests; local fixtures may bind alternate loopback ports. Preserve `http://localhost:8083` for the public client. Keep internal endpoints on the Compose network and deny public routing to them in any external deployment. Bare Lab 1 environment fallbacks remain useful for isolated compatibility fixtures. The [API contract](lab2-api-contract.md) specifies environments, readiness and timeouts.
+Compose DNS names double as replica IDs. Use generated container names and one Compose network. Use a container-side client for direct backend API tests. Frontend publishes on loopback by default. The bearer token `X-Internal-Service-Token` authenticates protocol requests and forwarding markers. It establishes group membership, and holders can act as any participating service. Plain HTTP provides neither transport confidentiality nor individual service identity. Keep the network trusted and avoid routing internal paths in an external deployment. The [API contract](lab2-api-contract.md) specifies environments, readiness and timeouts.
 
 ### Requirements and design choices
 

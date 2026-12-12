@@ -1,6 +1,6 @@
 # Lab 2 REST and configuration contract
 
-**Status** — Proposed. The baseline routes below were verified in the controllers at `84c59b7`. Internal routes, normalized errors and idempotency are proposed.
+The public table preserves the Lab 1 baseline at `84c59b7` alongside the Lab 2 error contract. The internal routes and security settings below describe the pre-integration implementation.
 
 ## Baseline and public contract
 
@@ -42,7 +42,7 @@ Public writes accept an optional UUID `Idempotency-Key` request header. Ingress 
 
 ## Internal endpoints
 
-All internal JSON bodies use the media type above. Mutation examples use the same UUID as the header, abbreviated `op` in prose. Session registration and read checks use the session epoch or version in lieu of a purchase operation ID. Peer routes apply transmitted state once and never call a public write route. No bearer credentials are part of this local private-network proposal.
+All internal JSON bodies use the media type above. Mutation requests carry the same UUID in the idempotency header and in the path or body where required. Session registration and reads use the session epoch or version instead of an operation ID. Internal protocol routes and requests carrying `X-Catalog-Forwarded` or `X-Order-Forwarded` require `X-Internal-Service-Token`. Missing, wrong or duplicated credentials are rejected with JSON 403 before business validation and state changes. Health probes without forwarding markers and public API requests do not require a token. An unconfigured internal credential denies protocol requests, and enabling a coordinated protocol without a token fails startup.
 
 | Method and URL | Owner ← caller | Request → response | Status, retry and failure rules |
 |---|---|---|---|
@@ -53,7 +53,8 @@ All internal JSON bodies use the media type above. Mutation examples use the sam
 | `GET /internal/catalog/books/{id}/read-state` | C1 ← C2 | None → `{version:8}` | 200 for a settled book; 400 invalid, 404 missing, 503 fenced or recovering, 504 for caller timeout. Secondary returns info only after its snapshot version equals the returned settled version. Idempotent read. |
 | `PUT /internal/catalog/operations/{operationId}` | C2 ← C1 | Catalog apply example below → `{operationId,state:"APPLIED"}` | 200 after durable transaction or exact replay; 400 invalid, 409 unexpected predecessor, version or conflicting key, 503 unavailable. Timeout may follow apply, so resend exact payload. |
 | `PUT /internal/order/operations/{operationId}` | O2 ← O1 | Order apply example below → `{operationId,state:"APPLIED"}` | 200 after durable apply or exact replay; 400 invalid, 409 conflicting key/order ID, 503 unavailable. On timeout replay the original record, never the Catalog mutation from this handler. |
-| `GET /internal/health/ready` | F/C/O ← Compose or operator | None → `{status:"UP",service:"catalog-1"}` | 200 after boot and local dependencies are ready; otherwise 503 with `status:"DOWN"`. No idempotency key. Poll every 5 s with 1 s timeout. Readiness is not a global consistency assertion. |
+| `GET /internal/health/live` and `GET /internal/health/ready` | F/C/O ← Compose or operator | None → `{status,service}` | Liveness is local. Readiness checks initialization, storage where applicable, the coordinator from secondaries and the installed session in Frontend. Compose probes every 3 s with a 2 s curl limit. |
+| `GET /internal/health/write-availability` | C/O ← operator | None → `{status,service}` | 200 if point-in-time dependency checks pass, otherwise 503. Diagnostic; excludes any promise about a future write, cache fence, journal conflict, or network partition. |
 
 The operation routes require the key header to match the path UUID; cache mutation routes require it to match the body UUID. All `epoch` values in deployment are UUIDs; the shortened values in examples illustrate fields. `version` and `baseVersion` are nonnegative integers. Completion uses `COMMITTED` with the new durable version or `ABORTED` with the unchanged base version, never `ABORTED` for an ambiguous mutation.
 
@@ -96,4 +97,12 @@ Use complete base URLs without endpoint suffixes for all Lab 2 variables. Keep l
 | `HTTP_CATALOG_WRITE_TIMEOUT_MS` | C/O | 15000 for Order to Catalog or one Catalog secondary forward |
 | `HTTP_ORDER_WRITE_TIMEOUT_MS` | F/O | 30000 ingress budget for one purchase path; an Order forward uses at most 25000 of it |
 
-All request budgets include connection setup. A Frontend info request to C2 allows 3500 ms to cover C2's nested version check; ordinary direct internal lookups use 1500 ms. Recovery outside the caller deadline uses the same ID and bounded individual attempts, with backoff and operator intervention after three consecutive automatic failures. Configure test fixtures with shorter budgets. Frontend readiness requires a registered and installed startup snapshot. Catalog/Order readiness requires local schema initialization and journal scan; outstanding records are separately fenced and can return 503. C1 serves cache session registration after local initialization even while F is unready. Avoid circular Compose readiness dependencies; peers start independently and can report temporary unavailability.
+| Operation | Typical configured request budget |
+| --- | --- |
+| F → C search and info | 3500 ms via `FRONTEND_BACKEND_READ_TIMEOUT`. Includes room for C2 to check C1. |
+| F → Order purchase | 30 s via `FRONTEND_BACKEND_PURCHASE_TIMEOUT`. O2 forwarding is capped at 25 s. |
+| O → C info and decrement | 2 s precheck via `CATALOG_READ_TIMEOUT`, 15 s for keyed decrement via `HTTP_CATALOG_WRITE_TIMEOUT_MS`. |
+| C2 → C1 write forwarding | 15 s via `HTTP_CATALOG_WRITE_TIMEOUT_MS`. |
+| C2 → C1 read-state, Catalog/Order apply, invalidate, complete, registration GET and POST, dependency probes | 1500 ms per HTTP exchange, via `HTTP_INTERNAL_TIMEOUT_MS`. An upstream read-state timeout maps to 504. An unavailable coordinator or fenced response maps to 503. |
+
+Connection setup is bounded separately by each HTTP client's connect configuration. C1's write gate waits up to 3 s. SQLite pool contention and network calls can still consume the caller's budget. A write timeout may conceal a committed mutation. Preserve and replay the original key after ambiguity. C1 can register F before F becomes ready, and Compose startup does not wait on write availability.

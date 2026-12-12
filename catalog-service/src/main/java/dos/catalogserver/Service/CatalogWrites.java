@@ -193,6 +193,18 @@ public class CatalogWrites {
         return new Epoch(journal.epoch());
     }
 
+    public boolean coordinatorReady() {
+        return !settings.secondary() || peer.ready(settings.coordinator());
+    }
+
+    public boolean writeAvailable() {
+        if (settings.secondary()) {
+            return peer.writeAvailable(settings.coordinator());
+        }
+        return peer.ready(settings.peer())
+                && (settings.frontend() == null || (journal.epoch() != null && peer.ready(settings.frontend())));
+    }
+
     public CacheSession register(Registration registration) {
         requireCacheCoordinator();
         if (!gate.tryLock()) {

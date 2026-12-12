@@ -79,6 +79,19 @@ public class ReplicatedOrderService {
         }
     }
 
+    public boolean writeAvailable(boolean forwardedProbe) {
+        if (!ready(false)) {
+            return false;
+        }
+        if (!enabled()) {
+            return catalog.writeAvailable();
+        }
+        if (!settings.coordinator()) {
+            return !forwardedProbe && replicas.writeDependencyAvailable();
+        }
+        return replicas.writeDependencyAvailable() && catalog.writeAvailable();
+    }
+
     public ResponseEntity<?> purchase(int id, UUID key, boolean forwarded) {
         if (!initialized) {
             return error(HttpStatus.SERVICE_UNAVAILABLE, "Order journal is not ready");

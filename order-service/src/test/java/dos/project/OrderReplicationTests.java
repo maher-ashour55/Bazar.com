@@ -65,6 +65,7 @@ class OrderReplicationTests {
                             .resolve("/internal/order/operations/" + operation))
                     .timeout(Duration.ofSeconds(4))
                     .header("Idempotency-Key", UUID.randomUUID().toString())
+                    .header("X-Internal-Service-Token", fixture.token)
                     .header("Content-Type", "application/json")
                     .PUT(HttpRequest.BodyPublishers.ofString(payload)).build();
             var response = fixture.client.send(mismatch, HttpResponse.BodyHandlers.ofString());

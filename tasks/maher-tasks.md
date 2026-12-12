@@ -536,27 +536,29 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Run the complete five-service system after integration.
-- [ ] Verify all seven books.
-- [ ] Verify both Catalog replicas.
-- [ ] Verify both Order replicas.
-- [ ] Verify cache consistency.
-- [ ] Verify purchases and administrative updates.
-- [ ] Verify concurrent purchases without overselling.
-- [ ] Verify existing Lab 1 functionality.
-- [ ] Verify documented failure behavior.
-- [ ] Compare book IDs, prices, quantities and order records across peers; exercise cache consistency with price updates, stock updates and purchases.
+- [x] Run the complete five-service system after integration.
+- [x] Verify all seven books.
+- [x] Verify both Catalog replicas.
+- [x] Verify both Order replicas.
+- [x] Verify cache consistency.
+- [x] Verify purchases and administrative updates.
+- [x] Verify concurrent purchases without overselling.
+- [x] Verify existing Lab 1 functionality.
+- [x] Verify documented failure behavior.
+- [x] Compare book IDs, prices, quantities and order records across peers; exercise cache consistency with price updates, stock updates and purchases.
 
 **Acceptance criteria:**
 
-- [ ] Exercise all seven books, both replica pairs, purchases and admin updates; compare final quantities and order rows after last-copy contention.
-- [ ] Record the test command and observed result for A18; verify the change stays within the listed ownership.
+- [x] Exercise all seven books, both replica pairs, purchases and admin updates; compare final quantities and order rows after last-copy contention.
+- [x] Record the test command and observed result for A18; verify the change stays within the listed ownership.
+
+**Evidence:** [Full integration results](../docs/lab2-integration-results.md), [actual Docker evidence](../docs/integration/docker-evidence.json), [deployment harness](../tests/lab2-deployment.ps1), and [deterministic JVM recovery](../tests/lab2-recovery-check.py). Both live Docker cache modes passed 69 checks and matched all four SQLite databases. All Maven suites and the original Lab 1 regression passed.
 
 **Owned files:** `tests/lab2-integration.ps1`, `docs/lab2-integration-results.md`.
 
 **Dependencies:** final integration only, after A15–A17 and Mahmoud’s package is completed and integrated.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ## Phase 6 — Performance Evaluation
 
@@ -716,7 +718,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A15 | `test(frontend): verify caching and load balancing` | Completed |
 | A16 | `test(cache): verify consistency under concurrent requests` | Completed |
 | A17 | `test(order): verify replication and concurrent purchases` | Completed |
-| A18 | `test(integration): verify end-to-end system consistency` | Not started |
+| A18 | `test(integration): verify end-to-end system consistency` | Completed |
 | A19 | `test(performance): implement response time measurement scripts` | Not started |
 | A20 | `test(performance): measure cache invalidation overhead` | Not started |
 | A21 | `docs(performance): add experimental results and graphs` | Not started |

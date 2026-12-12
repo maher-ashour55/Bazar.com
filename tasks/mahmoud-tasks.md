@@ -433,22 +433,22 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 - [x] Two independent Catalog volumes.
 - [x] Two independent Order volumes.
 - [x] Database persistence.
-- [ ] Service health checks.
+- [x] Service health checks.
 - [x] Appropriate startup dependencies.
 - [x] Container readiness behavior.
 
 **Acceptance criteria:**
 
-- [ ] Verify four distinct mounts and that readiness distinguishes startup from a usable service.
+- [x] Verify four distinct mounts and that readiness distinguishes startup from a usable service.
 - [x] Record the test command and observed result for B14; verify the change stays within the listed ownership.
 
-**Evidence:** Original delivery [`4729f9e`](https://github.com/maher-ashour55/Bazar.com/commit/4729f9e). [Four mounts and health probes](../docker-compose.yml). [Current verification](../docs/lab2-pre-integration-fixes.md). Native JVMs check readiness and degraded write availability. The revised container probes have not been relaunched.
+**Evidence:** Original delivery [`4729f9e`](https://github.com/maher-ashour55/Bazar.com/commit/4729f9e). [Four mounts and health probes](../docker-compose.yml). [Integrated Docker evidence](../docs/lab2-integration-results.md). Five healthy services, four independent mounts, startup dependencies and recovery observed in both cache modes.
 
 **Owned files:** `docker-compose.yml`, `catalog-service/Dockerfile`.
 
 **Dependencies:** B13; agree readiness interfaces with Maher.
 
-**Status:** Partially complete.
+**Status:** Completed.
 
 ### B15 — Verify real deployment and persistence using isolated test volumes
 
@@ -459,27 +459,27 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 **Tasks:**
 
 - [x] Validate Docker Compose configuration.
-- [ ] Verify container startup.
-- [ ] Verify service connectivity.
+- [x] Verify container startup.
+- [x] Verify service connectivity.
 - [x] Verify independent database volumes.
-- [ ] Verify persistence after restart.
-- [ ] Verify persistence after container recreation.
+- [x] Verify persistence after restart.
+- [x] Verify persistence after container recreation.
 - [x] Collect actual deployment evidence.
 - [x] Avoid destructive operations on existing Lab 1 data.
-- [ ] Use a separate Compose project and dedicated volumes; record the tested revision and commands.
+- [x] Use a separate Compose project and dedicated volumes; record the tested revision and commands.
 
 **Acceptance criteria:**
 
-- [ ] Before integration validate config; after integration compare seeded and mutated records across restart and container recreation.
+- [x] Before integration validate config; after integration compare seeded and mutated records across restart and container recreation.
 - [x] Record the test command and observed result for B15; verify the change stays within the listed ownership.
 
-**Evidence:** Original delivery [`4729f9e`](https://github.com/maher-ashour55/Bazar.com/commit/4729f9e). [Historical deployment and persistence](../docs/lab2-deployment-results.md). [Current verification](../docs/lab2-pre-integration-fixes.md). The original five-container run is historical evidence. The hardened images were not relaunched during this phase because the daemon was unavailable.
+**Evidence:** Original delivery [`4729f9e`](https://github.com/maher-ashour55/Bazar.com/commit/4729f9e). [Historical deployment and persistence](../docs/lab2-deployment-results.md). [Integrated Docker evidence](../docs/lab2-integration-results.md). Both isolated projects passed 69 checks, including replica data persistence after restart and force recreation.
 
 **Owned files:** `tests/lab2-deployment.ps1`, `docs/lab2-deployment-results.md`.
 
 **Dependencies:** static checks after B13–B14; live deployment requires Maher’s completed services and joint integration.
 
-**Status:** Partially complete.
+**Status:** Completed.
 
 ## Phase 5 — Documentation
 
@@ -535,16 +535,16 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Acceptance criteria:**
 
-- [ ] Check exact commands, prerequisites, environment variables, ports, volumes, health checks and troubleshooting; rerun instructions after integration.
+- [x] Check exact commands, prerequisites, environment variables, ports, volumes, health checks and troubleshooting; rerun instructions after integration.
 - [x] Record the test command and observed result for B17; verify the change stays within the listed ownership.
 
-**Evidence:** Original delivery [`89a7bbb`](https://github.com/maher-ashour55/Bazar.com/commit/89a7bbb). [Merged setup and troubleshooting](../docs/lab2-setup.md). [Current verification](../docs/lab2-pre-integration-fixes.md). The current guide starts on main. Updated container-start instructions still need a live Docker run.
+**Evidence:** Original delivery [`89a7bbb`](https://github.com/maher-ashour55/Bazar.com/commit/89a7bbb). [Merged setup and troubleshooting](../docs/lab2-setup.md). [Setup and deployment instructions](../docs/lab2-setup.md). The merged source and configuration were verified on a real Docker engine in both cache modes, with clean teardown. [Integration results](../docs/lab2-integration-results.md).
 
 **Owned files:** `README.md`, `docs/lab2-setup.md`.
 
 **Dependencies:** draft from B13–B14 and shared contract; verify final instructions after B15.
 
-**Status:** Partially complete.
+**Status:** Completed.
 
 ## Definition of Done
 
@@ -577,7 +577,7 @@ Mahmoud delivered the original implementation in six commits. `2ceb020` covers B
 | B11 | `test(catalog): verify replica synchronization and concurrent purchases` | Completed |
 | B12 | `test(catalog): verify invalidation ordering and failure scenarios` | Completed |
 | B13 | `feat(docker): configure five service containers and networking` | Completed |
-| B14 | `feat(docker): configure persistent volumes and health checks` | Partially complete |
-| B15 | `test(deployment): verify container startup and database persistence` | Partially complete |
+| B14 | `feat(docker): configure persistent volumes and health checks` | Completed |
+| B15 | `test(deployment): verify container startup and database persistence` | Completed |
 | B16 | `docs(catalog): document replication protocol and test results` | Completed |
-| B17 | `docs(deployment): add README and complete setup instructions` | Partially complete |
+| B17 | `docs(deployment): add README and complete setup instructions` | Completed |

@@ -57,6 +57,7 @@ public class CatalogWrites {
     }
 
     public ResponseEntity<?> write(Mutation mutation, boolean forwarded) {
+        long started = System.nanoTime();
         UUID key = mutation.key();
         if (settings.secondary()) {
             if (forwarded) {
@@ -75,6 +76,8 @@ public class CatalogWrites {
                         settings.id(), key, mutation.bookId());
                 throw new CatalogFailure(HttpStatus.CONFLICT, "OUT_OF_STOCK", "Item out of stock", key);
             }
+            log.info("service=catalog replica={} operationId={} stage=write_ack elapsedNanos={}",
+                    settings.id(), key, System.nanoTime() - started);
             return bookResponse(key, new BookState(entry.book(), entry.version(), false));
         } catch (BookNotFoundException ex) {
             throw new CatalogFailure(HttpStatus.NOT_FOUND, "BOOK_NOT_FOUND", ex.getMessage(), key);
@@ -118,9 +121,10 @@ public class CatalogWrites {
             // until a durable journal entry takes over, or a new session drops it after a crash.
             var fence = intent == null ? new Fence(id, key, current.version()) : intent.fence();
             intents.put(key, new Intent(mutation, fence));
+            long started = System.nanoTime();
             peer.invalidate(fence, epoch);
-            log.info("service=catalog replica={} operationId={} stage=fenced bookId={} baseVersion={}",
-                    settings.id(), key, id, fence.baseVersion());
+            log.info("service=catalog replica={} operationId={} stage=fenced bookId={} baseVersion={} elapsedNanos={}",
+                    settings.id(), key, id, fence.baseVersion(), System.nanoTime() - started);
         }
         var entry = journal.mutate(mutation, current.version());
         log.info("service=catalog replica={} operationId={} stage=local_journal bookId={} phase={} version={}",
@@ -134,9 +138,10 @@ public class CatalogWrites {
         UUID key = mutation.key();
         if (phase == Phase.APPLIED) {
             if (settings.peer() != null) {
+                long started = System.nanoTime();
                 peer.replicate(key, entry.snapshot());
-                log.info("service=catalog replica={} operationId={} stage=peer_ack bookId={} version={}",
-                        settings.id(), key, mutation.bookId(), entry.version());
+                log.info("service=catalog replica={} operationId={} stage=peer_ack bookId={} version={} elapsedNanos={}",
+                        settings.id(), key, mutation.bookId(), entry.version(), System.nanoTime() - started);
             }
             journal.mark(key, Phase.REPLICATED);
             phase = Phase.REPLICATED;
@@ -144,9 +149,11 @@ public class CatalogWrites {
         if (phase == Phase.REPLICATED || phase == Phase.ABORTING) {
             boolean aborted = phase == Phase.ABORTING;
             if (settings.frontend() != null) {
-                peer.complete(mutation.bookId(), key, activeEpoch(key), aborted, entry.version());
-                log.info("service=catalog replica={} operationId={} stage=cache_released bookId={} outcome={}",
-                        settings.id(), key, mutation.bookId(), aborted ? "ABORTED" : "COMMITTED");
+                UUID epoch = activeEpoch(key);
+                long started = System.nanoTime();
+                peer.complete(mutation.bookId(), key, epoch, aborted, entry.version());
+                log.info("service=catalog replica={} operationId={} stage=cache_released bookId={} outcome={} elapsedNanos={}",
+                        settings.id(), key, mutation.bookId(), aborted ? "ABORTED" : "COMMITTED", System.nanoTime() - started);
             }
             phase = aborted ? Phase.ABORTED : Phase.DONE;
             journal.mark(key, phase);

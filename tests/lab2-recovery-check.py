@@ -103,7 +103,7 @@ class Proxy:
                     self.send_header("Content-Length", str(len(payload)))
                     self.end_headers()
                     self.wfile.write(payload)
-                except (BrokenPipeError, ConnectionResetError):
+                except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
                     pass
 
             def log_message(self, *_args):
@@ -155,6 +155,13 @@ def run(frontend, catalog, order, cache):
     lose_next = Event()
     block_catalog_peer = Event()
     hold_key = str(uuid4())
+    lose_apply_key = str(uuid4())
+    old_info_captured = Event()
+    release_old_info = Event()
+    slow_info_captured = Event()
+    release_slow_info = Event()
+    read_unavailable = Event()
+    lose_apply_ack = Event()
     completion_applied = Event()
     release_ack = Event()
     last_copy_lookups = Barrier(2, timeout=5)
@@ -169,7 +176,25 @@ def run(frontend, catalog, order, cache):
         return None
 
     def catalog_peer_fault(path, headers):
+        if path == f"/internal/catalog/operations/{lose_apply_key}" and lose_apply_ack.is_set():
+            lose_apply_ack.clear()
+            return "lose"
         return "unavailable" if block_catalog_peer.is_set() and path.startswith("/internal/catalog/operations/") else None
+
+    def frontend_read_fault(path, _headers):
+        if path == "/api/catalog/info/7" and not slow_info_captured.is_set():
+            def hold_slow_response():
+                slow_info_captured.set()
+                assert release_slow_info.wait(9), "Timed-out read was not released"
+            return hold_slow_response
+        if path == "/api/catalog/info/7" and read_unavailable.is_set():
+            return "unavailable"
+        if path == "/api/catalog/info/1" and not old_info_captured.is_set():
+            def hold_response():
+                old_info_captured.set()
+                assert release_old_info.wait(5), "Old read response was not released"
+            return hold_response
+        return None
 
     def frontend_fault(path, headers):
         def hold_completion():
@@ -231,7 +256,12 @@ def run(frontend, catalog, order, cache):
         cleanup.callback(route_peer.close)
         route_frontend = Proxy(front, frontend_fault)
         cleanup.callback(route_frontend.close)
+        frontend_reads = [Proxy(port, frontend_read_fault) for port in (c1, c2)]
+        for proxy in frontend_reads:
+            cleanup.callback(proxy.close)
         cleanup.callback(lambda: [stop(process) for process in children.values()])
+        cleanup.callback(release_old_info.set)
+        cleanup.callback(release_slow_info.set)
         cleanup.callback(release_ack.set)
         catalog1 = [f"--COORDINATOR_BASE_URL={origin(c1)}",
                     f"--PEER_BASE_URL={origin(route_peer.port)}",
@@ -247,7 +277,7 @@ def run(frontend, catalog, order, cache):
 
         frontend_args = ["--cache.consistency-enabled=true", f"--cache.enabled={str(cache).lower()}",
                          f"--catalog.coordinator-base-url={origin(c1)}",
-                         f"--catalog.replica-urls={origin(c1)},{origin(c2)}",
+                         "--catalog.replica-urls=" + ",".join(origin(proxy.port) for proxy in frontend_reads),
                          f"--order.replica-urls={origin(o1)},{origin(o2)}"]
         await_status(launch("catalog-1", catalog, c1, catalog1), c1, READY)
         await_status(launch("catalog-2", catalog, c2, catalog2), c2, READY)
@@ -370,6 +400,48 @@ def run(frontend, catalog, order, cache):
         assert request(front, "/info/5")[1]["quantity"] == 11
         check_operation(hold_key, 5, 1)
         print("PASS D06: release-before-DONE returns 503 then fresh info", flush=True)
+
+        read_update = str(uuid4())
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            old = worker.submit(request, front, "/info/1")
+            try:
+                assert old_info_captured.wait(5)
+                assert request(c1, "/api/catalog/update/1", "PUT", {"quantity": 12},
+                               {KEY_HEADER: read_update})[0] == 200
+            finally:
+                release_old_info.set()
+            assert old.result(timeout=6) == (503, {"error": "Book information changed during lookup"})
+        assert request(front, "/info/1")[1]["quantity"] == 12
+        check_operation(read_update, 1, 1)
+        print("PASS stale in-flight lookup after invalidation was discarded", flush=True)
+
+        lose_apply_ack.set()
+        pending_status, pending_message = request(c1, "/api/catalog/decrement/1", "POST",
+                                                  headers={KEY_HEADER: lose_apply_key})
+        assert pending_status in (503, 504) and pending_message["operationId"] == lose_apply_key
+        assert book("catalog-1", 1) == book("catalog-2", 1)
+        assert sql("catalog-1", "SELECT phase FROM catalog_writes WHERE operation_id=?", (lose_apply_key,)) == [
+            ("APPLIED",)]
+        stop(children["catalog-1"])
+        await_status(launch("catalog-1", catalog, c1, catalog1), c1, READY)
+        assert request(front, "/info/1")[0] == 503
+        assert request(c1, "/api/catalog/decrement/1", "POST", headers={KEY_HEADER: lose_apply_key})[0] == 200
+        check_operation(lose_apply_key, 1, 2)
+        assert request(front, "/info/1")[1]["quantity"] == 11
+        print("PASS lost durable Catalog apply ACK, coordinator restart and same-key recovery", flush=True)
+
+        with ThreadPoolExecutor(max_workers=1) as worker:
+            timed = worker.submit(request, front, "/info/7")
+            try:
+                assert slow_info_captured.wait(5)
+                assert timed.result(timeout=7) == (504, {"error": "Backend request timed out"})
+            finally:
+                release_slow_info.set()
+        read_unavailable.set()
+        assert request(front, "/info/7")[0] == 503
+        read_unavailable.clear()
+        assert request(front, "/info/7")[1]["quantity"] == 8
+        print("PASS public timeout 504 and unavailable dependency 503 without caching errors", flush=True)
 
         for name in ("catalog-1", "catalog-2", "order-1", "order-2"):
             assert sql(name, "PRAGMA integrity_check") == [("ok",)]

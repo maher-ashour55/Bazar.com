@@ -1,0 +1,284 @@
+{
+  "baseline": "2c7d1525fcfd8a9e80a74c1d5a7e07a45d821ca6",
+  "cacheOn": {
+    "project": "bazar-lab2-check-2c950c8dd006",
+    "deploymentChecks": 69,
+    "observations": {
+      "publicErrors": {
+        "unknownTopic": 404,
+        "unknownBook": 404,
+        "invalidIds": 400
+      },
+      "catalogRoutes": {
+        "catalog-1": 50,
+        "catalog-2": 50
+      },
+      "lookupMetrics": {
+        "hits": 100,
+        "misses": 1,
+        "insertions": 1,
+        "invalidations": 0,
+        "evictions": 0,
+        "entries": 1,
+        "backendRequests": 1,
+        "disabledBypasses": 0,
+        "staleResponses": 0,
+        "coordinationRejections": 0,
+        "duplicateInvalidations": 0,
+        "backendNanos": 15574436,
+        "invalidationNanos": 0
+      },
+      "security": "Missing/wrong credentials refused, real fence survived unauthorized completion",
+      "duplicateReplayStatuses": {
+        "200": 6
+      },
+      "orderRoutes": {
+        "order-2": 50,
+        "order-1": 50
+      },
+      "lastCopyInitial": [
+        200,
+        409
+      ],
+      "lastCopyTerminal": [
+        200,
+        409
+      ],
+      "database": {
+        "books": [
+          [
+            1,
+            "How to get a good grade in DOS in 40 minutes a day.",
+            "distributed systems",
+            10,
+            40,
+            0
+          ],
+          [
+            2,
+            "RPCs for Noobs.",
+            "distributed systems",
+            10,
+            19.25,
+            103
+          ],
+          [
+            3,
+            "Xen and the Art of Surviving Undergraduate School.",
+            "undergraduate school",
+            7,
+            45,
+            0
+          ],
+          [
+            4,
+            "Cooking for the Impatient Undergrad.",
+            "undergraduate school",
+            0,
+            35,
+            2
+          ],
+          [
+            5,
+            "How to finish Project 3 on time",
+            "distributed systems",
+            1,
+            31,
+            4
+          ],
+          [
+            6,
+            "Why theory classes are so hard.",
+            "undergraduate school",
+            7,
+            40,
+            0
+          ],
+          [
+            7,
+            "Spring in the Pioneer Valley",
+            "undergraduate school",
+            8,
+            35,
+            1
+          ]
+        ],
+        "logicalOrders": 103,
+        "ordersByBook": {
+          "2": 101,
+          "4": 1,
+          "5": 1
+        },
+        "catalogCommitted": 110,
+        "catalogAborted": 1,
+        "catalogStates": {
+          "DONE": 110,
+          "ABORTED": 1
+        },
+        "orderStates": [
+          {
+            "SUCCEEDED": 103,
+            "REJECTED": 2
+          },
+          {
+            "APPLIED": 103
+          }
+        ],
+        "replicaAgreement": true,
+        "duplicateLogicalOrders": 0,
+        "integrity": {
+          "catalog-1": "ok",
+          "catalog-2": "ok",
+          "order-1": "ok",
+          "order-2": "ok"
+        }
+      }
+    },
+    "services": 5,
+    "independentVolumes": 4,
+    "restartPersistence": true,
+    "recreationPersistence": true,
+    "cleaned": true
+  },
+  "cacheOff": {
+    "project": "bazar-lab2-check-c71e554ac86d",
+    "deploymentChecks": 69,
+    "observations": {
+      "publicErrors": {
+        "unknownTopic": 404,
+        "unknownBook": 404,
+        "invalidIds": 400
+      },
+      "catalogRoutes": {
+        "catalog-1": 50,
+        "catalog-2": 50
+      },
+      "lookupMetrics": {
+        "hits": 0,
+        "misses": 0,
+        "insertions": 0,
+        "invalidations": 0,
+        "evictions": 0,
+        "entries": 0,
+        "backendRequests": 101,
+        "disabledBypasses": 101,
+        "staleResponses": 0,
+        "coordinationRejections": 0,
+        "duplicateInvalidations": 0,
+        "backendNanos": 1002902808,
+        "invalidationNanos": 0
+      },
+      "security": "Missing/wrong credentials refused, real fence survived unauthorized completion",
+      "duplicateReplayStatuses": {
+        "200": 5,
+        "503": 1
+      },
+      "orderRoutes": {
+        "order-2": 50,
+        "order-1": 50
+      },
+      "lastCopyInitial": [
+        200,
+        409
+      ],
+      "lastCopyTerminal": [
+        200,
+        409
+      ],
+      "database": {
+        "books": [
+          [
+            1,
+            "How to get a good grade in DOS in 40 minutes a day.",
+            "distributed systems",
+            10,
+            40,
+            0
+          ],
+          [
+            2,
+            "RPCs for Noobs.",
+            "distributed systems",
+            10,
+            19.25,
+            103
+          ],
+          [
+            3,
+            "Xen and the Art of Surviving Undergraduate School.",
+            "undergraduate school",
+            7,
+            45,
+            0
+          ],
+          [
+            4,
+            "Cooking for the Impatient Undergrad.",
+            "undergraduate school",
+            0,
+            35,
+            2
+          ],
+          [
+            5,
+            "How to finish Project 3 on time",
+            "distributed systems",
+            1,
+            31,
+            4
+          ],
+          [
+            6,
+            "Why theory classes are so hard.",
+            "undergraduate school",
+            7,
+            40,
+            0
+          ],
+          [
+            7,
+            "Spring in the Pioneer Valley",
+            "undergraduate school",
+            8,
+            35,
+            1
+          ]
+        ],
+        "logicalOrders": 103,
+        "ordersByBook": {
+          "2": 101,
+          "4": 1,
+          "5": 1
+        },
+        "catalogCommitted": 110,
+        "catalogAborted": 1,
+        "catalogStates": {
+          "DONE": 110,
+          "ABORTED": 1
+        },
+        "orderStates": [
+          {
+            "SUCCEEDED": 103,
+            "REJECTED": 2
+          },
+          {
+            "APPLIED": 103
+          }
+        ],
+        "replicaAgreement": true,
+        "duplicateLogicalOrders": 0,
+        "integrity": {
+          "catalog-1": "ok",
+          "catalog-2": "ok",
+          "order-1": "ok",
+          "order-2": "ok"
+        }
+      }
+    },
+    "services": 5,
+    "independentVolumes": 4,
+    "restartPersistence": true,
+    "recreationPersistence": true,
+    "cleaned": true
+  }
+}

@@ -1,6 +1,7 @@
 param(
     [string]$OutputDirectory = [IO.Path]::GetTempPath(),
-    [switch]$KeepResources
+    [switch]$KeepResources,
+    [ValidatePattern('^bazar-lab2-check-[a-f0-9]{12}$')][string]$ImagesProject
 )
 
 $ErrorActionPreference = 'Stop'
@@ -19,12 +20,22 @@ $previousToken = $env:INTERNAL_SERVICE_TOKEN
 $created = $false
 $passed = 0
 New-Item -ItemType Directory -Path $evidence | Out-Null
+$composeFiles = @('-f', $composeFile)
+if ($ImagesProject) {
+    $images = @{services = @{}}
+    foreach ($service in $services) {
+        $images.services[$service] = @{image = "$ImagesProject-$service"}
+    }
+    $override = Join-Path $evidence 'image-overrides.json'
+    $images | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $override -Encoding ASCII
+    $composeFiles += @('-f', $override)
+}
 
 function Compose([string[]]$Command) {
     if ($MyInvocation.ExpectingInput) {
-        $input | & $docker compose -f $composeFile -p $project @Command
+        $input | & $docker compose @composeFiles -p $project @Command
     } else {
-        & $docker compose -f $composeFile -p $project @Command
+        & $docker compose @composeFiles -p $project @Command
     }
     if ($LASTEXITCODE -ne 0) { throw "docker compose $($Command[0]) exited with $LASTEXITCODE" }
 }
@@ -145,7 +156,11 @@ try {
     Write-Host "Frontend cache storage $($config.services.'frontend-service'.environment.CACHE_ENABLED)"
 
     $created = $true
-    Compose @('build')
+    if (-not $ImagesProject) {
+        foreach ($service in $services) {
+            Compose @('build', $service)
+        }
+    }
     Compose @('up', '-d', '--no-build', '--wait', '--wait-timeout', '150')
     Compose @('ps') | Tee-Object -FilePath (Join-Path $evidence 'initial-ps.txt') | Out-Host
     $initialIds = Containers
@@ -218,6 +233,16 @@ try {
     $base = FrontendUrl
     $book = Invoke-RestMethod -Uri "$base/info/2" -TimeoutSec 10
     Check 'Frontend serves the persisted book after recreation' ($book.quantity -eq 2 -and $book.price -eq 19.25)
+    $mode = $config.services.'frontend-service'.environment.CACHE_ENABLED
+    Push-Location $root
+    try {
+        & $python -B (Join-Path $PSScriptRoot 'lab2-integration.py') $project $base $mode `
+            (Join-Path $evidence 'extended.json')
+        if ($LASTEXITCODE -ne 0) { throw 'Extended five-service integration checks failed' }
+    } finally {
+        Pop-Location
+    }
+    Check 'Public routing, cache metrics, security and independent journals passed' $true
     Write-Host "Deployment totals: $passed passed, 0 failed, 0 skipped."
 } finally {
     try {

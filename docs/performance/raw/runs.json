@@ -1,0 +1,6004 @@
+{
+  "runs": [
+    {
+      "callbackTimings": {
+        "00e38c18-3d47-4125-a997-b29965b63a53": {
+          "cache_released": 2115346,
+          "fenced": 3053411,
+          "kind": "buy",
+          "peer_ack": 14999437,
+          "workload": "purchase-invalidation",
+          "write_ack": 49639331
+        },
+        "13f3a979-cc9a-4a21-a8d3-a2fef1ea9e70": {
+          "cache_released": 2558477,
+          "fenced": 1913833,
+          "kind": "admin",
+          "peer_ack": 13405426,
+          "workload": "admin-invalidation",
+          "write_ack": 49302407
+        },
+        "1c1b4592-7315-450b-8860-d8a1a6575363": {
+          "cache_released": 3973314,
+          "fenced": 2598040,
+          "kind": "buy",
+          "peer_ack": 20211486,
+          "workload": "purchase-invalidation",
+          "write_ack": 63172895
+        },
+        "1d3b80a9-07bc-4125-b431-fa79f24e7f7c": {
+          "cache_released": 2369364,
+          "fenced": 2688554,
+          "kind": "buy",
+          "peer_ack": 13250516,
+          "workload": "purchase-invalidation",
+          "write_ack": 50383343
+        },
+        "1e91e5a2-8f25-42c2-82d0-afd44ed4c3f4": {
+          "cache_released": 4571446,
+          "fenced": 3200872,
+          "kind": "buy",
+          "peer_ack": 23980989,
+          "workload": "purchase-invalidation",
+          "write_ack": 76356004
+        },
+        "23c681d8-c4e2-4093-b44d-a3b0a48ee918": {
+          "cache_released": 2388765,
+          "fenced": 2001539,
+          "kind": "admin",
+          "peer_ack": 13724348,
+          "workload": "admin-invalidation",
+          "write_ack": 50096862
+        },
+        "330b8f84-f05e-4d72-bf55-c931a469ddb0": {
+          "cache_released": 2548478,
+          "fenced": 2114247,
+          "kind": "admin",
+          "peer_ack": 16123422,
+          "workload": "admin-invalidation",
+          "write_ack": 55933193
+        },
+        "34df024e-8dbd-4555-b59a-76206b9ed1ff": {
+          "cache_released": 2638642,
+          "fenced": 2740047,
+          "kind": "buy",
+          "peer_ack": 15442030,
+          "workload": "purchase-invalidation",
+          "write_ack": 55667192
+        },
+        "37401f4a-b018-4324-8895-c3b6c3ec3deb": {
+          "cache_released": 2237155,
+          "fenced": 2308861,
+          "kind": "admin",
+          "peer_ack": 12780289,
+          "workload": "admin-invalidation",
+          "write_ack": 48621885
+        },
+        "417ea165-ae93-4d68-89c6-53e6468fe705": {
+          "cache_released": 2965360,
+          "fenced": 3111967,
+          "kind": "buy",
+          "peer_ack": 16503987,
+          "workload": "purchase-invalidation",
+          "write_ack": 55945607
+        },
+        "4233f595-664e-44a8-8fcc-e8dba6f420fe": {
+          "cache_released": 2361365,
+          "fenced": 2241256,
+          "kind": "admin",
+          "peer_ack": 14643319,
+          "workload": "admin-invalidation",
+          "write_ack": 53667135
+        },
+        "47645785-2f3f-4da4-84b1-1b0e8fc0938d": {
+          "cache_released": 2827595,
+          "fenced": 3213522,
+          "kind": "buy",
+          "peer_ack": 16241123,
+          "workload": "purchase-invalidation",
+          "write_ack": 57092946
+        },
+        "4dd13323-464e-4001-b7df-de1e8190a672": {
+          "cache_released": 2781850,
+          "fenced": 2975059,
+          "kind": "buy",
+          "peer_ack": 14993906,
+          "workload": "purchase-invalidation",
+          "write_ack": 53385369
+        },
+        "4e89ca66-ff82-4295-b1a7-a106ec937208": {
+          "cache_released": 6435745,
+          "fenced": 5823002,
+          "kind": "buy",
+          "peer_ack": 23933654,
+          "workload": "purchase-invalidation",
+          "write_ack": 86124652
+        },
+        "54a8e125-9a37-4803-b513-9037bbaca588": {
+          "cache_released": 2169049,
+          "fenced": 2112246,
+          "kind": "admin",
+          "peer_ack": 12502364,
+          "workload": "admin-invalidation",
+          "write_ack": 46829636
+        },
+        "556f3d3b-9053-4fbb-b440-96ccc98d4320": {
+          "cache_released": 2159450,
+          "fenced": 1957437,
+          "kind": "admin",
+          "peer_ack": 12212550,
+          "workload": "admin-invalidation",
+          "write_ack": 49860571
+        },
+        "55e3e583-bcaa-4dc8-8a8e-55546209a30a": {
+          "cache_released": 2449731,
+          "fenced": 2919457,
+          "kind": "buy",
+          "peer_ack": 12629778,
+          "workload": "purchase-invalidation",
+          "write_ack": 48394001
+        },
+        "5b4694b2-ea0d-4f0b-b5a8-cc45b3609115": {
+          "cache_released": 2396066,
+          "fenced": 2253656,
+          "kind": "admin",
+          "peer_ack": 13088305,
+          "workload": "admin-invalidation",
+          "write_ack": 49720636
+        },
+        "61484780-7156-4d24-8b04-a36658fe8b3c": {
+          "cache_released": 1942234,
+          "fenced": 1926333,
+          "kind": "admin",
+          "peer_ack": 12367855,
+          "workload": "admin-invalidation",
+          "write_ack": 47099855
+        },
+        "67a3a212-441e-4514-a51d-f9f3af737ff9": {
+          "cache_released": 2317760,
+          "fenced": 2514674,
+          "kind": "buy",
+          "peer_ack": 12557667,
+          "workload": "purchase-invalidation",
+          "write_ack": 48914580
+        },
+        "68da99e7-db50-4ad1-815b-15d343838134": {
+          "cache_released": 2165750,
+          "fenced": 2271057,
+          "kind": "admin",
+          "peer_ack": 12441960,
+          "workload": "admin-invalidation",
+          "write_ack": 50315177
+        },
+        "69714b92-d91d-4ad0-95e6-851046e7d09a": {
+          "cache_released": 2300859,
+          "fenced": 2521174,
+          "kind": "buy",
+          "peer_ack": 12233346,
+          "workload": "purchase-invalidation",
+          "write_ack": 46753432
+        },
+        "6ab28123-872c-4c36-a0ad-83463c42b889": {
+          "cache_released": 3546745,
+          "fenced": 2361763,
+          "kind": "admin",
+          "peer_ack": 18997613,
+          "workload": "admin-invalidation",
+          "write_ack": 58365234
+        },
+        "75ff30e4-46a2-4500-b780-50c3798257f7": {
+          "cache_released": 2784849,
+          "fenced": 2550037,
+          "kind": "buy",
+          "peer_ack": 15920455,
+          "workload": "purchase-invalidation",
+          "write_ack": 58580949
+        },
+        "781ff784-e4d5-47fe-90f4-4679765890d1": {
+          "cache_released": 2505073,
+          "fenced": 2075644,
+          "kind": "admin",
+          "peer_ack": 12922093,
+          "workload": "admin-invalidation",
+          "write_ack": 48225533
+        },
+        "785d8ba5-1f18-4ae8-9e62-35cfa136795e": {
+          "cache_released": 2379965,
+          "fenced": 2260856,
+          "kind": "buy",
+          "peer_ack": 14400395,
+          "workload": "purchase-invalidation",
+          "write_ack": 50110063
+        },
+        "793fd967-9118-4099-a0ae-256ed7406fd7": {
+          "cache_released": 2289658,
+          "fenced": 2138647,
+          "kind": "admin",
+          "peer_ack": 16910868,
+          "workload": "admin-invalidation",
+          "write_ack": 54910995
+        },
+        "7cb3f749-86cd-4cd5-b120-d4225ae42744": {
+          "cache_released": 3804404,
+          "fenced": 2758548,
+          "kind": "buy",
+          "peer_ack": 18018868,
+          "workload": "purchase-invalidation",
+          "write_ack": 62024534
+        },
+        "7d980352-1cea-45c0-af49-8217a7da8ea3": {
+          "cache_released": 2241555,
+          "fenced": 2427768,
+          "kind": "buy",
+          "peer_ack": 12385155,
+          "workload": "purchase-invalidation",
+          "write_ack": 49326809
+        },
+        "7d9dd6cb-a229-493d-bf33-b13200aed2af": {
+          "cache_released": 2669443,
+          "fenced": 3067265,
+          "kind": "buy",
+          "peer_ack": 13546428,
+          "workload": "purchase-invalidation",
+          "write_ack": 50544517
+        },
+        "7f3ab5ab-5d1c-48be-a3c5-84fba3d476dc": {
+          "cache_released": 2575078,
+          "fenced": 2298659,
+          "kind": "admin",
+          "peer_ack": 12257247,
+          "workload": "admin-invalidation",
+          "write_ack": 47177961
+        },
+        "84b8b418-de93-42b8-9f37-2183c914ab5a": {
+          "cache_released": 4063118,
+          "fenced": 2904756,
+          "kind": "buy",
+          "peer_ack": 15701743,
+          "workload": "purchase-invalidation",
+          "write_ack": 59510798
+        },
+        "84c2bbf1-83ab-41d9-89f8-05a226ddc6ee": {
+          "cache_released": 2589239,
+          "fenced": 2816551,
+          "kind": "buy",
+          "peer_ack": 14314570,
+          "workload": "purchase-invalidation",
+          "write_ack": 51564472
+        },
+        "89253a12-769c-4ddf-82e0-6379c2f41211": {
+          "cache_released": 2145649,
+          "fenced": 2101346,
+          "kind": "admin",
+          "peer_ack": 11753312,
+          "workload": "admin-invalidation",
+          "write_ack": 46921042
+        },
+        "8a2475b6-eca8-47a1-9792-99d47e1a0928": {
+          "cache_released": 2753248,
+          "fenced": 2754448,
+          "kind": "buy",
+          "peer_ack": 16788402,
+          "workload": "purchase-invalidation",
+          "write_ack": 52742035
+        },
+        "8f1164a4-bfd4-46a8-9cfa-431b2cea7e79": {
+          "cache_released": 2162949,
+          "fenced": 2279257,
+          "kind": "admin",
+          "peer_ack": 12731880,
+          "workload": "admin-invalidation",
+          "write_ack": 48736668
+        },
+        "99350c36-4275-434a-982c-b601b9c4afdd": {
+          "cache_released": 2141549,
+          "fenced": 2037441,
+          "kind": "admin",
+          "peer_ack": 13217520,
+          "workload": "admin-invalidation",
+          "write_ack": 49887972
+        },
+        "9c4f9f55-a30d-4a97-8237-c4870dcefb74": {
+          "cache_released": 2108746,
+          "fenced": 1941434,
+          "kind": "admin",
+          "peer_ack": 14225583,
+          "workload": "admin-invalidation",
+          "write_ack": 48954383
+        },
+        "9e29c00a-7351-4af5-ae7a-61e4673d7a0c": {
+          "cache_released": 2331261,
+          "fenced": 2242555,
+          "kind": "admin",
+          "peer_ack": 12619672,
+          "workload": "admin-invalidation",
+          "write_ack": 48942083
+        },
+        "a16dff1a-e022-4f8f-8009-8b41e9a937bc": {
+          "cache_released": 2784650,
+          "fenced": 3417483,
+          "kind": "buy",
+          "peer_ack": 13667234,
+          "workload": "purchase-invalidation",
+          "write_ack": 51882288
+        },
+        "a682417d-631f-4d75-9cc3-e87072face0b": {
+          "cache_released": 2514973,
+          "fenced": 3276326,
+          "kind": "admin",
+          "peer_ack": 14979135,
+          "workload": "admin-invalidation",
+          "write_ack": 53434993
+        },
+        "b3727bae-72b2-44ca-afa3-04a59d04f697": {
+          "cache_released": 2101745,
+          "fenced": 1906832,
+          "kind": "admin",
+          "peer_ack": 12088335,
+          "workload": "admin-invalidation",
+          "write_ack": 49676033
+        },
+        "bae53345-7ef8-4a33-ab2f-bc8f372d7652": {
+          "cache_released": 2687245,
+          "fenced": 2721746,
+          "kind": "buy",
+          "peer_ack": 14196363,
+          "workload": "purchase-invalidation",
+          "write_ack": 50037190
+        },
+        "bb196b0d-dd87-4010-b37f-3323c82c7b75": {
+          "cache_released": 2108446,
+          "fenced": 2429068,
+          "kind": "admin",
+          "peer_ack": 13839757,
+          "workload": "admin-invalidation",
+          "write_ack": 50949321
+        },
+        "c521b857-6a8a-4d53-a6d4-f1b72e7677a8": {
+          "cache_released": 2156949,
+          "fenced": 2112746,
+          "kind": "admin",
+          "peer_ack": 11501795,
+          "workload": "admin-invalidation",
+          "write_ack": 49232202
+        },
+        "c95440ef-0d97-4993-9aef-5cc29dc790d1": {
+          "cache_released": 2684985,
+          "fenced": 2177551,
+          "kind": "admin",
+          "peer_ack": 14684415,
+          "workload": "admin-invalidation",
+          "write_ack": 56193583
+        },
+        "caca1563-54ff-4a92-a598-42e2584b7b97": {
+          "cache_released": 3043663,
+          "fenced": 3142569,
+          "kind": "buy",
+          "peer_ack": 16283175,
+          "workload": "purchase-invalidation",
+          "write_ack": 63055289
+        },
+        "cd248fd1-698a-4e4b-b785-b79afd08165e": {
+          "cache_released": 2862498,
+          "fenced": 2974805,
+          "kind": "admin",
+          "peer_ack": 12371155,
+          "workload": "admin-invalidation",
+          "write_ack": 51333547
+        },
+        "d00a2ec3-cd4c-4694-b6c1-1268db60f81a": {
+          "cache_released": 3061511,
+          "fenced": 2065143,
+          "kind": "admin",
+          "peer_ack": 16051310,
+          "workload": "admin-invalidation",
+          "write_ack": 55383327
+        },
+        "d10bc345-3e73-4c4b-a331-5071ab04e8b0": {
+          "cache_released": 2267222,
+          "fenced": 2883355,
+          "kind": "buy",
+          "peer_ack": 12837990,
+          "workload": "purchase-invalidation",
+          "write_ack": 49139241
+        },
+        "d3aad576-2b57-4fc0-bd76-d84042ff44e3": {
+          "cache_released": 3005707,
+          "fenced": 2849897,
+          "kind": "buy",
+          "peer_ack": 16505540,
+          "workload": "purchase-invalidation",
+          "write_ack": 61866275
+        },
+        "d65a14e6-1296-4683-94f4-d0853b1ce014": {
+          "cache_released": 2339263,
+          "fenced": 1897232,
+          "kind": "admin",
+          "peer_ack": 11642210,
+          "workload": "admin-invalidation",
+          "write_ack": 48288461
+        },
+        "d7de20d2-bd1b-4f6d-af7a-c9cc3f94dd48": {
+          "cache_released": 2830052,
+          "fenced": 2988360,
+          "kind": "buy",
+          "peer_ack": 14686489,
+          "workload": "purchase-invalidation",
+          "write_ack": 51502268
+        },
+        "d8203f5a-3125-4dfd-87d4-4382dba8d3eb": {
+          "cache_released": 2536375,
+          "fenced": 2727089,
+          "kind": "buy",
+          "peer_ack": 12621672,
+          "workload": "purchase-invalidation",
+          "write_ack": 51245641
+        },
+        "e495d5c2-aa8e-4e17-89fc-d9734088d063": {
+          "cache_released": 2665843,
+          "fenced": 2800150,
+          "kind": "buy",
+          "peer_ack": 13371419,
+          "workload": "purchase-invalidation",
+          "write_ack": 50471613
+        },
+        "e4a6ea8e-3c6f-4e61-969b-7f256df7108f": {
+          "cache_released": 2112446,
+          "fenced": 2239655,
+          "kind": "admin",
+          "peer_ack": 12271648,
+          "workload": "admin-invalidation",
+          "write_ack": 48817873
+        },
+        "e8c17620-4233-4ad9-9f52-77cc34348d56": {
+          "cache_released": 3136568,
+          "fenced": 2930957,
+          "kind": "buy",
+          "peer_ack": 13536428,
+          "workload": "purchase-invalidation",
+          "write_ack": 51803184
+        },
+        "e96f1bad-2c92-4a68-af67-ff3deacbc938": {
+          "cache_released": 2722189,
+          "fenced": 2257357,
+          "kind": "admin",
+          "peer_ack": 13024306,
+          "workload": "admin-invalidation",
+          "write_ack": 48736792
+        },
+        "f49b3c86-5c8c-4b1e-bc63-2fab97b8c6d8": {
+          "cache_released": 2519574,
+          "fenced": 2971505,
+          "kind": "buy",
+          "peer_ack": 12739680,
+          "workload": "purchase-invalidation",
+          "write_ack": 50180268
+        },
+        "fc6288ff-6275-4d76-a700-5aad43f01926": {
+          "cache_released": 2407166,
+          "fenced": 3391034,
+          "kind": "admin",
+          "peer_ack": 15792492,
+          "workload": "admin-invalidation",
+          "write_ack": 58835766
+        }
+      },
+      "finalDatabase": {
+        "books": [
+          [
+            1,
+            "How to get a good grade in DOS in 40 minutes a day.",
+            "distributed systems",
+            10,
+            40.0,
+            0
+          ],
+          [
+            2,
+            "RPCs for Noobs.",
+            "distributed systems",
+            899,
+            50.0,
+            102
+          ],
+          [
+            3,
+            "Xen and the Art of Surviving Undergraduate School.",
+            "undergraduate school",
+            945,
+            45.0,
+            56
+          ],
+          [
+            4,
+            "Cooking for the Impatient Undergrad.",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ],
+          [
+            5,
+            "How to finish Project 3 on time",
+            "distributed systems",
+            959,
+            53.75,
+            77
+          ],
+          [
+            6,
+            "Why theory classes are so hard.",
+            "undergraduate school",
+            7,
+            40.0,
+            0
+          ],
+          [
+            7,
+            "Spring in the Pioneer Valley",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ]
+        ],
+        "catalogAborted": 0,
+        "catalogCommitted": 235,
+        "catalogStates": {
+          "DONE": 235
+        },
+        "duplicateLogicalOrders": 0,
+        "integrity": {
+          "catalog-1": "ok",
+          "catalog-2": "ok",
+          "order-1": "ok",
+          "order-2": "ok"
+        },
+        "logicalOrders": 197,
+        "orderStates": [
+          {
+            "SUCCEEDED": 197
+          },
+          {
+            "APPLIED": 197
+          }
+        ],
+        "ordersByBook": {
+          "2": 101,
+          "3": 55,
+          "5": 41
+        },
+        "replicaAgreement": true
+      },
+      "initialInventory": 1000,
+      "mode": "on",
+      "project": "bazar-p8-perf-on-1-8c20983c",
+      "purchaseReconciliation": {
+        "200": 5
+      },
+      "repetition": 1,
+      "workloads": [
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 10299784,
+            "backendRequests": 1,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 34,
+            "insertions": 1,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 1,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "warmup",
+          "window_ns": 255660800
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "measure",
+          "window_ns": 1321977100
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 30006393,
+            "backendRequests": 2,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 33,
+            "insertions": 2,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 2,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "warmup",
+          "window_ns": 291408900
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "measure",
+          "window_ns": 1053269300
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "warmup",
+          "window_ns": 371961800
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "measure",
+          "window_ns": 2900334300
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 650441,
+            "invalidations": 35,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "warmup",
+          "window_ns": 5567238800
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 1885923,
+            "invalidations": 100,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "measure",
+          "window_ns": 14644904800
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 33419394,
+            "backendRequests": 5,
+            "coordinationRejections": 3,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 20,
+            "insertions": 5,
+            "invalidationNanos": 141409,
+            "invalidations": 6,
+            "misses": 5,
+            "staleResponses": 0
+          },
+          "name": "W5",
+          "phase": "warmup",
+          "window_ns": 702940000
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 212841114,
+            "backendRequests": 14,
+            "coordinationRejections": 10,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 56,
+            "insertions": 13,
+            "invalidationNanos": 322416,
+            "invalidations": 16,
+            "misses": 14,
+            "staleResponses": 1
+          },
+          "name": "W5",
+          "phase": "measure",
+          "window_ns": 1624754700
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 15379026,
+            "backendRequests": 3,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 32,
+            "insertions": 3,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 3,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 76631600
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 942788100
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 35,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 26719400
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 188721400
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 35,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 18021800
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 152496000
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 27745094,
+            "backendRequests": 6,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 14,
+            "insertions": 6,
+            "invalidationNanos": 168111,
+            "invalidations": 5,
+            "misses": 6,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "warmup",
+          "window_ns": 766825200
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 156718963,
+            "backendRequests": 30,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 90,
+            "insertions": 30,
+            "invalidationNanos": 800647,
+            "invalidations": 30,
+            "misses": 30,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "measure",
+          "window_ns": 5272608600
+        },
+        {
+          "cache_entries": 2,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 24020060,
+            "backendRequests": 6,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 14,
+            "insertions": 6,
+            "invalidationNanos": 112608,
+            "invalidations": 5,
+            "misses": 6,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "warmup",
+          "window_ns": 1106844500
+        },
+        {
+          "cache_entries": 2,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 126813578,
+            "backendRequests": 30,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 90,
+            "insertions": 30,
+            "invalidationNanos": 746153,
+            "invalidations": 30,
+            "misses": 30,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "measure",
+          "window_ns": 6612111700
+        }
+      ]
+    },
+    {
+      "callbackTimings": {
+        "04907ae4-43df-4177-9235-4dcc72364736": {
+          "cache_released": 3231212,
+          "fenced": 2738679,
+          "kind": "admin",
+          "peer_ack": 12470916,
+          "workload": "admin-invalidation",
+          "write_ack": 52445632
+        },
+        "04c41143-123b-4ae5-93c9-f8dc4af5722a": {
+          "cache_released": 2040731,
+          "fenced": 2376352,
+          "kind": "admin",
+          "peer_ack": 14188911,
+          "workload": "admin-invalidation",
+          "write_ack": 51365797
+        },
+        "08d40083-8395-4c9f-91f0-4776cf4a82e8": {
+          "cache_released": 2533565,
+          "fenced": 2982495,
+          "kind": "buy",
+          "peer_ack": 13340873,
+          "workload": "purchase-invalidation",
+          "write_ack": 50906031
+        },
+        "0fc78589-a806-4d4a-bb40-84960d82b0e7": {
+          "cache_released": 2094334,
+          "fenced": 1993128,
+          "kind": "admin",
+          "peer_ack": 13141944,
+          "workload": "admin-invalidation",
+          "write_ack": 48679525
+        },
+        "167eed05-7c25-4a2c-9c96-8c3206646f5f": {
+          "cache_released": 2435660,
+          "fenced": 2358454,
+          "kind": "admin",
+          "peer_ack": 22721387,
+          "workload": "admin-invalidation",
+          "write_ack": 55679943
+        },
+        "1c5a03d2-ee43-4197-a054-91958933c69d": {
+          "cache_released": 2741979,
+          "fenced": 2702577,
+          "kind": "buy",
+          "peer_ack": 11686765,
+          "workload": "purchase-invalidation",
+          "write_ack": 47695020
+        },
+        "1e8721a8-a91f-42a4-9cb2-b8b93de7b67d": {
+          "cache_released": 2422158,
+          "fenced": 2000731,
+          "kind": "admin",
+          "peer_ack": 11876477,
+          "workload": "admin-invalidation",
+          "write_ack": 49808660
+        },
+        "1ebb0e86-3b90-4e5a-84e8-e4ca4bae7b21": {
+          "cache_released": 2364754,
+          "fenced": 2257247,
+          "kind": "buy",
+          "peer_ack": 11582158,
+          "workload": "purchase-invalidation",
+          "write_ack": 46308130
+        },
+        "1feafd4d-d990-41aa-b405-dc16b8a02379": {
+          "cache_released": 2617872,
+          "fenced": 2709478,
+          "kind": "buy",
+          "peer_ack": 13078857,
+          "workload": "purchase-invalidation",
+          "write_ack": 54878495
+        },
+        "2346b75d-4f80-4d30-b4b9-6682402cac28": {
+          "cache_released": 3121204,
+          "fenced": 2586469,
+          "kind": "buy",
+          "peer_ack": 12758835,
+          "workload": "purchase-invalidation",
+          "write_ack": 48809494
+        },
+        "23dcf35f-1047-4f4d-8761-24e9832b42b9": {
+          "cache_released": 3268514,
+          "fenced": 2969295,
+          "kind": "buy",
+          "peer_ack": 17716360,
+          "workload": "purchase-invalidation",
+          "write_ack": 58221909
+        },
+        "24343ac8-48e9-469e-9a9f-f2224cecb504": {
+          "cache_released": 2216845,
+          "fenced": 2104037,
+          "kind": "admin",
+          "peer_ack": 13443280,
+          "workload": "admin-invalidation",
+          "write_ack": 50740020
+        },
+        "297103f3-42c4-4cb1-a1d9-6357389f4603": {
+          "cache_released": 2637672,
+          "fenced": 5854783,
+          "kind": "buy",
+          "peer_ack": 13672494,
+          "workload": "purchase-invalidation",
+          "write_ack": 55063603
+        },
+        "313abed7-c9bb-482d-b769-82e6994ea7cd": {
+          "cache_released": 2910691,
+          "fenced": 3254313,
+          "kind": "buy",
+          "peer_ack": 13742300,
+          "workload": "purchase-invalidation",
+          "write_ack": 55774853
+        },
+        "320448fb-c4f6-4f02-8b57-d348da672394": {
+          "cache_released": 2378556,
+          "fenced": 2146440,
+          "kind": "admin",
+          "peer_ack": 13098457,
+          "workload": "admin-invalidation",
+          "write_ack": 47481507
+        },
+        "38992757-6299-457f-8c09-1d3a2e9df14e": {
+          "cache_released": 2433059,
+          "fenced": 2171942,
+          "kind": "admin",
+          "peer_ack": 12292304,
+          "workload": "admin-invalidation",
+          "write_ack": 49684151
+        },
+        "3feb04f6-8e82-47bb-b19a-209ff322dfa5": {
+          "cache_released": 2905890,
+          "fenced": 2727279,
+          "kind": "buy",
+          "peer_ack": 12552821,
+          "workload": "purchase-invalidation",
+          "write_ack": 50070276
+        },
+        "46ca3efb-93cd-4ddd-8b99-a0209e5d2c72": {
+          "cache_released": 2995796,
+          "fenced": 2549767,
+          "kind": "buy",
+          "peer_ack": 13170462,
+          "workload": "purchase-invalidation",
+          "write_ack": 54987698
+        },
+        "500979b2-6f15-488a-b95b-f70166590dd8": {
+          "cache_released": 2156438,
+          "fenced": 1940224,
+          "kind": "admin",
+          "peer_ack": 17337013,
+          "workload": "admin-invalidation",
+          "write_ack": 52588676
+        },
+        "54cfe612-9d03-463a-ab23-a90c75022f81": {
+          "cache_released": 2618972,
+          "fenced": 2762781,
+          "kind": "buy",
+          "peer_ack": 13166862,
+          "workload": "purchase-invalidation",
+          "write_ack": 48190757
+        },
+        "5510cef0-22f6-494a-8d48-ab3ea20b2a2c": {
+          "cache_released": 2866487,
+          "fenced": 2880188,
+          "kind": "buy",
+          "peer_ack": 12890343,
+          "workload": "purchase-invalidation",
+          "write_ack": 51266555
+        },
+        "5e4928f1-5aad-4779-b37d-c5544b94d52d": {
+          "cache_released": 2326853,
+          "fenced": 2912091,
+          "kind": "buy",
+          "peer_ack": 12681831,
+          "workload": "purchase-invalidation",
+          "write_ack": 45770498
+        },
+        "5fe6d66e-2fe0-4135-9e76-b41548c18ade": {
+          "cache_released": 2294450,
+          "fenced": 2184143,
+          "kind": "admin",
+          "peer_ack": 11271938,
+          "workload": "admin-invalidation",
+          "write_ack": 44711925
+        },
+        "62786884-5e11-418d-bf6b-9a789c2a8972": {
+          "cache_released": 2518065,
+          "fenced": 2465061,
+          "kind": "buy",
+          "peer_ack": 12987150,
+          "workload": "purchase-invalidation",
+          "write_ack": 49985171
+        },
+        "65436b08-cb06-4d41-b6dc-c25f508a4f66": {
+          "cache_released": 2105435,
+          "fenced": 2140937,
+          "kind": "admin",
+          "peer_ack": 12176582,
+          "workload": "admin-invalidation",
+          "write_ack": 49208959
+        },
+        "69d3b9e1-f5fb-4f7b-9ed6-aff1bb61c56d": {
+          "cache_released": 2987295,
+          "fenced": 4074267,
+          "kind": "buy",
+          "peer_ack": 13126160,
+          "workload": "purchase-invalidation",
+          "write_ack": 50920336
+        },
+        "6a2571b7-74c1-4139-bc4b-3fc3604a5a11": {
+          "cache_released": 2619171,
+          "fenced": 2604171,
+          "kind": "buy",
+          "peer_ack": 12499319,
+          "workload": "purchase-invalidation",
+          "write_ack": 50878233
+        },
+        "6badc49e-e84c-4af8-bbca-49090f7ade14": {
+          "cache_released": 2873284,
+          "fenced": 2022430,
+          "kind": "admin",
+          "peer_ack": 12913329,
+          "workload": "admin-invalidation",
+          "write_ack": 50061813
+        },
+        "6bc61bc0-42af-4541-aea5-49e53f8d4791": {
+          "cache_released": 2457761,
+          "fenced": 2953793,
+          "kind": "buy",
+          "peer_ack": 12655329,
+          "workload": "purchase-invalidation",
+          "write_ack": 49797562
+        },
+        "6c85550e-58eb-406f-8600-47d73306c75a": {
+          "cache_released": 2707977,
+          "fenced": 2444060,
+          "kind": "buy",
+          "peer_ack": 12962349,
+          "workload": "purchase-invalidation",
+          "write_ack": 48964507
+        },
+        "6e0f829a-3e85-4355-8791-385a5bd307d8": {
+          "cache_released": 2418858,
+          "fenced": 2397157,
+          "kind": "buy",
+          "peer_ack": 11860776,
+          "workload": "purchase-invalidation",
+          "write_ack": 46563547
+        },
+        "704e56d1-b345-4b0e-8645-23e8bff349fc": {
+          "cache_released": 2261445,
+          "fenced": 2213242,
+          "kind": "admin",
+          "peer_ack": 11952468,
+          "workload": "admin-invalidation",
+          "write_ack": 47633658
+        },
+        "71c87259-e803-457f-9932-fd56cab34f95": {
+          "cache_released": 2737676,
+          "fenced": 2216443,
+          "kind": "admin",
+          "peer_ack": 13383560,
+          "workload": "admin-invalidation",
+          "write_ack": 50759259
+        },
+        "72997719-768e-4e32-867d-e6805f374aa9": {
+          "cache_released": 2947393,
+          "fenced": 3066201,
+          "kind": "buy",
+          "peer_ack": 16017148,
+          "workload": "purchase-invalidation",
+          "write_ack": 62591596
+        },
+        "748ffc3a-edc6-486d-8405-2a0e2b3271b8": {
+          "cache_released": 2680272,
+          "fenced": 2069333,
+          "kind": "admin",
+          "peer_ack": 14427826,
+          "workload": "admin-invalidation",
+          "write_ack": 48453410
+        },
+        "771ab9d8-4463-41bd-b4b0-4491e683157d": {
+          "cache_released": 2546366,
+          "fenced": 2100437,
+          "kind": "admin",
+          "peer_ack": 13989716,
+          "workload": "admin-invalidation",
+          "write_ack": 49515140
+        },
+        "7fa2919c-bf3b-4c8b-a1c3-a72d80021aa2": {
+          "cache_released": 2185940,
+          "fenced": 2926088,
+          "kind": "admin",
+          "peer_ack": 14588136,
+          "workload": "admin-invalidation",
+          "write_ack": 53558438
+        },
+        "8c2eae40-f97f-496a-acdc-bbead19c7a27": {
+          "cache_released": 2024333,
+          "fenced": 2089237,
+          "kind": "admin",
+          "peer_ack": 12443214,
+          "workload": "admin-invalidation",
+          "write_ack": 49686852
+        },
+        "96b6fc4a-15a8-4fe9-95a5-e15ed72b68df": {
+          "cache_released": 2577765,
+          "fenced": 2283046,
+          "kind": "admin",
+          "peer_ack": 15112670,
+          "workload": "admin-invalidation",
+          "write_ack": 50463939
+        },
+        "a0c2707e-708e-48d9-b26e-b8a934d85fea": {
+          "cache_released": 2411658,
+          "fenced": 2324052,
+          "kind": "admin",
+          "peer_ack": 11880977,
+          "workload": "admin-invalidation",
+          "write_ack": 43415741
+        },
+        "a39c6e99-8851-4662-ae50-2f818e222f25": {
+          "cache_released": 2586869,
+          "fenced": 2670675,
+          "kind": "buy",
+          "peer_ack": 15670227,
+          "workload": "purchase-invalidation",
+          "write_ack": 54869394
+        },
+        "a42cb7b9-2fba-4bcb-9c88-83ad8c301cff": {
+          "cache_released": 2161139,
+          "fenced": 2360952,
+          "kind": "admin",
+          "peer_ack": 13346057,
+          "workload": "admin-invalidation",
+          "write_ack": 47446445
+        },
+        "a540d05b-7592-4f5e-ab99-6ee0f1241ef9": {
+          "cache_released": 2252248,
+          "fenced": 2353354,
+          "kind": "admin",
+          "peer_ack": 11893578,
+          "workload": "admin-invalidation",
+          "write_ack": 47041578
+        },
+        "a8395299-5627-43e4-9ab1-d58a831db4b5": {
+          "cache_released": 2834186,
+          "fenced": 2562468,
+          "kind": "buy",
+          "peer_ack": 12308105,
+          "workload": "purchase-invalidation",
+          "write_ack": 51680781
+        },
+        "ab533892-eeaa-4bc1-83e4-66134bdd6c76": {
+          "cache_released": 2568665,
+          "fenced": 2081334,
+          "kind": "admin",
+          "peer_ack": 12987634,
+          "workload": "admin-invalidation",
+          "write_ack": 49539880
+        },
+        "af22cf2f-2999-4954-88be-deca5f09b427": {
+          "cache_released": 2962194,
+          "fenced": 2956594,
+          "kind": "buy",
+          "peer_ack": 11679565,
+          "workload": "purchase-invalidation",
+          "write_ack": 49563347
+        },
+        "b1691c4b-13fe-4f29-9587-f96c5d8da37f": {
+          "cache_released": 4560698,
+          "fenced": 3090503,
+          "kind": "buy",
+          "peer_ack": 11995885,
+          "workload": "purchase-invalidation",
+          "write_ack": 58262312
+        },
+        "b565bd56-61ea-4afb-919f-df695506a8ca": {
+          "cache_released": 2515465,
+          "fenced": 2342653,
+          "kind": "admin",
+          "peer_ack": 19274662,
+          "workload": "admin-invalidation",
+          "write_ack": 55469830
+        },
+        "b8cf72da-ced1-480a-b699-a5a938331a80": {
+          "cache_released": 3553733,
+          "fenced": 2994096,
+          "kind": "buy",
+          "peer_ack": 19782296,
+          "workload": "purchase-invalidation",
+          "write_ack": 56247184
+        },
+        "bc843b48-9c51-49ba-9482-6caee8f556af": {
+          "cache_released": 2527865,
+          "fenced": 2197044,
+          "kind": "admin",
+          "peer_ack": 13304070,
+          "workload": "admin-invalidation",
+          "write_ack": 51046440
+        },
+        "c3448f0b-cbc3-4670-bfa7-25f59becedf3": {
+          "cache_released": 3490628,
+          "fenced": 2521965,
+          "kind": "buy",
+          "peer_ack": 12624026,
+          "workload": "purchase-invalidation",
+          "write_ack": 51389562
+        },
+        "c92d1436-9528-497a-be4b-83d4353e9b61": {
+          "cache_released": 2393154,
+          "fenced": 2069833,
+          "kind": "admin",
+          "peer_ack": 11289025,
+          "workload": "admin-invalidation",
+          "write_ack": 44835478
+        },
+        "ca6f3360-6120-4d88-83c0-de0460c25c2c": {
+          "cache_released": 2946293,
+          "fenced": 2652173,
+          "kind": "buy",
+          "peer_ack": 15578119,
+          "workload": "purchase-invalidation",
+          "write_ack": 55488530
+        },
+        "cccb350b-f843-4a7f-97d5-c30ebcd9e976": {
+          "cache_released": 2736575,
+          "fenced": 2126937,
+          "kind": "admin",
+          "peer_ack": 13080240,
+          "workload": "admin-invalidation",
+          "write_ack": 47995581
+        },
+        "dceed559-46bc-432f-a4a2-5c5bc8e4aa8a": {
+          "cache_released": 2825285,
+          "fenced": 2347653,
+          "kind": "buy",
+          "peer_ack": 11821574,
+          "workload": "purchase-invalidation",
+          "write_ack": 47814029
+        },
+        "e1d01ac9-e955-434f-bb6c-4ce7162de267": {
+          "cache_released": 2888789,
+          "fenced": 2724378,
+          "kind": "buy",
+          "peer_ack": 14617556,
+          "workload": "purchase-invalidation",
+          "write_ack": 49673850
+        },
+        "e9f9be75-c271-4ff5-a7a3-ea5c11f76155": {
+          "cache_released": 2651474,
+          "fenced": 2697577,
+          "kind": "buy",
+          "peer_ack": 13905811,
+          "workload": "purchase-invalidation",
+          "write_ack": 51071745
+        },
+        "f2a62e3d-4110-4c29-b452-d4b960988c5e": {
+          "cache_released": 2509165,
+          "fenced": 4329384,
+          "kind": "admin",
+          "peer_ack": 24262688,
+          "workload": "admin-invalidation",
+          "write_ack": 64790439
+        },
+        "fe7663b9-5c32-4446-a72f-5cc6c1458e47": {
+          "cache_released": 2459861,
+          "fenced": 2139640,
+          "kind": "admin",
+          "peer_ack": 12331406,
+          "workload": "admin-invalidation",
+          "write_ack": 52001702
+        },
+        "ff2ba318-7384-4a95-8be2-e19225c11501": {
+          "cache_released": 2409358,
+          "fenced": 2581268,
+          "kind": "admin",
+          "peer_ack": 14337338,
+          "workload": "admin-invalidation",
+          "write_ack": 50836727
+        }
+      },
+      "finalDatabase": {
+        "books": [
+          [
+            1,
+            "How to get a good grade in DOS in 40 minutes a day.",
+            "distributed systems",
+            10,
+            40.0,
+            0
+          ],
+          [
+            2,
+            "RPCs for Noobs.",
+            "distributed systems",
+            899,
+            50.0,
+            102
+          ],
+          [
+            3,
+            "Xen and the Art of Surviving Undergraduate School.",
+            "undergraduate school",
+            945,
+            45.0,
+            56
+          ],
+          [
+            4,
+            "Cooking for the Impatient Undergrad.",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ],
+          [
+            5,
+            "How to finish Project 3 on time",
+            "distributed systems",
+            959,
+            53.75,
+            77
+          ],
+          [
+            6,
+            "Why theory classes are so hard.",
+            "undergraduate school",
+            7,
+            40.0,
+            0
+          ],
+          [
+            7,
+            "Spring in the Pioneer Valley",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ]
+        ],
+        "catalogAborted": 0,
+        "catalogCommitted": 235,
+        "catalogStates": {
+          "DONE": 235
+        },
+        "duplicateLogicalOrders": 0,
+        "integrity": {
+          "catalog-1": "ok",
+          "catalog-2": "ok",
+          "order-1": "ok",
+          "order-2": "ok"
+        },
+        "logicalOrders": 197,
+        "orderStates": [
+          {
+            "SUCCEEDED": 197
+          },
+          {
+            "APPLIED": 197
+          }
+        ],
+        "ordersByBook": {
+          "2": 101,
+          "3": 55,
+          "5": 41
+        },
+        "replicaAgreement": true
+      },
+      "initialInventory": 1000,
+      "mode": "off",
+      "project": "bazar-p8-perf-off-1-61bdb1f3",
+      "purchaseReconciliation": {
+        "200": 2
+      },
+      "repetition": 1,
+      "workloads": [
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 255670735,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "warmup",
+          "window_ns": 542943100
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 1795769446,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "measure",
+          "window_ns": 3327991000
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 183356803,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "warmup",
+          "window_ns": 302731100
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 1407289417,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "measure",
+          "window_ns": 3053259500
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "warmup",
+          "window_ns": 377288000
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "measure",
+          "window_ns": 2138879000
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 667246,
+            "invalidations": 35,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "warmup",
+          "window_ns": 5629714600
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 1864920,
+            "invalidations": 100,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "measure",
+          "window_ns": 14097173100
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 158460658,
+            "backendRequests": 22,
+            "coordinationRejections": 6,
+            "disabledBypasses": 22,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 171012,
+            "invalidations": 7,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W5",
+          "phase": "warmup",
+          "window_ns": 716175500
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 764892305,
+            "backendRequests": 65,
+            "coordinationRejections": 15,
+            "disabledBypasses": 65,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 418326,
+            "invalidations": 18,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W5",
+          "phase": "measure",
+          "window_ns": 1865227900
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 109892892,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 218362300
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 986684337,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 2366815400
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 187061657,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 85542200
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 1702651331,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 646017600
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 283876494,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 59692500
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 3172853726,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 562223000
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 64102098,
+            "backendRequests": 20,
+            "coordinationRejections": 0,
+            "disabledBypasses": 20,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 92307,
+            "invalidations": 5,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "warmup",
+          "window_ns": 894694200
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 387396761,
+            "backendRequests": 120,
+            "coordinationRejections": 0,
+            "disabledBypasses": 120,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 634840,
+            "invalidations": 30,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "measure",
+          "window_ns": 5324288200
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 56030165,
+            "backendRequests": 20,
+            "coordinationRejections": 0,
+            "disabledBypasses": 20,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 99507,
+            "invalidations": 5,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "warmup",
+          "window_ns": 1105222600
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 350578456,
+            "backendRequests": 120,
+            "coordinationRejections": 0,
+            "disabledBypasses": 120,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 638942,
+            "invalidations": 30,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "measure",
+          "window_ns": 6543528400
+        }
+      ]
+    },
+    {
+      "callbackTimings": {
+        "002dc47f-3822-412f-b28f-f7e6bac4475a": {
+          "cache_released": 2681471,
+          "fenced": 2282046,
+          "kind": "admin",
+          "peer_ack": 11516235,
+          "workload": "admin-invalidation",
+          "write_ack": 45631811
+        },
+        "18d67696-6b05-49f9-82a3-0613257ccf35": {
+          "cache_released": 2376551,
+          "fenced": 2184940,
+          "kind": "admin",
+          "peer_ack": 11938562,
+          "workload": "admin-invalidation",
+          "write_ack": 45115379
+        },
+        "1ccc9e48-a967-489e-b733-b44a3beef846": {
+          "cache_released": 2867883,
+          "fenced": 2977190,
+          "kind": "buy",
+          "peer_ack": 13830284,
+          "workload": "purchase-invalidation",
+          "write_ack": 53210100
+        },
+        "2621628b-6373-4997-b4bd-fc9c14994302": {
+          "cache_released": 2478458,
+          "fenced": 2719174,
+          "kind": "buy",
+          "peer_ack": 14525928,
+          "workload": "purchase-invalidation",
+          "write_ack": 52987786
+        },
+        "269b19a1-e943-41c1-b712-602bc35f3805": {
+          "cache_released": 3262208,
+          "fenced": 2602867,
+          "kind": "buy",
+          "peer_ack": 15264676,
+          "workload": "purchase-invalidation",
+          "write_ack": 59174681
+        },
+        "27e569cd-4421-4f5f-beac-ba28dcc90cda": {
+          "cache_released": 2251244,
+          "fenced": 2115536,
+          "kind": "admin",
+          "peer_ack": 11538337,
+          "workload": "admin-invalidation",
+          "write_ack": 48573304
+        },
+        "288274bf-97b8-47ee-860b-05aa91708ff0": {
+          "cache_released": 4294974,
+          "fenced": 3113799,
+          "kind": "buy",
+          "peer_ack": 14254811,
+          "workload": "purchase-invalidation",
+          "write_ack": 54200264
+        },
+        "31291f70-545f-4b53-a08e-b5ba15b48023": {
+          "cache_released": 2660770,
+          "fenced": 2609467,
+          "kind": "buy",
+          "peer_ack": 14719341,
+          "workload": "purchase-invalidation",
+          "write_ack": 54939311
+        },
+        "32457549-b8ce-4790-8a95-6fbdcc764acb": {
+          "cache_released": 2184939,
+          "fenced": 2162038,
+          "kind": "admin",
+          "peer_ack": 12069571,
+          "workload": "admin-invalidation",
+          "write_ack": 45346494
+        },
+        "3c1ef3ea-456e-471e-970d-5d41f63e22c4": {
+          "cache_released": 2551463,
+          "fenced": 3300811,
+          "kind": "buy",
+          "peer_ack": 12949128,
+          "workload": "purchase-invalidation",
+          "write_ack": 53325608
+        },
+        "3c7766e1-079b-4f3f-b467-fc12c11768f5": {
+          "cache_released": 2278746,
+          "fenced": 2336049,
+          "kind": "buy",
+          "peer_ack": 14860649,
+          "workload": "purchase-invalidation",
+          "write_ack": 51673802
+        },
+        "4083e6dd-b6fa-4735-8be7-6363a06ac020": {
+          "cache_released": 5157830,
+          "fenced": 2269545,
+          "kind": "admin",
+          "peer_ack": 11183214,
+          "workload": "admin-invalidation",
+          "write_ack": 45218886
+        },
+        "42856b3f-658d-4dab-8b3f-08e569a2a5c5": {
+          "cache_released": 2688372,
+          "fenced": 2455457,
+          "kind": "buy",
+          "peer_ack": 13285549,
+          "workload": "purchase-invalidation",
+          "write_ack": 51069063
+        },
+        "4a9ab031-d83b-4ced-b345-d20bcd6e9305": {
+          "cache_released": 2574664,
+          "fenced": 2378551,
+          "kind": "admin",
+          "peer_ack": 12808218,
+          "workload": "admin-invalidation",
+          "write_ack": 47880256
+        },
+        "4bfecea7-84c0-43cb-959f-a8f93400a297": {
+          "cache_released": 2709273,
+          "fenced": 3065796,
+          "kind": "buy",
+          "peer_ack": 14798246,
+          "workload": "purchase-invalidation",
+          "write_ack": 59029173
+        },
+        "4dfbea86-20bd-4c03-b18d-29794fb48c09": {
+          "cache_released": 2594366,
+          "fenced": 2119736,
+          "kind": "buy",
+          "peer_ack": 11793454,
+          "workload": "purchase-invalidation",
+          "write_ack": 47826256
+        },
+        "523086ce-25ba-4c55-a26e-ed310514206b": {
+          "cache_released": 2771378,
+          "fenced": 2604266,
+          "kind": "buy",
+          "peer_ack": 14357617,
+          "workload": "purchase-invalidation",
+          "write_ack": 54690195
+        },
+        "54511c9f-9b21-44d9-b304-23976705730f": {
+          "cache_released": 2344949,
+          "fenced": 2484759,
+          "kind": "admin",
+          "peer_ack": 11999066,
+          "workload": "admin-invalidation",
+          "write_ack": 45501604
+        },
+        "5840f3bc-6ae3-4830-9ad5-975c710ab3fd": {
+          "cache_released": 3352114,
+          "fenced": 3158702,
+          "kind": "buy",
+          "peer_ack": 16078128,
+          "workload": "purchase-invalidation",
+          "write_ack": 61599236
+        },
+        "61b8ad60-9968-4fa1-8505-eb740ff51129": {
+          "cache_released": 2465958,
+          "fenced": 2873883,
+          "kind": "buy",
+          "peer_ack": 13294950,
+          "workload": "purchase-invalidation",
+          "write_ack": 50572332
+        },
+        "68785be1-4f19-48a5-a05b-c5f3177a7076": {
+          "cache_released": 3077397,
+          "fenced": 3011393,
+          "kind": "buy",
+          "peer_ack": 15003458,
+          "workload": "purchase-invalidation",
+          "write_ack": 78283502
+        },
+        "6e60d001-16a1-48ed-838c-ec1e6c78692e": {
+          "cache_released": 2354850,
+          "fenced": 2278446,
+          "kind": "admin",
+          "peer_ack": 12013167,
+          "workload": "admin-invalidation",
+          "write_ack": 46333057
+        },
+        "6ff072da-4a47-4d33-ae3e-75902f35d323": {
+          "cache_released": 4496388,
+          "fenced": 3204204,
+          "kind": "buy",
+          "peer_ack": 20177190,
+          "workload": "purchase-invalidation",
+          "write_ack": 64599228
+        },
+        "71233ff0-7486-458b-bea2-6bff3af13eec": {
+          "cache_released": 3278709,
+          "fenced": 2095233,
+          "kind": "admin",
+          "peer_ack": 12752014,
+          "workload": "admin-invalidation",
+          "write_ack": 49234242
+        },
+        "74988167-19bc-4436-9417-3b34a0f306be": {
+          "cache_released": 2811879,
+          "fenced": 2725675,
+          "kind": "buy",
+          "peer_ack": 14611834,
+          "workload": "purchase-invalidation",
+          "write_ack": 57306063
+        },
+        "750be1d8-f45e-4eb6-9cad-bec3632129db": {
+          "cache_released": 2887585,
+          "fenced": 2708573,
+          "kind": "buy",
+          "peer_ack": 12945127,
+          "workload": "purchase-invalidation",
+          "write_ack": 53153797
+        },
+        "7c37658d-86fe-4d8e-88e7-e3ef7f6a8fd7": {
+          "cache_released": 2543663,
+          "fenced": 2221542,
+          "kind": "admin",
+          "peer_ack": 12666808,
+          "workload": "admin-invalidation",
+          "write_ack": 46725582
+        },
+        "7fb908f0-b684-45af-b2a8-f3a21ad8de3d": {
+          "cache_released": 2471957,
+          "fenced": 2155338,
+          "kind": "admin",
+          "peer_ack": 11653043,
+          "workload": "admin-invalidation",
+          "write_ack": 46300454
+        },
+        "8078c780-8fa0-42a3-b96b-4250d8dd5cf4": {
+          "cache_released": 2613267,
+          "fenced": 3205705,
+          "kind": "buy",
+          "peer_ack": 15005059,
+          "workload": "purchase-invalidation",
+          "write_ack": 56750627
+        },
+        "83096446-1c0c-432d-8a6c-5a7ea78812bd": {
+          "cache_released": 2935388,
+          "fenced": 2836381,
+          "kind": "buy",
+          "peer_ack": 16960284,
+          "workload": "purchase-invalidation",
+          "write_ack": 56449108
+        },
+        "8c96fda9-f03e-43cb-8fd7-f4e5438c4792": {
+          "cache_released": 2326548,
+          "fenced": 2144137,
+          "kind": "admin",
+          "peer_ack": 11377126,
+          "workload": "admin-invalidation",
+          "write_ack": 43800095
+        },
+        "8fcfb1cf-c060-4bb9-b148-2a4b7adea665": {
+          "cache_released": 2489059,
+          "fenced": 2300047,
+          "kind": "admin",
+          "peer_ack": 12496198,
+          "workload": "admin-invalidation",
+          "write_ack": 46225949
+        },
+        "930e5780-d061-4327-b89f-13084c65b336": {
+          "cache_released": 2404653,
+          "fenced": 2058231,
+          "kind": "admin",
+          "peer_ack": 11476632,
+          "workload": "admin-invalidation",
+          "write_ack": 44712153
+        },
+        "9c56f699-12c0-491f-9141-dfe9a0cc5a2b": {
+          "cache_released": 1894421,
+          "fenced": 2232642,
+          "kind": "admin",
+          "peer_ack": 11511834,
+          "workload": "admin-invalidation",
+          "write_ack": 43372967
+        },
+        "9d334714-5940-4edd-8ea8-7dad538695cc": {
+          "cache_released": 2071032,
+          "fenced": 4016556,
+          "kind": "admin",
+          "peer_ack": 13621269,
+          "workload": "admin-invalidation",
+          "write_ack": 50223904
+        },
+        "a082fee5-82bb-4515-ad9a-74816957e6dd": {
+          "cache_released": 2632268,
+          "fenced": 2401553,
+          "kind": "buy",
+          "peer_ack": 13420457,
+          "workload": "purchase-invalidation",
+          "write_ack": 51078565
+        },
+        "a0b12006-6276-4bea-b9eb-35b43b9a6046": {
+          "cache_released": 2455757,
+          "fenced": 2471357,
+          "kind": "buy",
+          "peer_ack": 13489762,
+          "workload": "purchase-invalidation",
+          "write_ack": 49257948
+        },
+        "a168e26c-5c8b-4b5d-bad1-78e907788ad4": {
+          "cache_released": 3283410,
+          "fenced": 2364651,
+          "kind": "buy",
+          "peer_ack": 13270448,
+          "workload": "purchase-invalidation",
+          "write_ack": 50038897
+        },
+        "aaeeb355-9b91-4e37-a5c0-5efc507566b3": {
+          "cache_released": 2342950,
+          "fenced": 1928324,
+          "kind": "admin",
+          "peer_ack": 11167712,
+          "workload": "admin-invalidation",
+          "write_ack": 43541878
+        },
+        "ad8f1253-1889-4afc-9d4f-808c5e4982f2": {
+          "cache_released": 2650069,
+          "fenced": 2067932,
+          "kind": "admin",
+          "peer_ack": 11639243,
+          "workload": "admin-invalidation",
+          "write_ack": 42946941
+        },
+        "b253d7a6-2e16-4f23-8e38-f421ca763af6": {
+          "cache_released": 2716873,
+          "fenced": 2648169,
+          "kind": "admin",
+          "peer_ack": 11744950,
+          "workload": "admin-invalidation",
+          "write_ack": 44971570
+        },
+        "b591afd5-8e48-47af-8b9d-a770b2893753": {
+          "cache_released": 2170039,
+          "fenced": 2140636,
+          "kind": "admin",
+          "peer_ack": 11431830,
+          "workload": "admin-invalidation",
+          "write_ack": 53051985
+        },
+        "b68a92c3-d82c-4e0d-ac7a-165e87b84b94": {
+          "cache_released": 2894885,
+          "fenced": 2604666,
+          "kind": "buy",
+          "peer_ack": 14981457,
+          "workload": "purchase-invalidation",
+          "write_ack": 51147869
+        },
+        "bcd57359-fcb9-4004-b135-07cf38c86d95": {
+          "cache_released": 2262345,
+          "fenced": 2500760,
+          "kind": "admin",
+          "peer_ack": 12346188,
+          "workload": "admin-invalidation",
+          "write_ack": 44360231
+        },
+        "c3b0922f-1f7e-44ab-bb6c-7991d87f9295": {
+          "cache_released": 3143801,
+          "fenced": 2656170,
+          "kind": "buy",
+          "peer_ack": 15356182,
+          "workload": "purchase-invalidation",
+          "write_ack": 58524040
+        },
+        "c3c43a6a-d1bb-45b4-8ae8-2e57f67b0cf4": {
+          "cache_released": 2158438,
+          "fenced": 2221141,
+          "kind": "admin",
+          "peer_ack": 11737249,
+          "workload": "admin-invalidation",
+          "write_ack": 44194320
+        },
+        "ca9ad0c3-8bb0-42a4-8b6f-2b0066656c89": {
+          "cache_released": 2448357,
+          "fenced": 2429355,
+          "kind": "buy",
+          "peer_ack": 12132376,
+          "workload": "purchase-invalidation",
+          "write_ack": 48541202
+        },
+        "cb61a1a7-0689-436f-80bc-22703e6b23d5": {
+          "cache_released": 2251944,
+          "fenced": 2069832,
+          "kind": "admin",
+          "peer_ack": 11076706,
+          "workload": "admin-invalidation",
+          "write_ack": 43162254
+        },
+        "cc549157-5d0b-433f-870e-38aa6eccabac": {
+          "cache_released": 2600666,
+          "fenced": 2393553,
+          "kind": "admin",
+          "peer_ack": 11553437,
+          "workload": "admin-invalidation",
+          "write_ack": 44391432
+        },
+        "cf1cfe4e-797a-4ced-98ac-154e2bb1e841": {
+          "cache_released": 2516561,
+          "fenced": 2794478,
+          "kind": "buy",
+          "peer_ack": 14498326,
+          "workload": "purchase-invalidation",
+          "write_ack": 53310007
+        },
+        "db4f8cdf-8375-4cee-8da8-af3477e7241a": {
+          "cache_released": 2384652,
+          "fenced": 2614067,
+          "kind": "admin",
+          "peer_ack": 11586840,
+          "workload": "admin-invalidation",
+          "write_ack": 44694452
+        },
+        "dc49f8f2-9bcd-46c1-93a5-688cab19992f": {
+          "cache_released": 2595466,
+          "fenced": 1890620,
+          "kind": "admin",
+          "peer_ack": 10770788,
+          "workload": "admin-invalidation",
+          "write_ack": 49251542
+        },
+        "dc77395d-b622-4b45-a618-7cfa6c0b4b9d": {
+          "cache_released": 2310747,
+          "fenced": 2426655,
+          "kind": "admin",
+          "peer_ack": 11340623,
+          "workload": "admin-invalidation",
+          "write_ack": 45827024
+        },
+        "def538c4-130d-4355-af7f-42de694ef504": {
+          "cache_released": 2163738,
+          "fenced": 2134637,
+          "kind": "admin",
+          "peer_ack": 11628042,
+          "workload": "admin-invalidation",
+          "write_ack": 43541178
+        },
+        "df07fc75-4330-4c79-8b7b-f4a0f8b92592": {
+          "cache_released": 2857183,
+          "fenced": 3281310,
+          "kind": "buy",
+          "peer_ack": 14465825,
+          "workload": "purchase-invalidation",
+          "write_ack": 55745662
+        },
+        "e291d04a-6372-43cb-bcbd-220bccbec673": {
+          "cache_released": 2621368,
+          "fenced": 2677071,
+          "kind": "buy",
+          "peer_ack": 13663773,
+          "workload": "purchase-invalidation",
+          "write_ack": 50321816
+        },
+        "ed73ea63-2512-48df-894f-12dcc0688c45": {
+          "cache_released": 2571364,
+          "fenced": 2250443,
+          "kind": "admin",
+          "peer_ack": 11487633,
+          "workload": "admin-invalidation",
+          "write_ack": 43571881
+        },
+        "ee011e92-ff68-4fd1-ad12-bd757f545d0b": {
+          "cache_released": 2585565,
+          "fenced": 3183403,
+          "kind": "buy",
+          "peer_ack": 12687311,
+          "workload": "purchase-invalidation",
+          "write_ack": 50911754
+        },
+        "f7caaf06-b02d-49ce-9c46-e3c79f17d706": {
+          "cache_released": 2950089,
+          "fenced": 3042694,
+          "kind": "buy",
+          "peer_ack": 14989458,
+          "workload": "purchase-invalidation",
+          "write_ack": 55153325
+        },
+        "faf31eda-7c28-4a95-b44c-24be95e0b85c": {
+          "cache_released": 2516761,
+          "fenced": 2212041,
+          "kind": "admin",
+          "peer_ack": 11470332,
+          "workload": "admin-invalidation",
+          "write_ack": 46253452
+        }
+      },
+      "finalDatabase": {
+        "books": [
+          [
+            1,
+            "How to get a good grade in DOS in 40 minutes a day.",
+            "distributed systems",
+            10,
+            40.0,
+            0
+          ],
+          [
+            2,
+            "RPCs for Noobs.",
+            "distributed systems",
+            909,
+            50.0,
+            92
+          ],
+          [
+            3,
+            "Xen and the Art of Surviving Undergraduate School.",
+            "undergraduate school",
+            947,
+            45.0,
+            54
+          ],
+          [
+            4,
+            "Cooking for the Impatient Undergrad.",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ],
+          [
+            5,
+            "How to finish Project 3 on time",
+            "distributed systems",
+            947,
+            53.75,
+            89
+          ],
+          [
+            6,
+            "Why theory classes are so hard.",
+            "undergraduate school",
+            7,
+            40.0,
+            0
+          ],
+          [
+            7,
+            "Spring in the Pioneer Valley",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ]
+        ],
+        "catalogAborted": 0,
+        "catalogCommitted": 235,
+        "catalogStates": {
+          "DONE": 235
+        },
+        "duplicateLogicalOrders": 0,
+        "integrity": {
+          "catalog-1": "ok",
+          "catalog-2": "ok",
+          "order-1": "ok",
+          "order-2": "ok"
+        },
+        "logicalOrders": 197,
+        "orderStates": [
+          {
+            "SUCCEEDED": 197
+          },
+          {
+            "APPLIED": 197
+          }
+        ],
+        "ordersByBook": {
+          "2": 91,
+          "3": 53,
+          "5": 53
+        },
+        "replicaAgreement": true
+      },
+      "initialInventory": 1000,
+      "mode": "off",
+      "project": "bazar-p8-perf-off-2-69a291f3",
+      "purchaseReconciliation": {
+        "200": 1
+      },
+      "repetition": 2,
+      "workloads": [
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 249453515,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "warmup",
+          "window_ns": 555360600
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 1959300243,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "measure",
+          "window_ns": 3495303700
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 202759524,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "warmup",
+          "window_ns": 349596300
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 1374406674,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "measure",
+          "window_ns": 2961753900
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "warmup",
+          "window_ns": 322908600
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "measure",
+          "window_ns": 2528656900
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 659434,
+            "invalidations": 35,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "warmup",
+          "window_ns": 5344414000
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 1950137,
+            "invalidations": 100,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "measure",
+          "window_ns": 14798567500
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 249552218,
+            "backendRequests": 27,
+            "coordinationRejections": 1,
+            "disabledBypasses": 27,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 202207,
+            "invalidations": 7,
+            "misses": 0,
+            "staleResponses": 1
+          },
+          "name": "W5",
+          "phase": "warmup",
+          "window_ns": 746422800
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 570655174,
+            "backendRequests": 68,
+            "coordinationRejections": 12,
+            "disabledBypasses": 68,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 547319,
+            "invalidations": 19,
+            "misses": 0,
+            "staleResponses": 2
+          },
+          "name": "W5",
+          "phase": "measure",
+          "window_ns": 1958499900
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 122178111,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 209100900
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 996842912,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 2381830900
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 229134063,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 87331300
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 1839389133,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 715043100
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 284416804,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 53391800
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 2928337815,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 517566800
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 60484666,
+            "backendRequests": 20,
+            "coordinationRejections": 0,
+            "disabledBypasses": 20,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 108906,
+            "invalidations": 5,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "warmup",
+          "window_ns": 956511300
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 381546784,
+            "backendRequests": 120,
+            "coordinationRejections": 0,
+            "disabledBypasses": 120,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 702645,
+            "invalidations": 30,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "measure",
+          "window_ns": 5508775600
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 60921895,
+            "backendRequests": 20,
+            "coordinationRejections": 0,
+            "disabledBypasses": 20,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 119207,
+            "invalidations": 5,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "warmup",
+          "window_ns": 1167473400
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 350621370,
+            "backendRequests": 120,
+            "coordinationRejections": 0,
+            "disabledBypasses": 120,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 680440,
+            "invalidations": 30,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "measure",
+          "window_ns": 6481704200
+        }
+      ]
+    },
+    {
+      "callbackTimings": {
+        "09c6adf7-7335-4b4a-a5d3-beb5ee131e51": {
+          "cache_released": 2405452,
+          "fenced": 1972324,
+          "kind": "admin",
+          "peer_ack": 12285277,
+          "workload": "admin-invalidation",
+          "write_ack": 49332919
+        },
+        "09e59f22-aa30-4c8c-b000-7ea4caa16e64": {
+          "cache_released": 3427618,
+          "fenced": 3441218,
+          "kind": "buy",
+          "peer_ack": 21792383,
+          "workload": "purchase-invalidation",
+          "write_ack": 65300844
+        },
+        "0cf581b6-5de2-4bbd-8aee-a549e4456f99": {
+          "cache_released": 2902283,
+          "fenced": 2257443,
+          "kind": "admin",
+          "peer_ack": 12929017,
+          "workload": "admin-invalidation",
+          "write_ack": 52556522
+        },
+        "0cf876c2-715d-4025-8ecf-7ef9962d397d": {
+          "cache_released": 2320746,
+          "fenced": 2436854,
+          "kind": "admin",
+          "peer_ack": 13170333,
+          "workload": "admin-invalidation",
+          "write_ack": 54227329
+        },
+        "0e8c1aa9-7e0c-4ce8-af09-829d9c1f473f": {
+          "cache_released": 2555161,
+          "fenced": 3554024,
+          "kind": "admin",
+          "peer_ack": 13676165,
+          "workload": "admin-invalidation",
+          "write_ack": 53246067
+        },
+        "109cd347-ecac-4c1d-a727-5d0008e4ba8d": {
+          "cache_released": 2814878,
+          "fenced": 2079832,
+          "kind": "admin",
+          "peer_ack": 12994222,
+          "workload": "admin-invalidation",
+          "write_ack": 48337156
+        },
+        "117aaf04-71c3-48fa-aec6-1391bfc45754": {
+          "cache_released": 2459956,
+          "fenced": 2170037,
+          "kind": "admin",
+          "peer_ack": 13780671,
+          "workload": "admin-invalidation",
+          "write_ack": 51681567
+        },
+        "14b6bd6f-b203-4e83-850e-035939481724": {
+          "cache_released": 2958687,
+          "fenced": 2882483,
+          "kind": "admin",
+          "peer_ack": 14461514,
+          "workload": "admin-invalidation",
+          "write_ack": 54064119
+        },
+        "1817d0c0-521e-47de-9fef-1782c4996591": {
+          "cache_released": 2772976,
+          "fenced": 2553161,
+          "kind": "buy",
+          "peer_ack": 15772397,
+          "workload": "purchase-invalidation",
+          "write_ack": 60858847
+        },
+        "1d38bbf4-9d19-4f7c-ab20-0f301f00f0f9": {
+          "cache_released": 3815042,
+          "fenced": 2739474,
+          "kind": "buy",
+          "peer_ack": 19671549,
+          "workload": "purchase-invalidation",
+          "write_ack": 61797222
+        },
+        "23c6396a-8090-4028-b5fd-94a812a4c072": {
+          "cache_released": 2209364,
+          "fenced": 2014658,
+          "kind": "admin",
+          "peer_ack": 14439519,
+          "workload": "admin-invalidation",
+          "write_ack": 53796962
+        },
+        "24fd60b4-2cc0-43ba-822d-a6927126f763": {
+          "cache_released": 2085531,
+          "fenced": 2366049,
+          "kind": "admin",
+          "peer_ack": 12095765,
+          "workload": "admin-invalidation",
+          "write_ack": 50536395
+        },
+        "414fd791-a90d-40d1-9249-c994ff7cf7e9": {
+          "cache_released": 2292745,
+          "fenced": 2077331,
+          "kind": "admin",
+          "peer_ack": 12477289,
+          "workload": "admin-invalidation",
+          "write_ack": 49196311
+        },
+        "4ac4fdaa-6872-44a4-a1c4-8ec86717d4c7": {
+          "cache_released": 3236605,
+          "fenced": 3417617,
+          "kind": "buy",
+          "peer_ack": 18881999,
+          "workload": "purchase-invalidation",
+          "write_ack": 59815996
+        },
+        "4fb9922a-ff17-46f0-98c1-abbd02a0bf18": {
+          "cache_released": 3098990,
+          "fenced": 2455771,
+          "kind": "admin",
+          "peer_ack": 13666397,
+          "workload": "admin-invalidation",
+          "write_ack": 52332520
+        },
+        "50de0367-e507-4186-9fb1-e0dc5f87bb02": {
+          "cache_released": 4308372,
+          "fenced": 2231641,
+          "kind": "admin",
+          "peer_ack": 13889378,
+          "workload": "admin-invalidation",
+          "write_ack": 53752298
+        },
+        "5272b8b5-6377-482b-ae34-911a1c22b044": {
+          "cache_released": 2503058,
+          "fenced": 2062030,
+          "kind": "admin",
+          "peer_ack": 14425512,
+          "workload": "admin-invalidation",
+          "write_ack": 50463991
+        },
+        "5381db8a-5515-4f1a-9bf6-ff49b1194fa9": {
+          "cache_released": 2656968,
+          "fenced": 3624029,
+          "kind": "admin",
+          "peer_ack": 16675554,
+          "workload": "admin-invalidation",
+          "write_ack": 64129654
+        },
+        "554fb990-fc6c-4e79-b144-b3818b450e5e": {
+          "cache_released": 2361550,
+          "fenced": 2215140,
+          "kind": "admin",
+          "peer_ack": 13979484,
+          "workload": "admin-invalidation",
+          "write_ack": 47167682
+        },
+        "5717b466-56d0-4df3-a2d2-350ebd4bb9d0": {
+          "cache_released": 3223304,
+          "fenced": 2730773,
+          "kind": "buy",
+          "peer_ack": 15338173,
+          "workload": "purchase-invalidation",
+          "write_ack": 54311947
+        },
+        "5de56efd-955e-4f9b-8a99-77f9647f5ce5": {
+          "cache_released": 3403315,
+          "fenced": 3052794,
+          "kind": "buy",
+          "peer_ack": 13143631,
+          "workload": "purchase-invalidation",
+          "write_ack": 54317134
+        },
+        "61a6f4bb-6683-4981-989b-c33aa5d6aa62": {
+          "cache_released": 2447255,
+          "fenced": 2661669,
+          "kind": "buy",
+          "peer_ack": 12826411,
+          "workload": "purchase-invalidation",
+          "write_ack": 49019400
+        },
+        "66462400-0c00-4ff7-a17f-11b5aa297c18": {
+          "cache_released": 2350548,
+          "fenced": 2238142,
+          "kind": "buy",
+          "peer_ack": 12201971,
+          "workload": "purchase-invalidation",
+          "write_ack": 50043164
+        },
+        "6877c7be-2d94-45b9-a608-eb8322dd71ac": {
+          "cache_released": 2926286,
+          "fenced": 2795377,
+          "kind": "buy",
+          "peer_ack": 14675131,
+          "workload": "purchase-invalidation",
+          "write_ack": 56003755
+        },
+        "6a695842-76a0-42d8-9d7c-90b253fcbb87": {
+          "cache_released": 2463557,
+          "fenced": 2790177,
+          "kind": "buy",
+          "peer_ack": 12660204,
+          "workload": "purchase-invalidation",
+          "write_ack": 49836863
+        },
+        "7068ba54-a47f-476b-b2ab-3c4a91cac291": {
+          "cache_released": 2502958,
+          "fenced": 2859781,
+          "kind": "buy",
+          "peer_ack": 15587186,
+          "workload": "purchase-invalidation",
+          "write_ack": 56597779
+        },
+        "7557b4b9-2b32-4349-84b0-2f54ca7c6b77": {
+          "cache_released": 2266843,
+          "fenced": 2033929,
+          "kind": "admin",
+          "peer_ack": 12159269,
+          "workload": "admin-invalidation",
+          "write_ack": 49858252
+        },
+        "789a417c-b777-40a4-8771-99ce043e9007": {
+          "cache_released": 2104233,
+          "fenced": 2177238,
+          "kind": "admin",
+          "peer_ack": 12444487,
+          "workload": "admin-invalidation",
+          "write_ack": 50671104
+        },
+        "7e0dec34-ec0d-4aa3-b0b7-8346880da3ed": {
+          "cache_released": 3583504,
+          "fenced": 4148120,
+          "kind": "admin",
+          "peer_ack": 21639029,
+          "workload": "admin-invalidation",
+          "write_ack": 70644052
+        },
+        "81980e9b-30eb-41b0-adb9-b624d7a2f984": {
+          "cache_released": 2943287,
+          "fenced": 2464056,
+          "kind": "admin",
+          "peer_ack": 16425038,
+          "workload": "admin-invalidation",
+          "write_ack": 56667683
+        },
+        "82040608-2dfa-4633-8a76-c10ba8950f59": {
+          "cache_released": 2950487,
+          "fenced": 2544962,
+          "kind": "buy",
+          "peer_ack": 14623628,
+          "workload": "purchase-invalidation",
+          "write_ack": 51470566
+        },
+        "8f0a85a3-9bbf-4472-8bd2-7e45c709fb2d": {
+          "cache_released": 2306446,
+          "fenced": 3762838,
+          "kind": "buy",
+          "peer_ack": 14341210,
+          "workload": "purchase-invalidation",
+          "write_ack": 49716255
+        },
+        "98a1aae1-8b11-434a-8590-f26b85779126": {
+          "cache_released": 2670468,
+          "fenced": 2295846,
+          "kind": "admin",
+          "peer_ack": 12390983,
+          "workload": "admin-invalidation",
+          "write_ack": 53770200
+        },
+        "9b565082-3715-4b26-a27f-74938cfc0504": {
+          "cache_released": 2331747,
+          "fenced": 1943823,
+          "kind": "admin",
+          "peer_ack": 14230100,
+          "workload": "admin-invalidation",
+          "write_ack": 52620527
+        },
+        "a30d3075-0ddf-47c0-a74b-02756b839b80": {
+          "cache_released": 2373851,
+          "fenced": 2742874,
+          "kind": "buy",
+          "peer_ack": 16318736,
+          "workload": "purchase-invalidation",
+          "write_ack": 51660579
+        },
+        "a4a337b1-8d19-4398-8bea-d548c6357f11": {
+          "cache_released": 3279609,
+          "fenced": 2904584,
+          "kind": "buy",
+          "peer_ack": 18037745,
+          "workload": "purchase-invalidation",
+          "write_ack": 63861753
+        },
+        "a4d66256-5b5b-4802-9e45-5cc9b179b4fb": {
+          "cache_released": 2577663,
+          "fenced": 2262143,
+          "kind": "admin",
+          "peer_ack": 14455914,
+          "workload": "admin-invalidation",
+          "write_ack": 50558396
+        },
+        "a6f86a54-dd64-4013-8f56-f25b751a8de9": {
+          "cache_released": 2963588,
+          "fenced": 2855281,
+          "kind": "buy",
+          "peer_ack": 16849770,
+          "workload": "purchase-invalidation",
+          "write_ack": 60726954
+        },
+        "ab096d09-8d7a-4599-aa60-967210de8829": {
+          "cache_released": 2496272,
+          "fenced": 2251065,
+          "kind": "admin",
+          "peer_ack": 12135352,
+          "workload": "admin-invalidation",
+          "write_ack": 49895349
+        },
+        "ab47385b-39a7-4509-b3be-a469b83a72d9": {
+          "cache_released": 2727473,
+          "fenced": 2749575,
+          "kind": "buy",
+          "peer_ack": 16302434,
+          "workload": "purchase-invalidation",
+          "write_ack": 54633367
+        },
+        "b5d2e0b8-d357-4412-81a1-43b8c60a882d": {
+          "cache_released": 2229641,
+          "fenced": 2105333,
+          "kind": "admin",
+          "peer_ack": 12089965,
+          "workload": "admin-invalidation",
+          "write_ack": 48857889
+        },
+        "b67ec8d6-e74c-487e-9c40-ca5aa6033663": {
+          "cache_released": 2556863,
+          "fenced": 2989490,
+          "kind": "buy",
+          "peer_ack": 14600927,
+          "workload": "purchase-invalidation",
+          "write_ack": 53007664
+        },
+        "b6be0f10-776c-417e-8e89-fd8b5f72e2f6": {
+          "cache_released": 2299246,
+          "fenced": 2111633,
+          "kind": "admin",
+          "peer_ack": 15161558,
+          "workload": "admin-invalidation",
+          "write_ack": 51007725
+        },
+        "bc95485d-54da-4278-9b92-8093d395661e": {
+          "cache_released": 2161937,
+          "fenced": 2082232,
+          "kind": "admin",
+          "peer_ack": 13935081,
+          "workload": "admin-invalidation",
+          "write_ack": 50609300
+        },
+        "bec3609c-380a-466d-8f58-da96997314cd": {
+          "cache_released": 2358949,
+          "fenced": 3880745,
+          "kind": "buy",
+          "peer_ack": 13638663,
+          "workload": "purchase-invalidation",
+          "write_ack": 53889907
+        },
+        "c09c0db8-9bc3-4482-a82d-274965c609e8": {
+          "cache_released": 2415854,
+          "fenced": 2502859,
+          "kind": "buy",
+          "peer_ack": 15086257,
+          "workload": "purchase-invalidation",
+          "write_ack": 50598511
+        },
+        "c342f4a9-4a85-4aa1-9d35-fd33cf541ac5": {
+          "cache_released": 2944186,
+          "fenced": 2862281,
+          "kind": "buy",
+          "peer_ack": 18469968,
+          "workload": "purchase-invalidation",
+          "write_ack": 55642018
+        },
+        "c477a2a5-b838-44ca-9347-7307adb30557": {
+          "cache_released": 1989826,
+          "fenced": 1884519,
+          "kind": "admin",
+          "peer_ack": 12013960,
+          "workload": "admin-invalidation",
+          "write_ack": 48512667
+        },
+        "d0ae6732-0c52-4533-a505-9ce7724b2611": {
+          "cache_released": 2671270,
+          "fenced": 2781276,
+          "kind": "buy",
+          "peer_ack": 16716661,
+          "workload": "purchase-invalidation",
+          "write_ack": 55092396
+        },
+        "d25e729e-9dee-4f2a-a6a4-a25404ea4533": {
+          "cache_released": 2874782,
+          "fenced": 2437254,
+          "kind": "admin",
+          "peer_ack": 13298041,
+          "workload": "admin-invalidation",
+          "write_ack": 49376422
+        },
+        "d2f8ec54-283b-4bc2-bbe4-571a94609c5d": {
+          "cache_released": 2926385,
+          "fenced": 2901183,
+          "kind": "buy",
+          "peer_ack": 16592449,
+          "workload": "purchase-invalidation",
+          "write_ack": 59119837
+        },
+        "d37569d4-8b5f-45c6-8757-96e111a514ae": {
+          "cache_released": 2362850,
+          "fenced": 2393251,
+          "kind": "admin",
+          "peer_ack": 14509317,
+          "workload": "admin-invalidation",
+          "write_ack": 51827477
+        },
+        "d484c413-4fee-4d4f-b776-76e9104c31a1": {
+          "cache_released": 2456156,
+          "fenced": 2194739,
+          "kind": "admin",
+          "peer_ack": 12206672,
+          "workload": "admin-invalidation",
+          "write_ack": 48521168
+        },
+        "d79f575c-4618-459e-9c1a-abfe2ef7e4d4": {
+          "cache_released": 2624466,
+          "fenced": 2820279,
+          "kind": "buy",
+          "peer_ack": 14851943,
+          "workload": "purchase-invalidation",
+          "write_ack": 50781422
+        },
+        "dc4efb6e-4041-4b31-9a11-9d8fe3f8b799": {
+          "cache_released": 2363750,
+          "fenced": 2502259,
+          "kind": "buy",
+          "peer_ack": 13844678,
+          "workload": "purchase-invalidation",
+          "write_ack": 49619249
+        },
+        "e0f62df4-ad16-4562-8a33-9805a7581e81": {
+          "cache_released": 2054630,
+          "fenced": 2597864,
+          "kind": "buy",
+          "peer_ack": 14672027,
+          "workload": "purchase-invalidation",
+          "write_ack": 53793401
+        },
+        "e5f7493b-7a6f-435a-9671-0a09690c47ca": {
+          "cache_released": 3491322,
+          "fenced": 2647368,
+          "kind": "buy",
+          "peer_ack": 12016963,
+          "workload": "purchase-invalidation",
+          "write_ack": 47119791
+        },
+        "eabf4c24-80df-4117-a21d-2a0eaa331907": {
+          "cache_released": 2280145,
+          "fenced": 2537661,
+          "kind": "buy",
+          "peer_ack": 14190400,
+          "workload": "purchase-invalidation",
+          "write_ack": 50649714
+        },
+        "f465ae40-1cde-4eef-a1eb-c540d519a6cf": {
+          "cache_released": 2857481,
+          "fenced": 3057194,
+          "kind": "buy",
+          "peer_ack": 12750009,
+          "workload": "purchase-invalidation",
+          "write_ack": 53357786
+        },
+        "f65f576d-6159-44c3-82ab-a46978ce1404": {
+          "cache_released": 2594564,
+          "fenced": 2607965,
+          "kind": "buy",
+          "peer_ack": 12622101,
+          "workload": "purchase-invalidation",
+          "write_ack": 47851137
+        }
+      },
+      "finalDatabase": {
+        "books": [
+          [
+            1,
+            "How to get a good grade in DOS in 40 minutes a day.",
+            "distributed systems",
+            10,
+            40.0,
+            0
+          ],
+          [
+            2,
+            "RPCs for Noobs.",
+            "distributed systems",
+            909,
+            50.0,
+            92
+          ],
+          [
+            3,
+            "Xen and the Art of Surviving Undergraduate School.",
+            "undergraduate school",
+            947,
+            45.0,
+            54
+          ],
+          [
+            4,
+            "Cooking for the Impatient Undergrad.",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ],
+          [
+            5,
+            "How to finish Project 3 on time",
+            "distributed systems",
+            947,
+            53.75,
+            89
+          ],
+          [
+            6,
+            "Why theory classes are so hard.",
+            "undergraduate school",
+            7,
+            40.0,
+            0
+          ],
+          [
+            7,
+            "Spring in the Pioneer Valley",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ]
+        ],
+        "catalogAborted": 0,
+        "catalogCommitted": 235,
+        "catalogStates": {
+          "DONE": 235
+        },
+        "duplicateLogicalOrders": 0,
+        "integrity": {
+          "catalog-1": "ok",
+          "catalog-2": "ok",
+          "order-1": "ok",
+          "order-2": "ok"
+        },
+        "logicalOrders": 197,
+        "orderStates": [
+          {
+            "SUCCEEDED": 197
+          },
+          {
+            "APPLIED": 197
+          }
+        ],
+        "ordersByBook": {
+          "2": 91,
+          "3": 53,
+          "5": 53
+        },
+        "replicaAgreement": true
+      },
+      "initialInventory": 1000,
+      "mode": "on",
+      "project": "bazar-p8-perf-on-2-b4e0b3cc",
+      "purchaseReconciliation": {
+        "200": 7
+      },
+      "repetition": 2,
+      "workloads": [
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 7914901,
+            "backendRequests": 1,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 34,
+            "insertions": 1,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 1,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "warmup",
+          "window_ns": 145963300
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "measure",
+          "window_ns": 941634300
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 23505787,
+            "backendRequests": 2,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 33,
+            "insertions": 2,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 2,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "warmup",
+          "window_ns": 99684900
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "measure",
+          "window_ns": 781652300
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "warmup",
+          "window_ns": 357117200
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "measure",
+          "window_ns": 2780730300
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 759747,
+            "invalidations": 35,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "warmup",
+          "window_ns": 5417970500
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 2223141,
+            "invalidations": 100,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "measure",
+          "window_ns": 14377280700
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 81161399,
+            "backendRequests": 7,
+            "coordinationRejections": 3,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 18,
+            "insertions": 7,
+            "invalidationNanos": 146710,
+            "invalidations": 4,
+            "misses": 7,
+            "staleResponses": 0
+          },
+          "name": "W5",
+          "phase": "warmup",
+          "window_ns": 528552500
+        },
+        {
+          "cache_entries": 2,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 231140797,
+            "backendRequests": 14,
+            "coordinationRejections": 16,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 50,
+            "insertions": 13,
+            "invalidationNanos": 396623,
+            "invalidations": 16,
+            "misses": 14,
+            "staleResponses": 1
+          },
+          "name": "W5",
+          "phase": "measure",
+          "window_ns": 1621757900
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 5922476,
+            "backendRequests": 1,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 34,
+            "insertions": 1,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 1,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 79574600
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 705814900
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 35,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 20353500
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 201433200
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 35,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 20181400
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 159162600
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 29441170,
+            "backendRequests": 6,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 14,
+            "insertions": 6,
+            "invalidationNanos": 104409,
+            "invalidations": 5,
+            "misses": 6,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "warmup",
+          "window_ns": 997054800
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 137905940,
+            "backendRequests": 30,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 90,
+            "insertions": 30,
+            "invalidationNanos": 676443,
+            "invalidations": 30,
+            "misses": 30,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "measure",
+          "window_ns": 4824750700
+        },
+        {
+          "cache_entries": 2,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 24517449,
+            "backendRequests": 6,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 14,
+            "insertions": 6,
+            "invalidationNanos": 113108,
+            "invalidations": 5,
+            "misses": 6,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "warmup",
+          "window_ns": 1109616700
+        },
+        {
+          "cache_entries": 2,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 128021832,
+            "backendRequests": 30,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 90,
+            "insertions": 30,
+            "invalidationNanos": 739446,
+            "invalidations": 30,
+            "misses": 30,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "measure",
+          "window_ns": 6349072700
+        }
+      ]
+    },
+    {
+      "callbackTimings": {
+        "02d9b510-93ef-41b1-a06e-8a9bcf234f47": {
+          "cache_released": 2706277,
+          "fenced": 2448461,
+          "kind": "admin",
+          "peer_ack": 20184524,
+          "workload": "admin-invalidation",
+          "write_ack": 78919378
+        },
+        "09c135c3-897a-4fcb-9ca9-0ea38c28f474": {
+          "cache_released": 2693277,
+          "fenced": 2648073,
+          "kind": "buy",
+          "peer_ack": 21736327,
+          "workload": "purchase-invalidation",
+          "write_ack": 78346944
+        },
+        "148c1c23-7dae-4dfe-bf0b-622373005b79": {
+          "cache_released": 2103938,
+          "fenced": 1974930,
+          "kind": "admin",
+          "peer_ack": 20472443,
+          "workload": "admin-invalidation",
+          "write_ack": 76103094
+        },
+        "169c714d-9efb-43c1-909c-a674067db7e1": {
+          "cache_released": 2843486,
+          "fenced": 3115804,
+          "kind": "buy",
+          "peer_ack": 22179256,
+          "workload": "purchase-invalidation",
+          "write_ack": 84521250
+        },
+        "2079e260-24a5-4921-8243-bfb315056a65": {
+          "cache_released": 2917092,
+          "fenced": 3915457,
+          "kind": "buy",
+          "peer_ack": 26192020,
+          "workload": "purchase-invalidation",
+          "write_ack": 99709047
+        },
+        "20a7950e-a485-4446-a1fe-aeae5b4984ad": {
+          "cache_released": 2818285,
+          "fenced": 2569569,
+          "kind": "buy",
+          "peer_ack": 22325566,
+          "workload": "purchase-invalidation",
+          "write_ack": 86511381
+        },
+        "22d9c3a3-e320-44f0-8cea-217df0d94c67": {
+          "cache_released": 5100435,
+          "fenced": 4774614,
+          "kind": "buy",
+          "peer_ack": 39440189,
+          "workload": "purchase-invalidation",
+          "write_ack": 133795385
+        },
+        "27086ecd-4fed-414b-8cfa-170d905c800a": {
+          "cache_released": 2578169,
+          "fenced": 2806284,
+          "kind": "buy",
+          "peer_ack": 25037044,
+          "workload": "purchase-invalidation",
+          "write_ack": 83416877
+        },
+        "2ad40e10-0910-44f9-85f8-03d71e597acf": {
+          "cache_released": 2680076,
+          "fenced": 2385156,
+          "kind": "admin",
+          "peer_ack": 21697723,
+          "workload": "admin-invalidation",
+          "write_ack": 82401807
+        },
+        "2de6e05c-eea1-4db0-be23-60fcf1687e48": {
+          "cache_released": 3660241,
+          "fenced": 2219446,
+          "kind": "admin",
+          "peer_ack": 21375204,
+          "workload": "admin-invalidation",
+          "write_ack": 83547790
+        },
+        "2e81e1e1-5c3c-4818-9e56-f2bcff4d0127": {
+          "cache_released": 2270349,
+          "fenced": 2098837,
+          "kind": "admin",
+          "peer_ack": 21084783,
+          "workload": "admin-invalidation",
+          "write_ack": 88443803
+        },
+        "2fbaaa54-24f2-4931-b970-25743a899de9": {
+          "cache_released": 2829385,
+          "fenced": 2015733,
+          "kind": "admin",
+          "peer_ack": 20543448,
+          "workload": "admin-invalidation",
+          "write_ack": 78350241
+        },
+        "3236e736-2493-4ec9-8749-f8b593d03e5c": {
+          "cache_released": 2917192,
+          "fenced": 3517731,
+          "kind": "buy",
+          "peer_ack": 23634152,
+          "workload": "purchase-invalidation",
+          "write_ack": 93107314
+        },
+        "3973ea44-3ed6-41a6-9418-45b23645d0d1": {
+          "cache_released": 2226846,
+          "fenced": 1871923,
+          "kind": "admin",
+          "peer_ack": 20535148,
+          "workload": "admin-invalidation",
+          "write_ack": 80470480
+        },
+        "3b1fff54-662e-4d24-9ea3-028004e9ea70": {
+          "cache_released": 2915591,
+          "fenced": 2772282,
+          "kind": "buy",
+          "peer_ack": 21390904,
+          "workload": "purchase-invalidation",
+          "write_ack": 81573456
+        },
+        "410453ca-c3f5-49cf-a017-65aff3639524": {
+          "cache_released": 2368455,
+          "fenced": 1976429,
+          "kind": "admin",
+          "peer_ack": 21230093,
+          "workload": "admin-invalidation",
+          "write_ack": 80164660
+        },
+        "41d16fa7-4387-49ce-99e4-ddcd995f3de9": {
+          "cache_released": 2611472,
+          "fenced": 2617572,
+          "kind": "buy",
+          "peer_ack": 20960176,
+          "workload": "purchase-invalidation",
+          "write_ack": 79484019
+        },
+        "4d7777f7-5acf-46d0-970d-21c22a2a633f": {
+          "cache_released": 2285050,
+          "fenced": 2190344,
+          "kind": "admin",
+          "peer_ack": 21038180,
+          "workload": "admin-invalidation",
+          "write_ack": 81068919
+        },
+        "5270c80d-be1b-45fa-818b-bce8f00a8a93": {
+          "cache_released": 2562468,
+          "fenced": 2292051,
+          "kind": "admin",
+          "peer_ack": 21837533,
+          "workload": "admin-invalidation",
+          "write_ack": 91672815
+        },
+        "58b9a919-f082-416b-8b02-dd450c82a9f1": {
+          "cache_released": 2534766,
+          "fenced": 3257013,
+          "kind": "buy",
+          "peer_ack": 24763726,
+          "workload": "purchase-invalidation",
+          "write_ack": 88752927
+        },
+        "65fc80a5-1f5f-4deb-945f-daf92e2e4ebf": {
+          "cache_released": 3091903,
+          "fenced": 3460227,
+          "kind": "buy",
+          "peer_ack": 18477913,
+          "workload": "purchase-invalidation",
+          "write_ack": 80247969
+        },
+        "68ac5949-105f-493a-8552-7832a08af090": {
+          "cache_released": 2844586,
+          "fenced": 2693677,
+          "kind": "buy",
+          "peer_ack": 22032746,
+          "workload": "purchase-invalidation",
+          "write_ack": 88296898
+        },
+        "6c7b7969-09f4-4c6b-a081-2c9a8967a516": {
+          "cache_released": 2406158,
+          "fenced": 2468262,
+          "kind": "buy",
+          "peer_ack": 20281732,
+          "workload": "purchase-invalidation",
+          "write_ack": 77662000
+        },
+        "71097601-9971-43ff-8e00-06dda0fe8039": {
+          "cache_released": 2409058,
+          "fenced": 2922692,
+          "kind": "admin",
+          "peer_ack": 21495410,
+          "workload": "admin-invalidation",
+          "write_ack": 83623187
+        },
+        "7edc4eea-c2a8-4adf-98d5-0f30d3cf7da4": {
+          "cache_released": 3434325,
+          "fenced": 2897990,
+          "kind": "buy",
+          "peer_ack": 23527745,
+          "workload": "purchase-invalidation",
+          "write_ack": 89594683
+        },
+        "89067b9e-f76c-4e32-90a4-573119bc36ef": {
+          "cache_released": 2597170,
+          "fenced": 3405923,
+          "kind": "buy",
+          "peer_ack": 21826633,
+          "workload": "purchase-invalidation",
+          "write_ack": 90756559
+        },
+        "896e27dd-80da-4e28-bf7f-dc1169d3ea0a": {
+          "cache_released": 2721979,
+          "fenced": 2686277,
+          "kind": "buy",
+          "peer_ack": 26510141,
+          "workload": "purchase-invalidation",
+          "write_ack": 91795627
+        },
+        "8c29d1dd-8387-4dbe-8a6e-2b25b4e348f3": {
+          "cache_released": 2393557,
+          "fenced": 4487395,
+          "kind": "admin",
+          "peer_ack": 21107485,
+          "workload": "admin-invalidation",
+          "write_ack": 85625718
+        },
+        "8e1e3b8b-dc58-483c-91b9-ee51cf696912": {
+          "cache_released": 2703677,
+          "fenced": 2713078,
+          "kind": "buy",
+          "peer_ack": 22724992,
+          "workload": "purchase-invalidation",
+          "write_ack": 84347738
+        },
+        "8fb37cb2-3e85-4f2b-9fd6-e152be5c6620": {
+          "cache_released": 3017898,
+          "fenced": 3368521,
+          "kind": "buy",
+          "peer_ack": 24935037,
+          "workload": "purchase-invalidation",
+          "write_ack": 87732760
+        },
+        "911d097f-da2b-44f7-94b1-83b54c9f37e5": {
+          "cache_released": 2448361,
+          "fenced": 2290150,
+          "kind": "admin",
+          "peer_ack": 22285363,
+          "workload": "admin-invalidation",
+          "write_ack": 90706051
+        },
+        "977a6ff6-67ba-4bcc-bf63-e57d9f1eb11c": {
+          "cache_released": 2574669,
+          "fenced": 2476163,
+          "kind": "admin",
+          "peer_ack": 21965441,
+          "workload": "admin-invalidation",
+          "write_ack": 88316494
+        },
+        "9929f1c3-e0b8-42ee-9107-c7f20301fe8b": {
+          "cache_released": 2671475,
+          "fenced": 2437160,
+          "kind": "admin",
+          "peer_ack": 20372537,
+          "workload": "admin-invalidation",
+          "write_ack": 79878941
+        },
+        "9af43428-5c84-4736-abfc-399fd3a489d6": {
+          "cache_released": 3024199,
+          "fenced": 2661174,
+          "kind": "admin",
+          "peer_ack": 23357233,
+          "workload": "admin-invalidation",
+          "write_ack": 100304281
+        },
+        "a1eae68e-b095-4549-aa68-9eaf4178e011": {
+          "cache_released": 2824085,
+          "fenced": 4347285,
+          "kind": "admin",
+          "peer_ack": 23866366,
+          "workload": "admin-invalidation",
+          "write_ack": 103612398
+        },
+        "a9e26eb8-f4a8-4209-8ce4-d376570280e7": {
+          "cache_released": 2765881,
+          "fenced": 2985296,
+          "kind": "buy",
+          "peer_ack": 24066881,
+          "workload": "purchase-invalidation",
+          "write_ack": 93435635
+        },
+        "af821040-2bea-4ded-bb7f-5a4054d00144": {
+          "cache_released": 2925092,
+          "fenced": 2772082,
+          "kind": "buy",
+          "peer_ack": 27404799,
+          "workload": "purchase-invalidation",
+          "write_ack": 90929171
+        },
+        "afabb9ad-7904-4863-9acd-360d9d0adcf4": {
+          "cache_released": 2954194,
+          "fenced": 2790684,
+          "kind": "buy",
+          "peer_ack": 18094688,
+          "workload": "purchase-invalidation",
+          "write_ack": 88542213
+        },
+        "b169f289-4851-4c5f-b4bc-a380424cee70": {
+          "cache_released": 2386157,
+          "fenced": 2758081,
+          "kind": "admin",
+          "peer_ack": 21537415,
+          "workload": "admin-invalidation",
+          "write_ack": 86197864
+        },
+        "b2095bd5-a408-4870-8c89-49a24e510356": {
+          "cache_released": 2573369,
+          "fenced": 3028498,
+          "kind": "buy",
+          "peer_ack": 23685556,
+          "workload": "purchase-invalidation",
+          "write_ack": 93992972
+        },
+        "b7fa5a4e-7bea-4aea-ac8d-697dde686527": {
+          "cache_released": 3503929,
+          "fenced": 2237747,
+          "kind": "admin",
+          "peer_ack": 21347701,
+          "workload": "admin-invalidation",
+          "write_ack": 82794332
+        },
+        "b9442e63-b7de-445b-b646-d0bae55a8c37": {
+          "cache_released": 2916692,
+          "fenced": 2985396,
+          "kind": "buy",
+          "peer_ack": 23109118,
+          "workload": "purchase-invalidation",
+          "write_ack": 86161257
+        },
+        "c757accb-dfd0-434d-ba6d-a4fec82d4d1d": {
+          "cache_released": 2680676,
+          "fenced": 2286950,
+          "kind": "admin",
+          "peer_ack": 20455842,
+          "workload": "admin-invalidation",
+          "write_ack": 80327270
+        },
+        "c81e17c1-9467-4b1b-9d30-ae09a4791c8e": {
+          "cache_released": 2741380,
+          "fenced": 3103604,
+          "kind": "buy",
+          "peer_ack": 21698224,
+          "workload": "purchase-invalidation",
+          "write_ack": 84783067
+        },
+        "ca668532-9f54-4afb-b85e-e5b711f67b44": {
+          "cache_released": 2709978,
+          "fenced": 2796383,
+          "kind": "buy",
+          "peer_ack": 24096982,
+          "workload": "purchase-invalidation",
+          "write_ack": 86010947
+        },
+        "cae3a898-b9ca-4629-ab2e-8f44a052e4ec": {
+          "cache_released": 2826585,
+          "fenced": 2002831,
+          "kind": "admin",
+          "peer_ack": 22492076,
+          "workload": "admin-invalidation",
+          "write_ack": 93836757
+        },
+        "cc8f50d8-f7a1-4afe-b175-8cb1a745aac7": {
+          "cache_released": 2870588,
+          "fenced": 2301651,
+          "kind": "buy",
+          "peer_ack": 20819867,
+          "workload": "purchase-invalidation",
+          "write_ack": 88918138
+        },
+        "cca931f7-d933-47fb-acab-69eb5785d1c9": {
+          "cache_released": 3512630,
+          "fenced": 2246047,
+          "kind": "admin",
+          "peer_ack": 21100484,
+          "workload": "admin-invalidation",
+          "write_ack": 83972710
+        },
+        "cf5bc558-3d07-4626-b02c-eba100bda8f6": {
+          "cache_released": 2870188,
+          "fenced": 2314952,
+          "kind": "admin",
+          "peer_ack": 20971776,
+          "workload": "admin-invalidation",
+          "write_ack": 81807267
+        },
+        "d16fdfb3-6935-4d37-8bbb-30ca18db47cb": {
+          "cache_released": 2315452,
+          "fenced": 2275750,
+          "kind": "admin",
+          "peer_ack": 21122286,
+          "workload": "admin-invalidation",
+          "write_ack": 86687688
+        },
+        "d6c34cbd-7033-40f1-8ced-8d04b3bccf02": {
+          "cache_released": 2567468,
+          "fenced": 2723879,
+          "kind": "admin",
+          "peer_ack": 21060082,
+          "workload": "admin-invalidation",
+          "write_ack": 89603979
+        },
+        "d9880ccb-3f1a-4d31-b272-8a0d2af90c9f": {
+          "cache_released": 2769582,
+          "fenced": 3106103,
+          "kind": "admin",
+          "peer_ack": 23126017,
+          "workload": "admin-invalidation",
+          "write_ack": 86609083
+        },
+        "db6bf434-d988-40a4-a376-b0d09f1273a1": {
+          "cache_released": 2601170,
+          "fenced": 2107538,
+          "kind": "admin",
+          "peer_ack": 21805230,
+          "workload": "admin-invalidation",
+          "write_ack": 90994770
+        },
+        "de56efbe-94c2-4c42-ace1-319b1d1a887f": {
+          "cache_released": 3098503,
+          "fenced": 2764382,
+          "kind": "buy",
+          "peer_ack": 29598643,
+          "workload": "purchase-invalidation",
+          "write_ack": 96046907
+        },
+        "e8957c1c-8a3d-4f5f-9eee-7aadc4b8d6ca": {
+          "cache_released": 2914892,
+          "fenced": 2720879,
+          "kind": "buy",
+          "peer_ack": 22230859,
+          "workload": "purchase-invalidation",
+          "write_ack": 84930076
+        },
+        "e9ef3136-8f54-4e75-a4a3-3303bb0b94fd": {
+          "cache_released": 3012598,
+          "fenced": 3434625,
+          "kind": "buy",
+          "peer_ack": 22991209,
+          "workload": "purchase-invalidation",
+          "write_ack": 83386875
+        },
+        "f31df0dc-dc1e-4afd-b664-7a2a6125c80c": {
+          "cache_released": 4323984,
+          "fenced": 3957460,
+          "kind": "buy",
+          "peer_ack": 32531536,
+          "workload": "purchase-invalidation",
+          "write_ack": 103121570
+        },
+        "f597544f-b5ac-44d0-9bdf-41c32cc557f0": {
+          "cache_released": 2805184,
+          "fenced": 2515865,
+          "kind": "admin",
+          "peer_ack": 23831164,
+          "workload": "admin-invalidation",
+          "write_ack": 91317691
+        },
+        "f6052354-9ea1-464d-bd2e-e469e0d5f98c": {
+          "cache_released": 2544668,
+          "fenced": 1983730,
+          "kind": "admin",
+          "peer_ack": 21055283,
+          "workload": "admin-invalidation",
+          "write_ack": 83137463
+        },
+        "fdbb2aba-efa6-4482-ad78-c904ff94b27b": {
+          "cache_released": 2732580,
+          "fenced": 2388757,
+          "kind": "admin",
+          "peer_ack": 21629619,
+          "workload": "admin-invalidation",
+          "write_ack": 93820456
+        }
+      },
+      "finalDatabase": {
+        "books": [
+          [
+            1,
+            "How to get a good grade in DOS in 40 minutes a day.",
+            "distributed systems",
+            10,
+            40.0,
+            0
+          ],
+          [
+            2,
+            "RPCs for Noobs.",
+            "distributed systems",
+            921,
+            50.0,
+            80
+          ],
+          [
+            3,
+            "Xen and the Art of Surviving Undergraduate School.",
+            "undergraduate school",
+            930,
+            45.0,
+            71
+          ],
+          [
+            4,
+            "Cooking for the Impatient Undergrad.",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ],
+          [
+            5,
+            "How to finish Project 3 on time",
+            "distributed systems",
+            952,
+            53.75,
+            84
+          ],
+          [
+            6,
+            "Why theory classes are so hard.",
+            "undergraduate school",
+            7,
+            40.0,
+            0
+          ],
+          [
+            7,
+            "Spring in the Pioneer Valley",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ]
+        ],
+        "catalogAborted": 0,
+        "catalogCommitted": 235,
+        "catalogStates": {
+          "DONE": 235
+        },
+        "duplicateLogicalOrders": 0,
+        "integrity": {
+          "catalog-1": "ok",
+          "catalog-2": "ok",
+          "order-1": "ok",
+          "order-2": "ok"
+        },
+        "logicalOrders": 197,
+        "orderStates": [
+          {
+            "SUCCEEDED": 197
+          },
+          {
+            "APPLIED": 197
+          }
+        ],
+        "ordersByBook": {
+          "2": 79,
+          "3": 70,
+          "5": 48
+        },
+        "replicaAgreement": true
+      },
+      "initialInventory": 1000,
+      "mode": "on",
+      "project": "bazar-p8-perf-on-3-629b3b93",
+      "purchaseReconciliation": {
+        "200": 5
+      },
+      "repetition": 3,
+      "workloads": [
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 8627531,
+            "backendRequests": 1,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 34,
+            "insertions": 1,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 1,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "warmup",
+          "window_ns": 108238100
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "measure",
+          "window_ns": 855141200
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 22800830,
+            "backendRequests": 2,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 33,
+            "insertions": 2,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 2,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "warmup",
+          "window_ns": 191992300
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "measure",
+          "window_ns": 608557300
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "warmup",
+          "window_ns": 364865600
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "measure",
+          "window_ns": 2821846400
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 681060,
+            "invalidations": 35,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "warmup",
+          "window_ns": 5705327600
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 2258553,
+            "invalidations": 100,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "measure",
+          "window_ns": 21666671900
+        },
+        {
+          "cache_entries": 2,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 69958984,
+            "backendRequests": 7,
+            "coordinationRejections": 6,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 15,
+            "insertions": 7,
+            "invalidationNanos": 145609,
+            "invalidations": 5,
+            "misses": 7,
+            "staleResponses": 0
+          },
+          "name": "W5",
+          "phase": "warmup",
+          "window_ns": 1042890200
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 236870067,
+            "backendRequests": 12,
+            "coordinationRejections": 21,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 47,
+            "insertions": 12,
+            "invalidationNanos": 374926,
+            "invalidations": 17,
+            "misses": 12,
+            "staleResponses": 0
+          },
+          "name": "W5",
+          "phase": "measure",
+          "window_ns": 2997976800
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 10685716,
+            "backendRequests": 2,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 33,
+            "insertions": 2,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 2,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 98816300
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 708325300
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 35,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 21097300
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 227653800
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 35,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 20124600
+        },
+        {
+          "cache_entries": 3,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 300,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 168280300
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 30635947,
+            "backendRequests": 6,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 14,
+            "insertions": 6,
+            "invalidationNanos": 92906,
+            "invalidations": 5,
+            "misses": 6,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "warmup",
+          "window_ns": 1352080900
+        },
+        {
+          "cache_entries": 1,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 148734568,
+            "backendRequests": 30,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 90,
+            "insertions": 30,
+            "invalidationNanos": 728047,
+            "invalidations": 30,
+            "misses": 30,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "measure",
+          "window_ns": 7845934900
+        },
+        {
+          "cache_entries": 2,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 27871229,
+            "backendRequests": 6,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 14,
+            "insertions": 6,
+            "invalidationNanos": 120007,
+            "invalidations": 5,
+            "misses": 6,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "warmup",
+          "window_ns": 1322221600
+        },
+        {
+          "cache_entries": 2,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 133677770,
+            "backendRequests": 30,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 90,
+            "insertions": 30,
+            "invalidationNanos": 752652,
+            "invalidations": 30,
+            "misses": 30,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "measure",
+          "window_ns": 7487528700
+        }
+      ]
+    },
+    {
+      "callbackTimings": {
+        "01cdf329-0330-49d4-a0a4-1a288da4b791": {
+          "cache_released": 2485257,
+          "fenced": 2041328,
+          "kind": "admin",
+          "peer_ack": 13188132,
+          "workload": "admin-invalidation",
+          "write_ack": 47897521
+        },
+        "04c84d6a-a3c7-45e2-b218-37c364fcc5e6": {
+          "cache_released": 3298508,
+          "fenced": 2103633,
+          "kind": "admin",
+          "peer_ack": 12892013,
+          "workload": "admin-invalidation",
+          "write_ack": 50007454
+        },
+        "07aea55c-7dff-4a22-9180-ad8090f079f9": {
+          "cache_released": 2146436,
+          "fenced": 1994725,
+          "kind": "admin",
+          "peer_ack": 12948817,
+          "workload": "admin-invalidation",
+          "write_ack": 49441918
+        },
+        "0e1bd93c-e576-4fb1-a4f9-9c03fbd8cc37": {
+          "cache_released": 2161437,
+          "fenced": 2491957,
+          "kind": "admin",
+          "peer_ack": 12033159,
+          "workload": "admin-invalidation",
+          "write_ack": 48065932
+        },
+        "1692c10d-ec08-4a56-8789-06021a189d40": {
+          "cache_released": 2939595,
+          "fenced": 2649977,
+          "kind": "buy",
+          "peer_ack": 12156810,
+          "workload": "purchase-invalidation",
+          "write_ack": 50105438
+        },
+        "1cb2035f-efa8-4b5d-a94b-ce8fa98401ae": {
+          "cache_released": 2381550,
+          "fenced": 2032928,
+          "kind": "admin",
+          "peer_ack": 12001957,
+          "workload": "admin-invalidation",
+          "write_ack": 44297494
+        },
+        "1f3e73af-610c-4a16-b18f-5e421e839e7c": {
+          "cache_released": 2714871,
+          "fenced": 2203038,
+          "kind": "admin",
+          "peer_ack": 13195333,
+          "workload": "admin-invalidation",
+          "write_ack": 52095186
+        },
+        "201a6750-3652-40d6-b83c-276b6bd64753": {
+          "cache_released": 5238749,
+          "fenced": 4290986,
+          "kind": "buy",
+          "peer_ack": 19112674,
+          "workload": "purchase-invalidation",
+          "write_ack": 75347220
+        },
+        "24cfa219-1ba2-4dbe-99b7-f6cb0706538b": {
+          "cache_released": 2964698,
+          "fenced": 2317954,
+          "kind": "buy",
+          "peer_ack": 12088106,
+          "workload": "purchase-invalidation",
+          "write_ack": 44239048
+        },
+        "26f14e37-eb61-4316-9c44-d1e31016151a": {
+          "cache_released": 2521668,
+          "fenced": 2360457,
+          "kind": "admin",
+          "peer_ack": 12337622,
+          "workload": "admin-invalidation",
+          "write_ack": 45201012
+        },
+        "275bb62d-ad85-41de-87e0-9555ccf34243": {
+          "cache_released": 2635366,
+          "fenced": 2220740,
+          "kind": "admin",
+          "peer_ack": 11699038,
+          "workload": "admin-invalidation",
+          "write_ack": 47820316
+        },
+        "27839342-752c-4966-8c19-9f668f6438c9": {
+          "cache_released": 2392851,
+          "fenced": 2234341,
+          "kind": "admin",
+          "peer_ack": 11983256,
+          "workload": "admin-invalidation",
+          "write_ack": 51535751
+        },
+        "31044280-8599-4ef8-9d80-6fa9f98b758c": {
+          "cache_released": 2477065,
+          "fenced": 2340956,
+          "kind": "buy",
+          "peer_ack": 13873025,
+          "workload": "purchase-invalidation",
+          "write_ack": 50173943
+        },
+        "38be694f-63cf-4c85-9723-72079d061d1c": {
+          "cache_released": 2806087,
+          "fenced": 2635676,
+          "kind": "buy",
+          "peer_ack": 13235781,
+          "workload": "purchase-invalidation",
+          "write_ack": 49745915
+        },
+        "38cb08d5-13ff-4a9c-a8e3-54ed04b92ecf": {
+          "cache_released": 2209240,
+          "fenced": 2005727,
+          "kind": "admin",
+          "peer_ack": 11577330,
+          "workload": "admin-invalidation",
+          "write_ack": 48054531
+        },
+        "3ac61c52-2a33-4d33-9c15-a158c186e710": {
+          "cache_released": 2274144,
+          "fenced": 2436254,
+          "kind": "admin",
+          "peer_ack": 11875349,
+          "workload": "admin-invalidation",
+          "write_ack": 48087233
+        },
+        "426b3cf9-ead0-43bf-99ce-cbb8be9b8f54": {
+          "cache_released": 2823278,
+          "fenced": 2275743,
+          "kind": "admin",
+          "peer_ack": 11691937,
+          "workload": "admin-invalidation",
+          "write_ack": 44490906
+        },
+        "43faad6e-5b50-444a-ab8d-c3b381420c95": {
+          "cache_released": 3594839,
+          "fenced": 2966997,
+          "kind": "buy",
+          "peer_ack": 17457063,
+          "workload": "purchase-invalidation",
+          "write_ack": 58817819
+        },
+        "448e2e98-9cc9-4d8e-bde5-d640d32ddfbb": {
+          "cache_released": 2840589,
+          "fenced": 3610140,
+          "kind": "buy",
+          "peer_ack": 12860057,
+          "workload": "purchase-invalidation",
+          "write_ack": 48654141
+        },
+        "450f90b6-62e6-489d-8e10-65b9840b4560": {
+          "cache_released": 2359257,
+          "fenced": 2360957,
+          "kind": "buy",
+          "peer_ack": 11474064,
+          "workload": "purchase-invalidation",
+          "write_ack": 42950962
+        },
+        "4787de9c-d611-410c-95b1-60f5d1da5066": {
+          "cache_released": 2747884,
+          "fenced": 2761084,
+          "kind": "buy",
+          "peer_ack": 12063704,
+          "workload": "purchase-invalidation",
+          "write_ack": 45385524
+        },
+        "50b78525-b8a5-446e-9995-0aae4662dd82": {
+          "cache_released": 2046129,
+          "fenced": 2263243,
+          "kind": "admin",
+          "peer_ack": 12594194,
+          "workload": "admin-invalidation",
+          "write_ack": 49005791
+        },
+        "669b4206-525f-4941-b5ed-ceed2688dfe1": {
+          "cache_released": 2168137,
+          "fenced": 2203939,
+          "kind": "admin",
+          "peer_ack": 11479724,
+          "workload": "admin-invalidation",
+          "write_ack": 45877594
+        },
+        "689794b6-9a02-4859-a936-26ab14fd2909": {
+          "cache_released": 2843189,
+          "fenced": 2739382,
+          "kind": "buy",
+          "peer_ack": 11924994,
+          "workload": "purchase-invalidation",
+          "write_ack": 44405658
+        },
+        "6a123b7f-2d9a-467e-bf30-a8eb2edb4179": {
+          "cache_released": 2586563,
+          "fenced": 5436443,
+          "kind": "admin",
+          "peer_ack": 15102253,
+          "workload": "admin-invalidation",
+          "write_ack": 56061736
+        },
+        "6b1f0863-d2d7-4c48-a2be-4c3c3f904f64": {
+          "cache_released": 3372025,
+          "fenced": 2929795,
+          "kind": "buy",
+          "peer_ack": 14241749,
+          "workload": "purchase-invalidation",
+          "write_ack": 51758749
+        },
+        "6c70b51f-cf13-47d8-a036-b5ad07d1ed9d": {
+          "cache_released": 2970598,
+          "fenced": 3003200,
+          "kind": "buy",
+          "peer_ack": 12839356,
+          "workload": "purchase-invalidation",
+          "write_ack": 55917226
+        },
+        "6e80d30a-cc4b-4950-b219-12eb72047de3": {
+          "cache_released": 2562962,
+          "fenced": 2206739,
+          "kind": "admin",
+          "peer_ack": 11814345,
+          "workload": "admin-invalidation",
+          "write_ack": 44675818
+        },
+        "75639dd9-aded-4ce1-ba21-09257c46f378": {
+          "cache_released": 2588673,
+          "fenced": 2764484,
+          "kind": "buy",
+          "peer_ack": 13631808,
+          "workload": "purchase-invalidation",
+          "write_ack": 48800352
+        },
+        "76418dac-22b3-437f-a9e2-d1ad3262a6eb": {
+          "cache_released": 2359649,
+          "fenced": 2107333,
+          "kind": "admin",
+          "peer_ack": 15852800,
+          "workload": "admin-invalidation",
+          "write_ack": 51904174
+        },
+        "76ac3355-f46e-4dd9-9cec-3557ec5ca64f": {
+          "cache_released": 2570071,
+          "fenced": 2760984,
+          "kind": "buy",
+          "peer_ack": 11822787,
+          "workload": "purchase-invalidation",
+          "write_ack": 44727180
+        },
+        "797398ae-17bf-4604-849b-8bdb4fcb866b": {
+          "cache_released": 3885759,
+          "fenced": 3220714,
+          "kind": "buy",
+          "peer_ack": 21349322,
+          "workload": "purchase-invalidation",
+          "write_ack": 62290851
+        },
+        "860f96d9-a242-4ac2-a38d-750d45af19f5": {
+          "cache_released": 2803786,
+          "fenced": 2932596,
+          "kind": "buy",
+          "peer_ack": 13230782,
+          "workload": "purchase-invalidation",
+          "write_ack": 53028533
+        },
+        "887ed195-f647-423e-b3a8-846c230bc2a6": {
+          "cache_released": 2558361,
+          "fenced": 1920221,
+          "kind": "admin",
+          "peer_ack": 12809208,
+          "workload": "admin-invalidation",
+          "write_ack": 46223415
+        },
+        "8caa2105-518c-4ea9-b973-e0887c2b24dd": {
+          "cache_released": 2014727,
+          "fenced": 2392151,
+          "kind": "admin",
+          "peer_ack": 11690437,
+          "workload": "admin-invalidation",
+          "write_ack": 45586475
+        },
+        "90a109db-916f-473f-875d-382fef56012d": {
+          "cache_released": 2044429,
+          "fenced": 1935722,
+          "kind": "admin",
+          "peer_ack": 15439573,
+          "workload": "admin-invalidation",
+          "write_ack": 51316737
+        },
+        "93e42866-4f35-4799-ae91-992fd3a3efd3": {
+          "cache_released": 3427329,
+          "fenced": 3920562,
+          "kind": "buy",
+          "peer_ack": 12064003,
+          "workload": "purchase-invalidation",
+          "write_ack": 49582003
+        },
+        "99af8158-9183-4320-9a38-06ebbd5ae837": {
+          "cache_released": 2429854,
+          "fenced": 2417553,
+          "kind": "admin",
+          "peer_ack": 13169331,
+          "workload": "admin-invalidation",
+          "write_ack": 51672259
+        },
+        "a36cd08d-066a-49f8-9105-432cc488210d": {
+          "cache_released": 2731972,
+          "fenced": 2484857,
+          "kind": "admin",
+          "peer_ack": 12550191,
+          "workload": "admin-invalidation",
+          "write_ack": 51128225
+        },
+        "a938abe4-657b-4ac4-97aa-26967f92791f": {
+          "cache_released": 3717934,
+          "fenced": 2203039,
+          "kind": "admin",
+          "peer_ack": 18750483,
+          "workload": "admin-invalidation",
+          "write_ack": 65260816
+        },
+        "b0329ff5-f23d-4016-9e8d-b2d5617c5346": {
+          "cache_released": 2656277,
+          "fenced": 2620775,
+          "kind": "buy",
+          "peer_ack": 11577171,
+          "workload": "purchase-invalidation",
+          "write_ack": 45276017
+        },
+        "b2bb106e-f71c-40e4-8379-de6dcb1f6621": {
+          "cache_released": 2261451,
+          "fenced": 2705580,
+          "kind": "buy",
+          "peer_ack": 11541169,
+          "workload": "purchase-invalidation",
+          "write_ack": 43840321
+        },
+        "b4cc5213-3261-4fd6-b25e-82389dd8c6a9": {
+          "cache_released": 2169637,
+          "fenced": 2243241,
+          "kind": "admin",
+          "peer_ack": 12374981,
+          "workload": "admin-invalidation",
+          "write_ack": 50086959
+        },
+        "b766bdcb-fdd3-4442-b7b9-9c239df56834": {
+          "cache_released": 4527102,
+          "fenced": 2955597,
+          "kind": "buy",
+          "peer_ack": 13783418,
+          "workload": "purchase-invalidation",
+          "write_ack": 55213879
+        },
+        "c10ddce1-c380-4b2e-80ed-28f2bf6d429b": {
+          "cache_released": 2854390,
+          "fenced": 3046703,
+          "kind": "buy",
+          "peer_ack": 12086905,
+          "workload": "purchase-invalidation",
+          "write_ack": 53272349
+        },
+        "c286c366-e216-4ab9-8a3a-77c89055ae65": {
+          "cache_released": 2353557,
+          "fenced": 2230349,
+          "kind": "admin",
+          "peer_ack": 11902393,
+          "workload": "admin-invalidation",
+          "write_ack": 46498198
+        },
+        "c50ca82c-9429-48df-aeac-e7bc6ae78328": {
+          "cache_released": 2594373,
+          "fenced": 2219748,
+          "kind": "admin",
+          "peer_ack": 13056670,
+          "workload": "admin-invalidation",
+          "write_ack": 44699178
+        },
+        "c769bd4e-dab8-48d0-9e43-53e98022087f": {
+          "cache_released": 3086495,
+          "fenced": 2367250,
+          "kind": "admin",
+          "peer_ack": 12780006,
+          "workload": "admin-invalidation",
+          "write_ack": 49943750
+        },
+        "cc4e26c7-e778-4c7b-ae24-a98247e76bde": {
+          "cache_released": 5235849,
+          "fenced": 2976298,
+          "kind": "buy",
+          "peer_ack": 13321787,
+          "workload": "purchase-invalidation",
+          "write_ack": 53676076
+        },
+        "d463e625-92b6-4e39-8cc4-5c8fbe44400c": {
+          "cache_released": 2569572,
+          "fenced": 3069005,
+          "kind": "buy",
+          "peer_ack": 14268551,
+          "workload": "purchase-invalidation",
+          "write_ack": 53183243
+        },
+        "d86c28af-1856-4fa0-bfda-e639ceca7198": {
+          "cache_released": 3227215,
+          "fenced": 2832488,
+          "kind": "buy",
+          "peer_ack": 12935162,
+          "workload": "purchase-invalidation",
+          "write_ack": 47906092
+        },
+        "d8d9d888-25d2-48ee-9105-2010df092588": {
+          "cache_released": 2788276,
+          "fenced": 2198238,
+          "kind": "admin",
+          "peer_ack": 14051286,
+          "workload": "admin-invalidation",
+          "write_ack": 52874335
+        },
+        "dde022c6-2184-41c3-9b5b-5f8a1d1fe6a8": {
+          "cache_released": 2587672,
+          "fenced": 2631275,
+          "kind": "buy",
+          "peer_ack": 12654643,
+          "workload": "purchase-invalidation",
+          "write_ack": 46164875
+        },
+        "debbc7a5-61c0-4bdf-9b6e-3ada19549cd6": {
+          "cache_released": 2422753,
+          "fenced": 2121333,
+          "kind": "admin",
+          "peer_ack": 11704739,
+          "workload": "admin-invalidation",
+          "write_ack": 48682670
+        },
+        "e30fbdb7-80e2-442e-a063-682b459b2aa6": {
+          "cache_released": 2688279,
+          "fenced": 2545870,
+          "kind": "buy",
+          "peer_ack": 14095639,
+          "workload": "purchase-invalidation",
+          "write_ack": 49527800
+        },
+        "e61a26d7-349f-4755-a3f3-6db73804aba5": {
+          "cache_released": 2538369,
+          "fenced": 3341322,
+          "kind": "buy",
+          "peer_ack": 14760383,
+          "workload": "purchase-invalidation",
+          "write_ack": 49523099
+        },
+        "e87312db-d02e-49f6-b5d3-53ca38e983fe": {
+          "cache_released": 2077832,
+          "fenced": 2555261,
+          "kind": "admin",
+          "peer_ack": 13836372,
+          "workload": "admin-invalidation",
+          "write_ack": 52260696
+        },
+        "ee695f27-f223-4ed6-bb88-0ff393095e5f": {
+          "cache_released": 2463765,
+          "fenced": 2952097,
+          "kind": "buy",
+          "peer_ack": 12698646,
+          "workload": "purchase-invalidation",
+          "write_ack": 45484431
+        },
+        "fad72581-0221-457c-8cba-be095112eb39": {
+          "cache_released": 2266952,
+          "fenced": 2508768,
+          "kind": "buy",
+          "peer_ack": 11671277,
+          "workload": "purchase-invalidation",
+          "write_ack": 43512999
+        },
+        "faddffcb-898e-432c-9cf6-b9d6038ec03d": {
+          "cache_released": 2681779,
+          "fenced": 3852357,
+          "kind": "buy",
+          "peer_ack": 14147943,
+          "workload": "purchase-invalidation",
+          "write_ack": 52849621
+        }
+      },
+      "finalDatabase": {
+        "books": [
+          [
+            1,
+            "How to get a good grade in DOS in 40 minutes a day.",
+            "distributed systems",
+            10,
+            40.0,
+            0
+          ],
+          [
+            2,
+            "RPCs for Noobs.",
+            "distributed systems",
+            921,
+            50.0,
+            80
+          ],
+          [
+            3,
+            "Xen and the Art of Surviving Undergraduate School.",
+            "undergraduate school",
+            930,
+            45.0,
+            71
+          ],
+          [
+            4,
+            "Cooking for the Impatient Undergrad.",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ],
+          [
+            5,
+            "How to finish Project 3 on time",
+            "distributed systems",
+            952,
+            53.75,
+            84
+          ],
+          [
+            6,
+            "Why theory classes are so hard.",
+            "undergraduate school",
+            7,
+            40.0,
+            0
+          ],
+          [
+            7,
+            "Spring in the Pioneer Valley",
+            "undergraduate school",
+            8,
+            35.0,
+            0
+          ]
+        ],
+        "catalogAborted": 0,
+        "catalogCommitted": 235,
+        "catalogStates": {
+          "DONE": 235
+        },
+        "duplicateLogicalOrders": 0,
+        "integrity": {
+          "catalog-1": "ok",
+          "catalog-2": "ok",
+          "order-1": "ok",
+          "order-2": "ok"
+        },
+        "logicalOrders": 197,
+        "orderStates": [
+          {
+            "SUCCEEDED": 197
+          },
+          {
+            "APPLIED": 197
+          }
+        ],
+        "ordersByBook": {
+          "2": 79,
+          "3": 70,
+          "5": 48
+        },
+        "replicaAgreement": true
+      },
+      "initialInventory": 1000,
+      "mode": "off",
+      "project": "bazar-p8-perf-off-3-5f8d0a74",
+      "purchaseReconciliation": {
+        "200": 1
+      },
+      "repetition": 3,
+      "workloads": [
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 257720759,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "warmup",
+          "window_ns": 563938600
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 1879749574,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W1",
+          "phase": "measure",
+          "window_ns": 3493514700
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 197693338,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "warmup",
+          "window_ns": 431277800
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 1405225779,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W2",
+          "phase": "measure",
+          "window_ns": 2862742900
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "warmup",
+          "window_ns": 228107400
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W3",
+          "phase": "measure",
+          "window_ns": 1963855400
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 655243,
+            "invalidations": 35,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "warmup",
+          "window_ns": 8541056500
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 0,
+            "backendRequests": 0,
+            "coordinationRejections": 0,
+            "disabledBypasses": 0,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 1872530,
+            "invalidations": 100,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W4",
+          "phase": "measure",
+          "window_ns": 15039600700
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 281645915,
+            "backendRequests": 25,
+            "coordinationRejections": 3,
+            "disabledBypasses": 25,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 133707,
+            "invalidations": 6,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W5",
+          "phase": "warmup",
+          "window_ns": 649500200
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 768227525,
+            "backendRequests": 61,
+            "coordinationRejections": 19,
+            "disabledBypasses": 61,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 550838,
+            "invalidations": 20,
+            "misses": 0,
+            "staleResponses": 3
+          },
+          "name": "W5",
+          "phase": "measure",
+          "window_ns": 1914834500
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 131483888,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 251784900
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 993043249,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 2205089600
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 209037869,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 74600400
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 5,
+          "metrics_delta": {
+            "backendNanos": 1990941219,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 741288300
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 279244156,
+            "backendRequests": 35,
+            "coordinationRejections": 0,
+            "disabledBypasses": 35,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "warmup",
+          "window_ns": 53669200
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 10,
+          "metrics_delta": {
+            "backendNanos": 2713466480,
+            "backendRequests": 300,
+            "coordinationRejections": 0,
+            "disabledBypasses": 300,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 0,
+            "invalidations": 0,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "W6",
+          "phase": "measure",
+          "window_ns": 488754200
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 62446063,
+            "backendRequests": 20,
+            "coordinationRejections": 0,
+            "disabledBypasses": 20,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 103506,
+            "invalidations": 5,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "warmup",
+          "window_ns": 925137500
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 380589658,
+            "backendRequests": 120,
+            "coordinationRejections": 0,
+            "disabledBypasses": 120,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 647444,
+            "invalidations": 30,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "purchase-invalidation",
+          "phase": "measure",
+          "window_ns": 5196169300
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 55104970,
+            "backendRequests": 20,
+            "coordinationRejections": 0,
+            "disabledBypasses": 20,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 106608,
+            "invalidations": 5,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "warmup",
+          "window_ns": 1045609900
+        },
+        {
+          "cache_entries": 0,
+          "concurrency": 1,
+          "metrics_delta": {
+            "backendNanos": 354122367,
+            "backendRequests": 120,
+            "coordinationRejections": 0,
+            "disabledBypasses": 120,
+            "duplicateInvalidations": 0,
+            "evictions": 0,
+            "hits": 0,
+            "insertions": 0,
+            "invalidationNanos": 602337,
+            "invalidations": 30,
+            "misses": 0,
+            "staleResponses": 0
+          },
+          "name": "admin-invalidation",
+          "phase": "measure",
+          "window_ns": 6682416300
+        }
+      ]
+    }
+  ]
+}

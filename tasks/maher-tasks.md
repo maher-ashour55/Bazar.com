@@ -570,25 +570,27 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Average query response time with caching disabled.
-- [ ] Average query response time with caching enabled.
-- [ ] Average purchase response time with caching disabled.
-- [ ] Average purchase response time with caching enabled.
-- [ ] Reproducible workloads.
-- [ ] Consistent test conditions.
-- [ ] Safe database initialization for experiments.
-- [ ] Control warm-up, request mix and stock; use temporary databases or a dedicated Compose project.
+- [x] Average query response time with caching disabled.
+- [x] Average query response time with caching enabled.
+- [x] Average purchase response time with caching disabled.
+- [x] Average purchase response time with caching enabled.
+- [x] Reproducible workloads.
+- [x] Consistent test conditions.
+- [x] Safe database initialization for experiments.
+- [x] Control warm-up, request mix and stock; use temporary databases or a dedicated Compose project.
 
 **Acceptance criteria:**
 
-- [ ] Run a small fixture and verify the same workload, warmup policy, sample counts and initial stock in both cache modes.
-- [ ] Record the test command and observed result for A19; verify the change stays within the listed ownership.
+- [x] Run a small fixture and verify the same workload, warmup policy, sample counts and initial stock in both cache modes.
+- [x] Record the test command and observed result for A19; verify the change stays within the listed ownership.
+
+**Evidence:** [Runner and instructions](../tests/lab2-performance/README.md), [raw paired runs](../docs/performance/raw/runs.json), and [results](../docs/lab2-performance-results.md). Used the actual Docker images for A18 commit `f4039d9` in three paired repetitions with isolated data, fixed workload seeds, complete warm-up/measurement counts and consistency enabled in both cache modes.
 
 **Owned files:** `tests/lab2-performance/`.
 
 **Dependencies:** script development independent; real measurement requires A18.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A20 — Measure invalidation cost and latency of the first subsequent miss
 
@@ -598,24 +600,26 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Measure cache invalidation overhead.
-- [ ] Measure subsequent cache miss latency.
-- [ ] Verify cache consistency after purchases.
-- [ ] Verify cache consistency after stock updates.
-- [ ] Record raw experimental data.
-- [ ] Document measurement methodology.
-- [ ] Separate invalidation ACK overhead from synchronized-write latency; record sample counts and the latency of the first uncached read.
+- [x] Measure cache invalidation overhead.
+- [x] Measure subsequent cache miss latency.
+- [x] Verify cache consistency after purchases.
+- [x] Verify cache consistency after stock updates.
+- [x] Record raw experimental data.
+- [x] Document measurement methodology.
+- [x] Separate invalidation ACK overhead from synchronized-write latency; record sample counts and the latency of the first uncached read.
 
 **Acceptance criteria:**
 
-- [ ] Record ACK timing, first post-write lookup timing and fresh returned values for purchase and admin update cases.
-- [ ] Record the test command and observed result for A20; verify the change stays within the listed ownership.
+- [x] Record ACK timing, first post-write lookup timing and fresh returned values for purchase and admin update cases.
+- [x] Record the test command and observed result for A20; verify the change stays within the listed ownership.
+
+**Evidence:** [Callback and post-invalidation tables](../docs/performance/tables.md#5-consistency-overhead), [raw timings and final databases](../docs/performance/raw/runs.json), and [protocol analysis](../docs/lab2-performance-results.md). Recorded 90 measured purchase cycles and 90 admin cycles per cache mode with separate Catalog ACK timings.
 
 **Owned files:** `tests/lab2-performance/`, `docs/lab2-performance/`.
 
 **Dependencies:** instrumentation independent; actual runs require A18–A19.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ### A21 — Report actual experimental measurements with tables and plots
 
@@ -625,25 +629,27 @@ Catalog writes return book information on success. Preserve integer item IDs, JS
 
 **Tasks:**
 
-- [ ] Execute performance experiments against the integrated system.
-- [ ] Produce actual results tables.
-- [ ] Produce performance graphs.
-- [ ] Calculate caching improvement.
-- [ ] Explain experimental conditions.
-- [ ] Explain limitations.
-- [ ] Store results in the `docs` directory.
-- [ ] Never fabricate measurements.
+- [x] Execute performance experiments against the integrated system.
+- [x] Produce actual results tables.
+- [x] Produce performance graphs.
+- [x] Calculate caching improvement.
+- [x] Explain experimental conditions.
+- [x] Explain limitations.
+- [x] Store results in the `docs` directory.
+- [x] Never fabricate measurements.
 
 **Acceptance criteria:**
 
-- [ ] Recompute means and improvement from raw samples; verify labels, units and workload conditions.
-- [ ] Record the test command and observed result for A21; verify the change stays within the listed ownership.
+- [x] Recompute means and improvement from raw samples; verify labels, units and workload conditions.
+- [x] Record the test command and observed result for A21; verify the change stays within the listed ownership.
+
+**Evidence:** [Experimental report](../docs/lab2-performance-results.md), [statistics](../docs/performance/summary.csv), and [seven plots](../docs/performance/graphs/). Recomputed all outputs from saved raw data and verified matching hashes without rerunning the workloads.
 
 **Owned files:** `docs/lab2-performance/`.
 
 **Dependencies:** final experiments require A18–A20 on the integrated system.
 
-**Status:** Not started.
+**Status:** Completed.
 
 ## Phase 7 — Final Delivery
 
@@ -719,7 +725,7 @@ The owned changes meet their acceptance criteria, follow the agreed REST and con
 | A16 | `test(cache): verify consistency under concurrent requests` | Completed |
 | A17 | `test(order): verify replication and concurrent purchases` | Completed |
 | A18 | `test(integration): verify end-to-end system consistency` | Completed |
-| A19 | `test(performance): implement response time measurement scripts` | Not started |
-| A20 | `test(performance): measure cache invalidation overhead` | Not started |
-| A21 | `docs(performance): add experimental results and graphs` | Not started |
+| A19 | `test(performance): implement response time measurement scripts` | Completed |
+| A20 | `test(performance): measure cache invalidation overhead` | Completed |
+| A21 | `docs(performance): add experimental results and graphs` | Completed |
 | A22 | `docs(delivery): finalize design report and program output` | Not started |

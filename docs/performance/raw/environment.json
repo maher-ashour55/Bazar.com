@@ -1,0 +1,50 @@
+{
+  "cacheConsistency": true,
+  "compose": "Docker Compose version v5.6.1",
+  "docker": "29.9.2 16 8174563328",
+  "images": "bazar-lab2-check-2c950c8dd006",
+  "java": "java 21.0.2 2024-01-16 LTS",
+  "maven": "Apache Maven 3.9.11 (3e54c93a704957b63ee3494413a2b544fd3d825b)",
+  "os": "Windows-10-10.0.19045-SP0",
+  "python": "3.13.3",
+  "replication": true,
+  "revision": "f4039d9018ddc3f40f5523eab826a18a438270ba",
+  "runtimeImages": {
+    "catalog-1": "sha256:30f4dc3b3f4d3fb97bf81b8f8a7117f2f9210961822933694175259419c65456",
+    "catalog-2": "sha256:ce62ee8a1c0c007dc4cbdf99e425d57ea0dd14795dfb920a815549b3b5c4077d",
+    "frontend-service": "sha256:2aceadbdfc1ca3adecc6197bb9b8dfc80c47d515c8e5c077466a736f5f303911",
+    "order-1": "sha256:eb97fa7b24a7896603998f286a00012511d82056c1387b97a724ab62296cff33",
+    "order-2": "sha256:9c175d084b56a9d9bb0a114c251a9dfaa94ce4ef6ed8a95598a512cb1c615cef"
+  },
+  "settings": {
+    "book_ids": [
+      2,
+      3,
+      5
+    ],
+    "cache_mode": "both",
+    "concurrency": [
+      1,
+      5,
+      10
+    ],
+    "cycles": 30,
+    "frontend_url": "http://127.0.0.1:{port}",
+    "images_project": "bazar-lab2-check-2c950c8dd006",
+    "lookups": 300,
+    "mixed": 100,
+    "purchases": 100,
+    "repetitions": 3,
+    "seed": 381,
+    "stock": 1000,
+    "timeout": 35,
+    "warmup": 35
+  },
+  "topology": [
+    "frontend-service",
+    "catalog-1",
+    "catalog-2",
+    "order-1",
+    "order-2"
+  ]
+}

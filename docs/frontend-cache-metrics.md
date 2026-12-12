@@ -17,7 +17,7 @@ Storage uses access-order LRU. The storage monitor spans only map access or muta
 
 ## Metrics
 
-Read `BookInfoCache.metricsSnapshot()` from the local Spring bean or a Frontend test harness. There is no REST metrics or reset route. Use a fresh Frontend process or test fixture for a clean experiment. LongAdder counters are thread-safe. The snapshot combines independent counter reads and the current size, so observations during concurrent activity are not an atomic point-in-time view.
+Read `BookInfoCache.metricsSnapshot()` from the local Spring bean or through the authenticated `GET /internal/cache/metrics` endpoint. The endpoint is read-only. Use a fresh Frontend process or take snapshots around a quiescent workload. LongAdder counters are thread-safe. The snapshot combines independent counter reads and the current size, so observations during concurrent activity are not an atomic point-in-time view.
 
 | Field | Definition |
 |---|---|
